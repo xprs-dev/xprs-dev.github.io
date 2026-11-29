@@ -1,40 +1,40 @@
 {
-  "version": "1.15.3",
-  "tagName": "v1.15.3",
-  "name": "XPRS 1.15.3",
-  "body": "- Bots open on their figures: messages and answers today with the week, people today, script time and errors, counted even while the Bots app is closed. Edit is one short screen.\n- Bot scripts: a line on top to write to the bot and see its answer, or the script's errors by line. An Insert button drops ready examples in at the cursor: answers, text, remembering values, a database (tables, indexes, rows, counts), the web, time and the AI.\n- The code editor numbers every line and no longer wraps.\n- People: the supposed location is a fixed 5 km circle on a normal map; tap to place it.\n- Fixed: a script that newly used the web or a database ran without asking; it now asks first. A message sent while a script starts is no longer lost.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.15.2...v1.15.3",
-  "publishedAt": "2026-11-29T14:41:24Z",
+  "version": "1.15.4",
+  "tagName": "v1.15.4",
+  "name": "XPRS 1.15.4",
+  "body": "- Maintenance and small fixes.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.15.3...v1.15.4",
+  "publishedAt": "2026-11-29T18:04:58Z",
   "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.15.3-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.15.3/xprs-1.15.3-android-arm64-v8a.apk",
-      "size": 52517727,
-      "sha256": "cff8da417de1b5ce35056917cc3354c98f43b4b1b4cf16b91142297e5a0b75b2"
+      "name": "xprs-1.15.4-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.15.4/xprs-1.15.4-android-arm64-v8a.apk",
+      "size": 52669279,
+      "sha256": "a3883604e143009cf8fb4c713973e75e7e0759d4b4a5508773d0f2a0242789a2"
     },
     {
-      "name": "xprs-1.15.3-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.15.3/xprs-1.15.3-android-armeabi-v7a.apk",
-      "size": 46472041,
-      "sha256": "d458883fac7ee50c6f1465a515667e0c57fc3c88ccd31c0adc7c4f1ee0a561df"
+      "name": "xprs-1.15.4-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.15.4/xprs-1.15.4-android-armeabi-v7a.apk",
+      "size": 46558057,
+      "sha256": "32ed6740d16f4faa992251fc8c8954b5033618ed03ad9c6a5c4a63fbf521e91a"
     },
     {
-      "name": "xprs-1.15.3-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.15.3/xprs-1.15.3-android-x86_64.apk",
-      "size": 55958352,
-      "sha256": "31962c056cef345667dbd0ab764c7e53a5822adc68ccbf40836b34bbfc7d5edb"
+      "name": "xprs-1.15.4-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.15.4/xprs-1.15.4-android-x86_64.apk",
+      "size": 56109904,
+      "sha256": "82abe8579cbd5820a9a37827fb3c220bb72f04783106d13cb3bd7483bbb8cc6d"
     },
     {
-      "name": "xprs-1.15.3-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.15.3/xprs-1.15.3-linux-x64.tar.gz",
-      "size": 35049058,
-      "sha256": "cc322470a4beed26f5b4f2fcecd51d58140c00a913014cedffe679102f381e7f"
+      "name": "xprs-1.15.4-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.15.4/xprs-1.15.4-linux-x64.tar.gz",
+      "size": 35099894,
+      "sha256": "bcc0a57314f2f639b8978af09c07f6120ed735a04b47eb9b01166be557e2ff06"
     },
     {
-      "name": "xprs-1.15.3-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.15.3/xprs-1.15.3-windows-x64-setup.exe",
-      "size": 30294413,
-      "sha256": "4d38dcdf93b7b0abfaef7ace8fa2c4d0443623c0d914edb8b005a533cfa09436"
+      "name": "xprs-1.15.4-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.15.4/xprs-1.15.4-windows-x64-setup.exe",
+      "size": 30325669,
+      "sha256": "37ded3e8d818820cdade76cdeaa0c7df76cb6e745015944bc4b1f81ee8adff78"
     }
   ]
 }
