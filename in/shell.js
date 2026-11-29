@@ -604,7 +604,9 @@
     });
   }
   // From scratch: the gateway's own station says which archivers it heard
-  // announcing themselves; it is itself the last resort.
+  // announcing themselves. Asking it links and proves it, so it is tried
+  // first: a first visit opens at once instead of waiting on stations the
+  // gateway heard of but cannot reach. The others stay remembered.
   function discover(own, g) {
     say('Looking for archivers…');
     return linkNamed(own, g).then(function () {
@@ -642,7 +644,7 @@
         return race(rest, g);
       }).catch(function () {
         return discover(own, g).then(function (list) {
-          return race(list.filter(function (c) { return !tried[c]; }).concat(tried[own] ? [own] : []), g);
+          return race([own].concat(list.filter(function (c) { return c !== own && !tried[c]; })), g);
         });
       });
     }).then(function (w) {
