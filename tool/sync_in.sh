@@ -6,6 +6,13 @@
 set -e
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 cp "$HERE/../portal/dist/chat_page.html" "$HERE/in/portal.html"
+# The map's libraries the portal loads (XPRS_REMOTE.lib): the portal's own
+# pinned copies (portal page/lib/lib.json), the same bytes a station serves
+# at /lib/, so the installed app asks no CDN.
+mkdir -p "$HERE/in/lib"
+for f in "$HERE"/../portal/dist/lib/*; do
+  case "$f" in *.json) ;; *) cp "$f" "$HERE/in/lib/" ;; esac
+done
 # Never an older build over the one published: reticulum-dart/build/ is only
 # as new as the last time it was built there.
 if [ "$HERE/../reticulum-dart/build/rns.js" -nt "$HERE/in/rns.js" ]; then
@@ -19,9 +26,8 @@ cp "$HERE/../portal/page/logo-font.css" "$HERE/in/logo-font.css"
 # /in/<callsign> (404.html), which hands the address to in/shell.js.
 cp "$HERE/404.html" "$HERE/in/index.html"
 # The app's files and the hash of each (in/sw.js keeps them on the device and
-# fetches only one whose hash changed). The map's libraries in in/lib/ are
-# pinned copies (leaflet 1.9.4, pmtiles 4.3.0, protomaps-leaflet 5.1.0), so
-# the installed app asks no CDN. Not listed: sw.js, the manifest and the
+# fetches only one whose hash changed). The map's libraries in in/lib/ come
+# from the portal (above). Not listed: sw.js, the manifest and the
 # icons, which the browser fetches itself, and this list.
 (
   cd "$HERE"
