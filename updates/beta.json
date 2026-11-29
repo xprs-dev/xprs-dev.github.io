@@ -1,40 +1,40 @@
 {
-  "version": "1.15.2",
-  "tagName": "v1.15.2",
-  "name": "XPRS 1.15.2",
-  "body": "- Bots can run a script of their own, built on the phone: four templates, Test, and Describe it to the AI; a script runs only after you allow what it uses.\n- People: the supposed location opens already marked; drag to draw it.\n- The web page needs no internet: the map libraries come from the station and the base map shows at once. Boards show a Stations view.\n- A person icon before your own callsign.\n- Fixed: writing to a bot on the same phone could freeze the app.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.15.1...v1.15.2",
-  "publishedAt": "2026-11-29T06:04:16Z",
+  "version": "1.15.3",
+  "tagName": "v1.15.3",
+  "name": "XPRS 1.15.3",
+  "body": "- Bots open on their figures: messages and answers today with the week, people today, script time and errors, counted even while the Bots app is closed. Edit is one short screen.\n- Bot scripts: a line on top to write to the bot and see its answer, or the script's errors by line. An Insert button drops ready examples in at the cursor: answers, text, remembering values, a database (tables, indexes, rows, counts), the web, time and the AI.\n- The code editor numbers every line and no longer wraps.\n- People: the supposed location is a fixed 5 km circle on a normal map; tap to place it.\n- Fixed: a script that newly used the web or a database ran without asking; it now asks first. A message sent while a script starts is no longer lost.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.15.2...v1.15.3",
+  "publishedAt": "2026-11-29T14:41:24Z",
   "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.15.2-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.15.2/xprs-1.15.2-android-arm64-v8a.apk",
-      "size": 52513631,
-      "sha256": "bfc3535e790019adc20cd90378ef8492e09ad37b899a59014665e580a66b38d1"
+      "name": "xprs-1.15.3-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.15.3/xprs-1.15.3-android-arm64-v8a.apk",
+      "size": 52517727,
+      "sha256": "cff8da417de1b5ce35056917cc3354c98f43b4b1b4cf16b91142297e5a0b75b2"
     },
     {
-      "name": "xprs-1.15.2-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.15.2/xprs-1.15.2-android-armeabi-v7a.apk",
-      "size": 46418793,
-      "sha256": "dca2618ae99d308ee2ac9021b072d0bdf640646039e7237c1907b583d169741c"
+      "name": "xprs-1.15.3-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.15.3/xprs-1.15.3-android-armeabi-v7a.apk",
+      "size": 46472041,
+      "sha256": "d458883fac7ee50c6f1465a515667e0c57fc3c88ccd31c0adc7c4f1ee0a561df"
     },
     {
-      "name": "xprs-1.15.2-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.15.2/xprs-1.15.2-android-x86_64.apk",
-      "size": 55954256,
-      "sha256": "102a27502472890c4991f6778a412f4b658f3ba18c5a985397d2fbe5306d35a0"
+      "name": "xprs-1.15.3-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.15.3/xprs-1.15.3-android-x86_64.apk",
+      "size": 55958352,
+      "sha256": "31962c056cef345667dbd0ab764c7e53a5822adc68ccbf40836b34bbfc7d5edb"
     },
     {
-      "name": "xprs-1.15.2-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.15.2/xprs-1.15.2-linux-x64.tar.gz",
-      "size": 35025101,
-      "sha256": "b18106bc1e3d6135ceacb538a0a9b5b7d235f89bde6739fb51ffbe1a2c7a5d59"
+      "name": "xprs-1.15.3-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.15.3/xprs-1.15.3-linux-x64.tar.gz",
+      "size": 35049058,
+      "sha256": "cc322470a4beed26f5b4f2fcecd51d58140c00a913014cedffe679102f381e7f"
     },
     {
-      "name": "xprs-1.15.2-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.15.2/xprs-1.15.2-windows-x64-setup.exe",
-      "size": 30275442,
-      "sha256": "8356fe2ba055b253a9bf7304ecb9c207c6393e446e22686c1df3f1534d5c9f51"
+      "name": "xprs-1.15.3-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.15.3/xprs-1.15.3-windows-x64-setup.exe",
+      "size": 30294413,
+      "sha256": "4d38dcdf93b7b0abfaef7ace8fa2c4d0443623c0d914edb8b005a533cfa09436"
     }
   ]
 }
