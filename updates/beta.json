@@ -1,40 +1,40 @@
 {
-  "version": "1.15.1",
-  "tagName": "v1.15.1",
-  "name": "XPRS 1.15.1",
-  "body": "Beta on the way to 1.16.0.\n\n## Chat\n- **Open groups (`#name`)**: New group asks which kind; an open group is opened by typing its name, and anybody can post in it.\n- **Moderators of an open group**: the moderators of the public rooms moderate every open group and can name moderators for one group. A moderator deletes other people's messages and names further moderators. Dismissing a moderator also dismisses everybody they named; each of them gets a private message saying so.\n- A withdrawn or removed message takes its bubble away: no placeholder.\n- Hidden-text messages are drawn formatted before they are opened, and a reply in a room keeps its reply.\n- A bot's slash words are buttons, and a typed slash offers them.\n\n## People (new)\n- Private nicknames, notes, tags and a supposed location for the people you meet, kept on this device. In the side menu.\n\n## Bots\n- Bots 0.3.2: create a bot, teach it command words, choose how far it reaches and who it answers, picking people from the People list or from who was heard.\n\n## Devices and Check-in\n- Devices 1.1.2: one Station screen with the figures, who the station reaches and its disk; every tile opens what is behind it; the device in your hand is asked how it is doing too.\n- Check-in 0.10.0: check-in points are now given by the station itself (phones, servers, boards) and set up from Devices or Check-in for any station you own.\n\n## App\n- Settings, App Creator and wapp forms keep every change: no Save buttons.\n- The profile is edited by tapping it; a refused callsign character is named.\n- Waiting is done on events instead of timers (pictures, media downloads, opening a post, network paths): less battery, quicker screens.\n- Six unused wapps are no longer shipped.\n- Archivers hand the Global room, moderators' removals and mail declarations to each other, so a message left with one station is found at another.\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.15.0...v1.15.1",
-  "publishedAt": "2026-11-28T21:25:16Z",
+  "version": "1.15.2",
+  "tagName": "v1.15.2",
+  "name": "XPRS 1.15.2",
+  "body": "- Bots can run a script of their own, built on the phone: four templates, Test, and Describe it to the AI; a script runs only after you allow what it uses.\n- People: the supposed location opens already marked; drag to draw it.\n- The web page needs no internet: the map libraries come from the station and the base map shows at once. Boards show a Stations view.\n- A person icon before your own callsign.\n- Fixed: writing to a bot on the same phone could freeze the app.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.15.1...v1.15.2",
+  "publishedAt": "2026-11-29T06:04:16Z",
   "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.15.1-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.15.1/xprs-1.15.1-android-arm64-v8a.apk",
-      "size": 52324804,
-      "sha256": "15692099813c2cd29505a7c22c4fac98167f58c4a0c53f80b5aa0b757b6eeace"
+      "name": "xprs-1.15.2-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.15.2/xprs-1.15.2-android-arm64-v8a.apk",
+      "size": 52513631,
+      "sha256": "bfc3535e790019adc20cd90378ef8492e09ad37b899a59014665e580a66b38d1"
     },
     {
-      "name": "xprs-1.15.1-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.15.1/xprs-1.15.1-android-armeabi-v7a.apk",
-      "size": 46213582,
-      "sha256": "b883c3f3d911c6f5f6d0c7264da642362d042ecaf5a1e856b24894cc746b53c4"
+      "name": "xprs-1.15.2-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.15.2/xprs-1.15.2-android-armeabi-v7a.apk",
+      "size": 46418793,
+      "sha256": "dca2618ae99d308ee2ac9021b072d0bdf640646039e7237c1907b583d169741c"
     },
     {
-      "name": "xprs-1.15.1-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.15.1/xprs-1.15.1-android-x86_64.apk",
-      "size": 55765429,
-      "sha256": "990400774387663709e2d7c66f2f833ee810aded03caad34476ffb02a88322bd"
+      "name": "xprs-1.15.2-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.15.2/xprs-1.15.2-android-x86_64.apk",
+      "size": 55954256,
+      "sha256": "102a27502472890c4991f6778a412f4b658f3ba18c5a985397d2fbe5306d35a0"
     },
     {
-      "name": "xprs-1.15.1-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.15.1/xprs-1.15.1-linux-x64.tar.gz",
-      "size": 34864430,
-      "sha256": "15d105c6ef8cacdb9ef50df2243885c1b274b0920dc7593f406f739797ffdd2f"
+      "name": "xprs-1.15.2-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.15.2/xprs-1.15.2-linux-x64.tar.gz",
+      "size": 35025101,
+      "sha256": "b18106bc1e3d6135ceacb538a0a9b5b7d235f89bde6739fb51ffbe1a2c7a5d59"
     },
     {
-      "name": "xprs-1.15.1-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.15.1/xprs-1.15.1-windows-x64-setup.exe",
-      "size": 30145049,
-      "sha256": "62442e6eea3beae68d02cd4dd59d52586f3d51c78166c37b9a588981f1bd9fb3"
+      "name": "xprs-1.15.2-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.15.2/xprs-1.15.2-windows-x64-setup.exe",
+      "size": 30275442,
+      "sha256": "8356fe2ba055b253a9bf7304ecb9c207c6393e446e22686c1df3f1534d5c9f51"
     }
   ]
 }
