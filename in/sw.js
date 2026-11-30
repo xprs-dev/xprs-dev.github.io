@@ -5,7 +5,7 @@
  * The code of the app (the looking page, shell.js, Reticulum, the portal
  * page, the map's libraries) is fetched once and kept here. Every start
  * after that is served from this cache and asks the network for nothing:
- * /in/<callsign> and /in/g/<group> get the kept looking page, whatever the
+ * /in/<callsign> and /in/<group> get the kept looking page, whatever the
  * address, so the app opens while GitHub Pages cannot be reached.
  *
  * An update is asked for, never looked for at a start: the page sends

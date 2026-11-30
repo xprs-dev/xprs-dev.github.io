@@ -21,15 +21,15 @@
 (function () {
   'use strict';
   var BASE = '/in/';
-  var m = /^\/in\/([a-z0-9]{3,8}(?:-[0-9]{1,2})?)\/?$/i.exec(location.pathname);
-  var CALL = m ? m[1].toUpperCase() : '';
-  // A group, not a station: xprs.dev/in/<x5 callsign> (a group has an X5
-  // callsign and no station has), or xprs.dev/in/g/<name> for an open group,
-  // whose name could be mistaken for a station's. Its page is the portal of
-  // a station that keeps the group, opened on the group.
-  var mg = /^\/in\/g\/([a-z0-9][a-z0-9_-]{0,15})\/?$/i.exec(location.pathname);
-  var GROUP = mg ? mg[1].toUpperCase() : (/^X5/.test(CALL) ? CALL : '');
-  if (GROUP) CALL = '';
+  // xprs.dev/in/<name>, in any case: a station by its callsign (X1 to X4,
+  // XPRS.md 3), a closed group by its X5 callsign, and anything else an open
+  // group, which is never named like a callsign (XPRS.md 7.3), so the two
+  // cannot be mistaken. A group's page is the portal of a station that
+  // keeps the group, opened on the group.
+  var seg = /^\/in\/([a-z0-9][a-z0-9_-]{0,15})\/?$/i.exec(location.pathname);
+  var name = seg ? seg[1].toUpperCase() : '';
+  var CALL = /^X[1-4][A-Z0-9]{2,5}(?:-[0-9]{1,2})?$/.test(name) ? name : '';
+  var GROUP = seg && !CALL && !/^INDEX(\.HTML)?$/.test(name) ? name : '';
   // xprs.dev/in/ itself: the visitor's own portal, on one of THEIR archivers
   // (the stations keeping their mail, XPRS.md 9.12), found on Reticulum and
   // never a fixed server. CALL is whichever answered.
@@ -858,9 +858,8 @@
       say(CALL + ' proved itself' + (nick ? ' (' + nick + ')' : ''), false, true);
       if (HOME) document.title = CALL + ' · XPRS';
       say('Loading the portal…');
-      // The page opens on the group the address named (#g=, read by the
-      // portal page at start).
-      if (GROUP) history.replaceState(null, '', location.pathname + '#g=' + encodeURIComponent(GROUP));
+      // The page opens on the group the address named: it reads
+      // XPRS_REMOTE.group at start, and the address stays as it was shared.
       return getText(BASE + 'portal.html');
     }).then(function (html) {
       install(html);
