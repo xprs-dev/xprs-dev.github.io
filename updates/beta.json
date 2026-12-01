@@ -1,40 +1,40 @@
 {
-  "version": "1.15.10",
-  "tagName": "v1.15.10",
-  "name": "XPRS 1.15.10",
-  "body": "- An X6 is not one station's address: a file sent to a collection was kept in custody as a stranger's mail and aired again every minute by the device holding the collection (seen on two desktops on their own LAN). Test\n- hal_collections answer (accept or decline moderating); Collections wapp 0.4.1\n- Collections 0.4.1: \"Asked of you: Moderate this collection\" with Accept and Decline on a followed collection; moderators still asked are shown so\n- ...and 9 more changes.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.15.9...v1.15.10",
-  "publishedAt": "2026-12-01T12:10:33Z",
+  "version": "1.15.11",
+  "tagName": "v1.15.11",
+  "name": "XPRS 1.15.11",
+  "body": "- A 206 says where its page stopped (until:, XPRS.md 11.2.1) and the asker continues from it: with a week-back ask on every phone, another station's Global replay heard during TANK2's page became its oldest and the C61's continuation skipped two days of Regional talk. One page builder for both doors: the inline socket lane serves the rooms too, and a page thinned by scope still answers 206 instead of closing the window\n- Collections wapp 0.4.2\n- ...and 2 more changes.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.15.10...v1.15.11",
+  "publishedAt": "2026-12-01T13:23:48Z",
   "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.15.10-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.15.10/xprs-1.15.10-android-arm64-v8a.apk",
+      "name": "xprs-1.15.11-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.15.11/xprs-1.15.11-android-arm64-v8a.apk",
       "size": 56253376,
-      "sha256": "5146da9d67202f16035a548cde1327044d7016e159054cb2ef273d2565bd9342"
+      "sha256": "45eb2ebaf03eb3977aaffa9ff88db77083255e07e5233c66ddd29ab11b746dec"
     },
     {
-      "name": "xprs-1.15.10-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.15.10/xprs-1.15.10-android-armeabi-v7a.apk",
+      "name": "xprs-1.15.11-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.15.11/xprs-1.15.11-android-armeabi-v7a.apk",
       "size": 51043274,
-      "sha256": "49b0ff2ec9d08121e483f1f65a63d36ff74d902cfa95d8d0af87b859eb31633e"
+      "sha256": "8dccc1018f43dd6cd7e74b6915fde8b8fc12b5a7dead09f6488fb77e786cacda"
     },
     {
-      "name": "xprs-1.15.10-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.15.10/xprs-1.15.10-android-x86_64.apk",
-      "size": 59825073,
-      "sha256": "8dc2801c553c8a00e6653443f459f81d0273c6f82bd7e7536c3c93f00650648e"
+      "name": "xprs-1.15.11-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.15.11/xprs-1.15.11-android-x86_64.apk",
+      "size": 59829169,
+      "sha256": "76d4c8d022e7264d450a1504b0f163cf03f86125b89633a02699e8321f1892e8"
     },
     {
-      "name": "xprs-1.15.10-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.15.10/xprs-1.15.10-linux-x64.tar.gz",
-      "size": 36661324,
-      "sha256": "52c78ec85c73dd9ac2beb2566e9b67fc4ac938ce1ef086988b932f40464074f0"
+      "name": "xprs-1.15.11-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.15.11/xprs-1.15.11-linux-x64.tar.gz",
+      "size": 36661130,
+      "sha256": "d101f31a8eba71026a4830ef17ecf64db7fe300579a97b9446c68d6c65892411"
     },
     {
-      "name": "xprs-1.15.10-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.15.10/xprs-1.15.10-windows-x64-setup.exe",
-      "size": 31466612,
-      "sha256": "d87ebfbf6cd3829f99bd535f2c55533cf77acb034dc4876e2d8c7dc432ff5591"
+      "name": "xprs-1.15.11-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.15.11/xprs-1.15.11-windows-x64-setup.exe",
+      "size": 31469202,
+      "sha256": "d178620dadb6e3f5a51ba39cc2963a76b02f233bbd0b60168ec4380e39f9427a"
     }
   ]
 }
