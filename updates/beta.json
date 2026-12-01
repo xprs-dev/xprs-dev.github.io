@@ -1,40 +1,40 @@
 {
-  "version": "1.15.8",
-  "tagName": "v1.15.8",
-  "name": "XPRS 1.15.8",
-  "body": "- Chat shows how far a sender is, in every room, from what they said of their own position (ChatViewField.distanceOf <- XprsDistance); a person's page lists what they say about themselves: distance, position, battery, voltage, channel busy, airtime, uptime, movement and weather, a Meshtastic node's through a gateway included\n- Chat names a Meshtastic sender by the name its network gave it, after the owner's and the signed ones\n- ...and 32 more changes.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.15.7...v1.15.8",
-  "publishedAt": "2026-12-01T05:51:50Z",
+  "version": "1.15.9",
+  "tagName": "v1.15.9",
+  "name": "XPRS 1.15.9",
+  "body": "- build-web: hal_collections behind a conditional import (hal_collections_io.dart, a web stub with no collections), so dart2js no longer compiles zx's archive code (zpaq's 64-bit constants) through the wapp engine. Broken since 833eb87\n- hal_collections follow takes the collection's name; Collections wapp 0.2.4\n- ...and 17 more changes.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.15.8...v1.15.9",
+  "publishedAt": "2026-12-01T10:42:22Z",
   "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.15.8-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.15.8/xprs-1.15.8-android-arm64-v8a.apk",
-      "size": 56101824,
-      "sha256": "27c11a42bf8582a1ac8082a40d4951ab38b74300152acb5a963f1c220f93d4c4"
+      "name": "xprs-1.15.9-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.15.9/xprs-1.15.9-android-arm64-v8a.apk",
+      "size": 56249280,
+      "sha256": "a80d41a408c82265dc76fb9017c2882c4c0b4a58f51364481b9e22e45ec60aac"
     },
     {
-      "name": "xprs-1.15.8-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.15.8/xprs-1.15.8-android-armeabi-v7a.apk",
-      "size": 50908106,
-      "sha256": "4b1976a129c58070ac1a0d001ebc0001701716dbf3754395f4f39c2bf8cb02cf"
+      "name": "xprs-1.15.9-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.15.9/xprs-1.15.9-android-armeabi-v7a.apk",
+      "size": 50990026,
+      "sha256": "ffe35c393133c4720d81791e321f2f0a5b1fa357b384cd1a88b23c529826e761"
     },
     {
-      "name": "xprs-1.15.8-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.15.8/xprs-1.15.8-android-x86_64.apk",
-      "size": 59607985,
-      "sha256": "99b3985c00282e4ab264121bb946bfb036c96c58a750068cd710cfb39c558f69"
+      "name": "xprs-1.15.9-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.15.9/xprs-1.15.9-android-x86_64.apk",
+      "size": 59755441,
+      "sha256": "0a2f94f85e604b23fe450fa024464cc1c1e08e9a4bc4600948bcb912c64d30f0"
     },
     {
-      "name": "xprs-1.15.8-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.15.8/xprs-1.15.8-linux-x64.tar.gz",
-      "size": 36602547,
-      "sha256": "b706832a5ecbf4af93fdee7512228b45ef02ea3a4eb6b3a88079415ed8b160bd"
+      "name": "xprs-1.15.9-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.15.9/xprs-1.15.9-linux-x64.tar.gz",
+      "size": 36636994,
+      "sha256": "4624988f305bfc898a3d92bb92fa7525ec8552756700bb56dfcfc6646c177501"
     },
     {
-      "name": "xprs-1.15.8-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.15.8/xprs-1.15.8-windows-x64-setup.exe",
-      "size": 31417086,
-      "sha256": "1dd9c3b547091b2de3d87071b843b3bc611b62589c7ca89bce34529e31e2c990"
+      "name": "xprs-1.15.9-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.15.9/xprs-1.15.9-windows-x64-setup.exe",
+      "size": 31445678,
+      "sha256": "e0b038b1dbb2dc3103b1d10686da4896c51ddce24c42e9cd7c1f4c74fcdefe23"
     }
   ]
 }
