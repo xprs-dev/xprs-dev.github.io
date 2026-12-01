@@ -1,40 +1,40 @@
 {
-  "version": "1.15.9",
-  "tagName": "v1.15.9",
-  "name": "XPRS 1.15.9",
-  "body": "- build-web: hal_collections behind a conditional import (hal_collections_io.dart, a web stub with no collections), so dart2js no longer compiles zx's archive code (zpaq's 64-bit constants) through the wapp engine. Broken since 833eb87\n- hal_collections follow takes the collection's name; Collections wapp 0.2.4\n- ...and 17 more changes.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.15.8...v1.15.9",
-  "publishedAt": "2026-12-01T10:42:22Z",
+  "version": "1.15.10",
+  "tagName": "v1.15.10",
+  "name": "XPRS 1.15.10",
+  "body": "- An X6 is not one station's address: a file sent to a collection was kept in custody as a stranger's mail and aired again every minute by the device holding the collection (seen on two desktops on their own LAN). Test\n- hal_collections answer (accept or decline moderating); Collections wapp 0.4.1\n- Collections 0.4.1: \"Asked of you: Moderate this collection\" with Accept and Decline on a followed collection; moderators still asked are shown so\n- ...and 9 more changes.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.15.9...v1.15.10",
+  "publishedAt": "2026-12-01T12:10:33Z",
   "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.15.9-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.15.9/xprs-1.15.9-android-arm64-v8a.apk",
-      "size": 56249280,
-      "sha256": "a80d41a408c82265dc76fb9017c2882c4c0b4a58f51364481b9e22e45ec60aac"
+      "name": "xprs-1.15.10-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.15.10/xprs-1.15.10-android-arm64-v8a.apk",
+      "size": 56253376,
+      "sha256": "5146da9d67202f16035a548cde1327044d7016e159054cb2ef273d2565bd9342"
     },
     {
-      "name": "xprs-1.15.9-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.15.9/xprs-1.15.9-android-armeabi-v7a.apk",
-      "size": 50990026,
-      "sha256": "ffe35c393133c4720d81791e321f2f0a5b1fa357b384cd1a88b23c529826e761"
+      "name": "xprs-1.15.10-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.15.10/xprs-1.15.10-android-armeabi-v7a.apk",
+      "size": 51043274,
+      "sha256": "49b0ff2ec9d08121e483f1f65a63d36ff74d902cfa95d8d0af87b859eb31633e"
     },
     {
-      "name": "xprs-1.15.9-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.15.9/xprs-1.15.9-android-x86_64.apk",
-      "size": 59755441,
-      "sha256": "0a2f94f85e604b23fe450fa024464cc1c1e08e9a4bc4600948bcb912c64d30f0"
+      "name": "xprs-1.15.10-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.15.10/xprs-1.15.10-android-x86_64.apk",
+      "size": 59825073,
+      "sha256": "8dc2801c553c8a00e6653443f459f81d0273c6f82bd7e7536c3c93f00650648e"
     },
     {
-      "name": "xprs-1.15.9-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.15.9/xprs-1.15.9-linux-x64.tar.gz",
-      "size": 36636994,
-      "sha256": "4624988f305bfc898a3d92bb92fa7525ec8552756700bb56dfcfc6646c177501"
+      "name": "xprs-1.15.10-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.15.10/xprs-1.15.10-linux-x64.tar.gz",
+      "size": 36661324,
+      "sha256": "52c78ec85c73dd9ac2beb2566e9b67fc4ac938ce1ef086988b932f40464074f0"
     },
     {
-      "name": "xprs-1.15.9-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.15.9/xprs-1.15.9-windows-x64-setup.exe",
-      "size": 31445678,
-      "sha256": "e0b038b1dbb2dc3103b1d10686da4896c51ddce24c42e9cd7c1f4c74fcdefe23"
+      "name": "xprs-1.15.10-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.15.10/xprs-1.15.10-windows-x64-setup.exe",
+      "size": 31466612,
+      "sha256": "d87ebfbf6cd3829f99bd535f2c55533cf77acb034dc4876e2d8c7dc432ff5591"
     }
   ]
 }
