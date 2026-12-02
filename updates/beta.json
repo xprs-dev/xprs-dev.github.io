@@ -1,40 +1,40 @@
 {
-  "version": "1.15.15",
-  "tagName": "v1.15.15",
-  "name": "XPRS 1.15.15",
-  "body": "- Generated pictures by kind of callsign: people (her, him, an animal, an off-grid symbol), bots, antennas, devices, balloons, floppies\n- ...and 4 more changes.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.15.14...v1.15.15",
-  "publishedAt": "2026-12-01T22:43:13Z",
+  "version": "1.15.16",
+  "tagName": "v1.15.16",
+  "name": "XPRS 1.15.16",
+  "body": "- Home card maps: Coimbra among the places a card without a place of its own can show\n- Devices 1.4.0 bundled: a board's owner sets its position from this phone, its radios and its power from its page\n- ...and 15 more changes.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.15.15...v1.15.16",
+  "publishedAt": "2026-12-02T10:48:56Z",
   "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.15.15-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.15.15/xprs-1.15.15-android-arm64-v8a.apk",
-      "size": 56323008,
-      "sha256": "cf5efee2e1b41d24776da3f5dca8cd3c7198576daeb40cb0fa632e1181a8681a"
+      "name": "xprs-1.15.16-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.15.16/xprs-1.15.16-android-arm64-v8a.apk",
+      "size": 56466368,
+      "sha256": "fa0c17a9569a7d9048183f39f93f725a672822a96147dda49c098b089cfc05fa"
     },
     {
-      "name": "xprs-1.15.15-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.15.15/xprs-1.15.15-android-armeabi-v7a.apk",
-      "size": 51129290,
-      "sha256": "24437b975e206b1e5262271da8d3532bb91f9477617db08ae4f03fca69a56f65"
+      "name": "xprs-1.15.16-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.15.16/xprs-1.15.16-android-armeabi-v7a.apk",
+      "size": 51207114,
+      "sha256": "9d82152d70016fe72fd5265609ce8d457b8751ab5d0f99d76755da221a2107f3"
     },
     {
-      "name": "xprs-1.15.15-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.15.15/xprs-1.15.15-android-x86_64.apk",
-      "size": 59829169,
-      "sha256": "76f3b3d21df3e019924c34cebddb9a6fbfd377e48df2a4d11a9232a821d72fc8"
+      "name": "xprs-1.15.16-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.15.16/xprs-1.15.16-android-x86_64.apk",
+      "size": 59972529,
+      "sha256": "606d26369441ae4b7b61212dd29c7c0c9eeb34b9df9e78384253e93c65af9339"
     },
     {
-      "name": "xprs-1.15.15-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.15.15/xprs-1.15.15-linux-x64.tar.gz",
-      "size": 36704352,
-      "sha256": "292b0e7da4823003f4e635540ae37626d991e2f9e6a65f358655bfdd49bb5955"
+      "name": "xprs-1.15.16-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.15.16/xprs-1.15.16-linux-x64.tar.gz",
+      "size": 36742337,
+      "sha256": "83857b63251dba1837c94a710de6117fd42ca1b01697a1adc384df941ce8337d"
     },
     {
-      "name": "xprs-1.15.15-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.15.15/xprs-1.15.15-windows-x64-setup.exe",
-      "size": 31499437,
-      "sha256": "187dad6c5ed4aff70697d6cdaaa8832c21f2c652d5d9d24ea635c0a0bfe63cf5"
+      "name": "xprs-1.15.16-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.15.16/xprs-1.15.16-windows-x64-setup.exe",
+      "size": 31531849,
+      "sha256": "d1a7e19d6283bd7c7fd3c45fc77ab1853c99f33767990064191d5a5f6bfa1388"
     }
   ]
 }
