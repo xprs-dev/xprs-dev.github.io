@@ -295,12 +295,26 @@ both will warn you on first run.</p>
 })();
 </script>
 
+<h2 id="server"><a href="#server">Run a Linux server</a></h2>
+<p>To keep a station running for a room, a club or a whole network, the server
+edition runs without a screen on a Linux machine. One command installs it,
+checks the download and starts it at boot:</p>
+<pre>curl -fsSL https://xprs.dev/server/install.sh | sudo sh</pre>
+<p>It runs on 64-bit ARM (a Raspberry Pi) and x86-64. The
+<a href="/server">server guide</a> covers the router ports, a name under
+xprs.dev, updates and backup. The source is in
+<a href="https://github.com/xprs-dev/server">xprs-dev/server</a>.</p>
+
 <h2 id="implementations"><a href="#implementations">Running it</a></h2>
 <ul class="links">
 <li><a href="/app">The application</a>
 <span>for phones and desktops. Released for Android, Linux and
 Windows. The source is in
 <a href="https://github.com/xprs-dev/app">xprs-dev/app</a>.</span></li>
+<li><a href="/server">The server</a>
+<span>a headless station for a Linux machine: Reticulum node, bridge for
+local devices, public archiver and web chat. The source is in
+<a href="https://github.com/xprs-dev/server">xprs-dev/server</a>.</span></li>
 <li><a href="/firmware">The firmware</a>
 <span>in C, it turns a cheap board into a station, repeater and
 mailbox: T-Dongle-S3, M5Stack Core, Heltec LoRa, kv4p, SenseCAP P1-Pro and
