@@ -298,11 +298,15 @@ both will warn you on first run.</p>
 <h2 id="server"><a href="#server">Run a Linux server</a></h2>
 <p>To keep a station running for a room, a club or a whole network, the server
 edition runs without a screen on a Linux machine. One command installs it,
-checks the download and starts it at boot:</p>
+checks the download, asks a few setup questions (station identity, web chat
+administrator, archive quota, optional existing map sharing), and starts it at
+boot:</p>
 <pre>curl -fsSL https://xprs.dev/server/install.sh | sudo sh</pre>
 <p>It runs on 64-bit ARM (a Raspberry Pi) and x86-64. The
 <a href="/server">server guide</a> covers the router ports, a name under
-xprs.dev, updates and backup. The source is in
+xprs.dev, updates, backup and uninstall. To remove it later:</p>
+<pre>curl -fsSL https://xprs.dev/server/uninstall.sh | sudo sh</pre>
+<p>The source is in
 <a href="https://github.com/xprs-dev/server">xprs-dev/server</a>.</p>
 
 <h2 id="implementations"><a href="#implementations">Running it</a></h2>
