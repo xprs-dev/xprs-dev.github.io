@@ -1,40 +1,40 @@
 {
-  "version": "1.16.0",
-  "tagName": "v1.16.0",
-  "name": "XPRS 1.16.0",
-  "body": "- A wapp's id comes back with its NUL (writeWappId); Chat 0.10.37 bundled\n- Chat 0.10.37: one's own message keeps its real id; ids stored with stale bytes are repaired\n- Collections: a moving bar while a folder is looked at; wapp 0.5.3\n- Collections 0.5.3: progress from the tap\n- Collections: a card of millions shows progress within a second\n- Collections wapp 0.5.2\n- ...and 1 more change.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.15.16...v1.16.0",
-  "publishedAt": "2026-12-02T16:11:00Z",
-  "prerelease": false,
+  "version": "1.16.2",
+  "tagName": "v1.16.2",
+  "name": "XPRS 1.16.2",
+  "body": "Beta on the way to 1.17.0. (1.16.1 was tagged but never published: its Android build failed; this is the same release with the build fixed.)\n\n- Firmware updates over the air from a station's page (Devices 1.5): from this phone over Bluetooth, or through one of your LoRa stations for a station out of reach\n- Cable installs of nRF52 boards (SenseCAP P1-Pro, T1000-E) work from the Linux desktop app: the bootloader is entered and found reliably, and the board says what it runs\n- Cable installs offer the newest published firmware on your own track (beta or stable)\n- Devices: a board on the cable shows only what applies to it (no WiFi settings on boards without WiFi) and its own progress\n- Link cards are made by the core, the same for the app and the server\n- Web chat page: links in messages, long messages sent in parts, usability fixes\n- Collections 0.5.4: a folder of many subfolders opens\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.16.0...v1.16.2",
+  "publishedAt": "2026-12-05T16:02:21Z",
+  "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.16.0-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.16.0/xprs-1.16.0-android-arm64-v8a.apk",
-      "size": 56470464,
-      "sha256": "2a88afbb6c0a94945ec49810185f3bdecd536cb22fb930de97cbdc359d111a01"
+      "name": "xprs-1.16.2-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.16.2/xprs-1.16.2-android-arm64-v8a.apk",
+      "size": 56650688,
+      "sha256": "ade18c835e1649582f6c2c0ad41c1b1cd97793a61d1590127d586cfb9c24e87c"
     },
     {
-      "name": "xprs-1.16.0-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.16.0/xprs-1.16.0-android-armeabi-v7a.apk",
-      "size": 51293130,
-      "sha256": "4ca48f9b32e494659885493a47a72be428d93b7f17ce6f1ec4b6022ef66933c0"
+      "name": "xprs-1.16.2-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.16.2/xprs-1.16.2-android-armeabi-v7a.apk",
+      "size": 51424202,
+      "sha256": "5ff7ce11b275e0c84ec135846ac21f4ed19fcb3ac2a27fea0b6da74c66b6942d"
     },
     {
-      "name": "xprs-1.16.0-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.16.0/xprs-1.16.0-android-x86_64.apk",
-      "size": 60042161,
-      "sha256": "49768dd1f86d4c8ef1df221e5de1ce494ef5151597d0c2c353174d04eb6bb797"
+      "name": "xprs-1.16.2-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.16.2/xprs-1.16.2-android-x86_64.apk",
+      "size": 60156849,
+      "sha256": "80e86227867d36c6aedde85ca3660cbbf87a46bee40eeefbb9ff9379bf8b1680"
     },
     {
-      "name": "xprs-1.16.0-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.16.0/xprs-1.16.0-linux-x64.tar.gz",
-      "size": 36768830,
-      "sha256": "3d2c2dec2170e2d4ac95a7212ac26b8c627d65f1033d4b25fcd42dd8c5b7db6f"
+      "name": "xprs-1.16.2-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.16.2/xprs-1.16.2-linux-x64.tar.gz",
+      "size": 36836879,
+      "sha256": "fe7a84e118521a682e0d3399229aad79fd0107020adc96d6da61f04985915389"
     },
     {
-      "name": "xprs-1.16.0-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.16.0/xprs-1.16.0-windows-x64-setup.exe",
-      "size": 31549622,
-      "sha256": "e999d057e68b0fb9c63110ef401bbe74d88918294e6e79d0cdccdf39c849fa6d"
+      "name": "xprs-1.16.2-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.16.2/xprs-1.16.2-windows-x64-setup.exe",
+      "size": 31580362,
+      "sha256": "110be7c10b3aa79618e8054d4dbf6fce1477d2e3a9bccb5b1e4fde04ed1a4f8b"
     }
   ]
 }
