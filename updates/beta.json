@@ -1,40 +1,40 @@
 {
-  "version": "1.16.5",
-  "tagName": "v1.16.5",
-  "name": "XPRS 1.16.5",
-  "body": "- Relayed commands are commands (XPRS.md 11.4): device admin, station API and bots act on a command that came with via: like a direct one; every answer names the reverse path as relay: (xprsBackRelay); only an unowned station's first claim must come unrelayed (11.9)\n- Map: tiles come back once the map opens; stations drawn as the web chat page draws them\n- Mesh 1.10.3: the deep walk goes on from where it stopped; markers say when they were heard\n- ...and 7 more changes.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.16.4...v1.16.5",
-  "publishedAt": "2026-12-06T00:49:38Z",
+  "version": "1.16.6",
+  "tagName": "v1.16.6",
+  "name": "XPRS 1.16.6",
+  "body": "- Map: say what it is doing — looking for a map on the mesh, reading it, how far\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.16.5...v1.16.6",
+  "publishedAt": "2026-12-06T08:52:40Z",
   "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.16.5-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.16.5/xprs-1.16.5-android-arm64-v8a.apk",
+      "name": "xprs-1.16.6-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.16.6/xprs-1.16.6-android-arm64-v8a.apk",
       "size": 57052186,
-      "sha256": "22924a733a88131b64fea437c8857754c3cf99cd2dabb10614e576def88c3e33"
+      "sha256": "958a0a079c37a82ded01687d22571ae66615986d6eef76b7fe79c9613a5ce6ec"
     },
     {
-      "name": "xprs-1.16.5-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.16.5/xprs-1.16.5-android-armeabi-v7a.apk",
+      "name": "xprs-1.16.6-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.16.6/xprs-1.16.6-android-armeabi-v7a.apk",
       "size": 51924004,
-      "sha256": "27749d9dcc9428bf226a64fa6e1ed4e36c3a692943d015db99c0dc85b81c4563"
+      "sha256": "322ad02a1f76c716518a3a93a768c422bf183732cd6a2c236c5b053ef080c339"
     },
     {
-      "name": "xprs-1.16.5-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.16.5/xprs-1.16.5-android-x86_64.apk",
-      "size": 60558347,
-      "sha256": "bce7fb5f3c093dbf6445604bc740b95fe6f8f368e6851d91eb223f9cfcf5ab5a"
+      "name": "xprs-1.16.6-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.16.6/xprs-1.16.6-android-x86_64.apk",
+      "size": 60623883,
+      "sha256": "f518ee6cf65ff4c0d6bddec13d0b3ff055994fe7b575412a714c2056681e4e2c"
     },
     {
-      "name": "xprs-1.16.5-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.16.5/xprs-1.16.5-linux-x64.tar.gz",
-      "size": 37033495,
-      "sha256": "e745ebaf821cbc3c3433bccfb125cc9827df2f4eac97eaf24ff28c5ded358805"
+      "name": "xprs-1.16.6-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.16.6/xprs-1.16.6-linux-x64.tar.gz",
+      "size": 37032106,
+      "sha256": "372ba7943ce27a04bb61c023d8026c9e495279d94eda1923244b63bf60f50d2a"
     },
     {
-      "name": "xprs-1.16.5-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.16.5/xprs-1.16.5-windows-x64-setup.exe",
-      "size": 31714822,
-      "sha256": "55427978e3265e6990d5d80597d4f142d3c3d128732f91287b369fdf643a2f08"
+      "name": "xprs-1.16.6-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.16.6/xprs-1.16.6-windows-x64-setup.exe",
+      "size": 31711188,
+      "sha256": "0ee0b3afe8d31956dbaec329c159a9c0ebf3012816d31c655e2ff09bf42f936a"
     }
   ]
 }
