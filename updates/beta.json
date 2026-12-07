@@ -1,40 +1,40 @@
 {
-  "version": "1.16.9",
-  "tagName": "v1.16.9",
-  "name": "XPRS 1.16.9",
-  "body": "- activeSince leaves future-dated authors out; the archive keeps their dates\n- Firmware mirror serves what is on disk from the start, without the web\n- Home card and Mesh show the same two numbers: online now, active in 24 h\n- Mesh 1.11.0: online now and active in 24 h, the core's numbers\n- XprsActivity: one answer for who is online now and who was active in 24 h\n- ...and 1 more change.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.16.8...v1.16.9",
-  "publishedAt": "2026-12-06T19:14:09Z",
+  "version": "1.16.10",
+  "tagName": "v1.16.10",
+  "name": "XPRS 1.16.10",
+  "body": "**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.16.9...v1.16.10",
+  "publishedAt": "2026-12-07T02:36:14Z",
   "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.16.9-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.16.9/xprs-1.16.9-android-arm64-v8a.apk",
+      "name": "xprs-1.16.10-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.16.10/xprs-1.16.10-android-arm64-v8a.apk",
       "size": 63085690,
-      "sha256": "6076526806f3403e47e3afe2766306c4965da2878b8689e8c757da349e93395a"
+      "sha256": "278bb06a5e9ec480af35eeb94da11ec23b4f486847600df891e64fcbc64aad5f"
     },
     {
-      "name": "xprs-1.16.9-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.16.9/xprs-1.16.9-android-armeabi-v7a.apk",
+      "name": "xprs-1.16.10-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.16.10/xprs-1.16.10-android-armeabi-v7a.apk",
       "size": 58023044,
-      "sha256": "039be442e74f0485ec0aa0c3948c373122ad1d0e29ed3d2da98bcc9c34663da8"
+      "sha256": "a6fe9619097765b876e236e7a4f279b7976b1b5d4023dd50536ef0235778b995"
     },
     {
-      "name": "xprs-1.16.9-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.16.9/xprs-1.16.9-android-x86_64.apk",
+      "name": "xprs-1.16.10-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.16.10/xprs-1.16.10-android-x86_64.apk",
       "size": 66657387,
-      "sha256": "e9fa7c88fcdb06428f6b43030343d04708c491e6f60f0a121e8b4866c2c84396"
+      "sha256": "f04f50cd73e5087503b36e14c79e1547e1c09385c8149d20c011d12153c2e030"
     },
     {
-      "name": "xprs-1.16.9-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.16.9/xprs-1.16.9-linux-x64.tar.gz",
-      "size": 43088553,
-      "sha256": "d850589ae1705a6b5c3c69c7bb0fd9f503fcb1183a8e745666784785fdd24b64"
+      "name": "xprs-1.16.10-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.16.10/xprs-1.16.10-linux-x64.tar.gz",
+      "size": 43097644,
+      "sha256": "a947c71c099a2ce5a13667b924ce269f62ad9e1e35cd3f49d9619eadfd5a4989"
     },
     {
-      "name": "xprs-1.16.9-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.16.9/xprs-1.16.9-windows-x64-setup.exe",
-      "size": 37761850,
-      "sha256": "d7f7a1291500a3436c265786cff817e2cbfa6ea91402a6ba8710a9d9defaf69e"
+      "name": "xprs-1.16.10-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.16.10/xprs-1.16.10-windows-x64-setup.exe",
+      "size": 37762014,
+      "sha256": "ad4fc631d0fe280bacd339f65ab4dfb236a78b70f0a7fcde737976eb23fa4d3d"
     }
   ]
 }
