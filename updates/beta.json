@@ -1,40 +1,40 @@
 {
-  "version": "1.16.11",
-  "tagName": "v1.16.11",
-  "name": "XPRS 1.16.11",
-  "body": "- Mesh 1.11.3 bundled\n- XprsActivity: an answer from before the archive opened is not kept\n- Mesh 1.11.3: no online-now notes; every station the core names counts\n- Mesh 1.11.2: a station counts only while the core names it\n- Mesh 1.11.1: the core's list taken as it is, licensed callsigns too\n- XprsActivity: me is the device and the profile; only callsign-shaped authors\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.16.10...v1.16.11",
-  "publishedAt": "2026-12-07T03:54:12Z",
+  "version": "1.16.12",
+  "tagName": "v1.16.12",
+  "name": "XPRS 1.16.12",
+  "body": "- Mail copies go to every chosen archiver and to stations in reach. A chosen archiver out of reach is no longer tried into the void or replaced: its copy waits for the socket or uplink that brings it back (3 days at most), and the adopted archiver is never swapped automatically. One more copy goes to a station in reach, the recipient's declared mailbox first, then the best archiver heard on Reticulum or the LAN. Over Bluetooth our own mail...\n- ...and 30 more changes.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.16.11...v1.16.12",
+  "publishedAt": "2026-12-07T11:11:22Z",
   "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.16.11-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.16.11/xprs-1.16.11-android-arm64-v8a.apk",
-      "size": 63151226,
-      "sha256": "43d9cba4da907383aff32a1f0581a6c9196174c18fd4e83847f297e5b8fd84d4"
+      "name": "xprs-1.16.12-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.16.12/xprs-1.16.12-android-arm64-v8a.apk",
+      "size": 63261818,
+      "sha256": "2bd75576a255e9c22365fd0b3cc9822001303236c79305ce635a365cfe82d23d"
     },
     {
-      "name": "xprs-1.16.11-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.16.11/xprs-1.16.11-android-armeabi-v7a.apk",
-      "size": 58023044,
-      "sha256": "b7fc3f995e5cd517f55894d71fab032651b9ee305295e12f372f80669595942c"
+      "name": "xprs-1.16.12-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.16.12/xprs-1.16.12-android-armeabi-v7a.apk",
+      "size": 58117252,
+      "sha256": "3eb862af99e86b19f8a7762e067494b11cbc719e0ce0fff8abf442b850ec8211"
     },
     {
-      "name": "xprs-1.16.11-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.16.11/xprs-1.16.11-android-x86_64.apk",
-      "size": 66657387,
-      "sha256": "9888bf94d3ba06b697ea4f4d861a221d59e6e62b3ea19e4fd2a3574b8b264fa7"
+      "name": "xprs-1.16.12-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.16.12/xprs-1.16.12-android-x86_64.apk",
+      "size": 66833515,
+      "sha256": "36ad4adce515e636ea0474a21052570c8c28bde701f5d134a1dcd46c45f40ab2"
     },
     {
-      "name": "xprs-1.16.11-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.16.11/xprs-1.16.11-linux-x64.tar.gz",
-      "size": 43097322,
-      "sha256": "6b3db72f10649f48511d47a30d81be068c8e2dc3fe51e119523786dbd2794508"
+      "name": "xprs-1.16.12-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.16.12/xprs-1.16.12-linux-x64.tar.gz",
+      "size": 43154235,
+      "sha256": "b77c9f220fa16222bad978639f6ad0b0286fa8b961db4b9a74e5524e91370ba7"
     },
     {
-      "name": "xprs-1.16.11-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.16.11/xprs-1.16.11-windows-x64-setup.exe",
-      "size": 37761114,
-      "sha256": "d8e5c262f9cfb05f84d6c38c3c307656aade78bae0666812d23d716eaf36b8e6"
+      "name": "xprs-1.16.12-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.16.12/xprs-1.16.12-windows-x64-setup.exe",
+      "size": 37819612,
+      "sha256": "430972b332653f449d9b9cd1c2e13096596ecac8d31f7e6175e0dead4fa450a0"
     }
   ]
 }
