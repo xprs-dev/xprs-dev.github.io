@@ -1,40 +1,40 @@
 {
-  "version": "1.16.14",
-  "tagName": "v1.16.14",
-  "name": "XPRS 1.16.14",
-  "body": "- Profile picture off the launcher header (name and callsign only); Chat's Drawn pictures switch reaches the page as ui.pictures (DrawnPictures), off = initials for rooms, an outline for people. Profiles can be deleted from Edit profile: copy the key, type the callsign; the only one is replaced by a new one first. Add profile no longer offers to restore a profile already on the device. Bundle Chat 0.10.44, Mesh 1.11.4, Check-in 0.12.7, Bots 0.13.1, XPRS...\n- ...and 8 more changes.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.16.13...v1.16.14",
-  "publishedAt": "2026-12-07T16:13:40Z",
+  "version": "1.16.15",
+  "tagName": "v1.16.15",
+  "name": "XPRS 1.16.15",
+  "body": "- Map drawer: below full a swipe on the list moves the drawer, so it opens to the whole screen; at full the list scrolls and 'Show the map' brings it back to half; settled, the list fits what shows, so its last row is reachable; the covered map is kept but not painted. A map group's drawer-state opens it at that height. A map report from before the wapp is loaded is dropped (it replaced Mesh's kept view). A wapp...\n- ...and 4 more changes.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.16.14...v1.16.15",
+  "publishedAt": "2026-12-07T20:32:21Z",
   "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.16.14-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.16.14/xprs-1.16.14-android-arm64-v8a.apk",
-      "size": 63278202,
-      "sha256": "5a6230723d63cfe21ca0f41dca36bbc57b48bc272cf94d29f01eca3fc0574004"
+      "name": "xprs-1.16.15-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.16.15/xprs-1.16.15-android-arm64-v8a.apk",
+      "size": 63282298,
+      "sha256": "8c6a48095f05ce58abaf96f8520eb8f04379d83613d103f6b2fb9d4d88adf31e"
     },
     {
-      "name": "xprs-1.16.14-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.16.14/xprs-1.16.14-android-armeabi-v7a.apk",
-      "size": 58166404,
-      "sha256": "facb31ae83847475a3c901c5e03beff02ab910d390de622a882e24d522e76659"
+      "name": "xprs-1.16.15-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.16.15/xprs-1.16.15-android-armeabi-v7a.apk",
+      "size": 58170500,
+      "sha256": "4f27f26b116a86f9036c9ddbdec069e8af77b483f2d1588d975400f0acbffa8d"
     },
     {
-      "name": "xprs-1.16.14-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.16.14/xprs-1.16.14-android-x86_64.apk",
-      "size": 66849899,
-      "sha256": "596447dbdc692a11e9b37c88497ba1cb1480452a6cb9205611526113cfa4c52f"
+      "name": "xprs-1.16.15-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.16.15/xprs-1.16.15-android-x86_64.apk",
+      "size": 66853995,
+      "sha256": "9f856f1832f15fadb66090a816d1bfbf6f3d3ce9f6de4e76216f8bc77a427dc5"
     },
     {
-      "name": "xprs-1.16.14-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.16.14/xprs-1.16.14-linux-x64.tar.gz",
-      "size": 43180989,
-      "sha256": "0eb29d5f9a9e635add1aeeca180981f7276dce650015686dc46aa1702ecd5da2"
+      "name": "xprs-1.16.15-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.16.15/xprs-1.16.15-linux-x64.tar.gz",
+      "size": 43183656,
+      "sha256": "24928117e111a8c322a08f009fb350a8b6ced8f26292d4ff400765956c0a6234"
     },
     {
-      "name": "xprs-1.16.14-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.16.14/xprs-1.16.14-windows-x64-setup.exe",
-      "size": 37845552,
-      "sha256": "5daad28c414b182e0f28f47659433825556ee80a3283df66f443378c5f91029e"
+      "name": "xprs-1.16.15-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.16.15/xprs-1.16.15-windows-x64-setup.exe",
+      "size": 37847745,
+      "sha256": "ad69109d69510cfc887a2bcb90669ce294097ebfda9c42167217022fed6815d8"
     }
   ]
 }
