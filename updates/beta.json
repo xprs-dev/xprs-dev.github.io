@@ -1,40 +1,40 @@
 {
-  "version": "1.16.12",
-  "tagName": "v1.16.12",
-  "name": "XPRS 1.16.12",
-  "body": "- Mail copies go to every chosen archiver and to stations in reach. A chosen archiver out of reach is no longer tried into the void or replaced: its copy waits for the socket or uplink that brings it back (3 days at most), and the adopted archiver is never swapped automatically. One more copy goes to a station in reach, the recipient's declared mailbox first, then the best archiver heard on Reticulum or the LAN. Over Bluetooth our own mail...\n- ...and 30 more changes.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.16.11...v1.16.12",
-  "publishedAt": "2026-12-07T11:11:22Z",
+  "version": "1.16.13",
+  "tagName": "v1.16.13",
+  "name": "XPRS 1.16.13",
+  "body": "- Boot after a reboot: never wait on the screen orientation\n- timeAgo speaks the person's language\n- Location page: says where the shared place comes from and how old the GPS fix is\n- ...and 3 more changes.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.16.12...v1.16.13",
+  "publishedAt": "2026-12-07T13:36:32Z",
   "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.16.12-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.16.12/xprs-1.16.12-android-arm64-v8a.apk",
-      "size": 63261818,
-      "sha256": "2bd75576a255e9c22365fd0b3cc9822001303236c79305ce635a365cfe82d23d"
+      "name": "xprs-1.16.13-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.16.13/xprs-1.16.13-android-arm64-v8a.apk",
+      "size": 63257722,
+      "sha256": "ad6476d3828fc7f42d826725d4f397acfd79dfb2b8885082ba52a2bfccc8067f"
     },
     {
-      "name": "xprs-1.16.12-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.16.12/xprs-1.16.12-android-armeabi-v7a.apk",
+      "name": "xprs-1.16.13-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.16.13/xprs-1.16.13-android-armeabi-v7a.apk",
       "size": 58117252,
-      "sha256": "3eb862af99e86b19f8a7762e067494b11cbc719e0ce0fff8abf442b850ec8211"
+      "sha256": "28c5357f59b3548877de3e04f028d29e26a457cb45d11471e1cc1e741f0f0562"
     },
     {
-      "name": "xprs-1.16.12-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.16.12/xprs-1.16.12-android-x86_64.apk",
+      "name": "xprs-1.16.13-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.16.13/xprs-1.16.13-android-x86_64.apk",
       "size": 66833515,
-      "sha256": "36ad4adce515e636ea0474a21052570c8c28bde701f5d134a1dcd46c45f40ab2"
+      "sha256": "aecf7e4a71286d9a35e09dcfed2c6e84bebf462a19fc080bf78fba6b4b050c46"
     },
     {
-      "name": "xprs-1.16.12-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.16.12/xprs-1.16.12-linux-x64.tar.gz",
-      "size": 43154235,
-      "sha256": "b77c9f220fa16222bad978639f6ad0b0286fa8b961db4b9a74e5524e91370ba7"
+      "name": "xprs-1.16.13-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.16.13/xprs-1.16.13-linux-x64.tar.gz",
+      "size": 43159218,
+      "sha256": "6efb41f9dfa7bc3f24fed06f2771d1c59533832f7c836ef87e1bef660b0643ca"
     },
     {
-      "name": "xprs-1.16.12-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.16.12/xprs-1.16.12-windows-x64-setup.exe",
-      "size": 37819612,
-      "sha256": "430972b332653f449d9b9cd1c2e13096596ecac8d31f7e6175e0dead4fa450a0"
+      "name": "xprs-1.16.13-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.16.13/xprs-1.16.13-windows-x64-setup.exe",
+      "size": 37816131,
+      "sha256": "abe669a0e40c02af239ebe11730a6f8e846c7defde94516dd2b36f7b249551ef"
     }
   ]
 }
