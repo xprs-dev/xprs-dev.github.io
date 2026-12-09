@@ -91,7 +91,7 @@ a{color:var(--accent)}
  * tool/sync_in.sh). Any other unknown address is a plain "not here". */
 (function(){
   var home=/^\/in\/?(index\.html)?$/i.test(location.pathname);
-  var m=/^\/in\/([a-z0-9][a-z0-9_-]{0,15})\/?$/i.exec(location.pathname);
+  var m=/^\/in\/([a-z0-9][a-z0-9_-]{0,15})(?:\/x6[a-z0-9]{2,5})?\/?$/i.exec(location.pathname);
   var st=document.getElementById('in-status');
   if(home){
     document.getElementById('in-kind').textContent='Archiver';

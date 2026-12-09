@@ -26,9 +26,14 @@
   // group, which is never named like a callsign (XPRS.md 7.3), so the two
   // cannot be mistaken. A group's page is the portal of a station that
   // keeps the group, opened on the group.
-  var seg = /^\/in\/([a-z0-9][a-z0-9_-]{0,15})\/?$/i.exec(location.pathname);
+  // xprs.dev/in/<station>/<x6>: a torrent (XPRS.md 10.11) at the station
+  // that holds it, opened in the portal's Library (XPRS_REMOTE.torrent); an
+  // invitation's secret stays after '#', which no server is sent.
+  var seg = /^\/in\/([a-z0-9][a-z0-9_-]{0,15})(?:\/(x6[a-z0-9]{2,5}))?\/?$/i.exec(location.pathname);
   var name = seg ? seg[1].toUpperCase() : '';
   var CALL = /^X[1-4][A-Z0-9]{2,5}(?:-[0-9]{1,2})?$/.test(name) ? name : '';
+  var TORRENT = seg && seg[2] && CALL ? seg[2].toUpperCase() : '';
+  if (seg && seg[2] && !CALL) seg = null;
   var GROUP = seg && !CALL && !/^INDEX(\.HTML)?$/.test(name) ? name : '';
   // xprs.dev/in/ itself: the visitor's own portal, on one of THEIR archivers
   // (the stations keeping their mail, XPRS.md 9.12), found on Reticulum and
@@ -820,7 +825,7 @@
   function install(html) {
     window.XMLHttpRequest = RnsXHR;
     window.fetch = rnsFetch;
-    window.XPRS_REMOTE = { station: CALL, gateway: gw, group: GROUP, home: HOME, ask: ask, use: use, archivers: knownArchivers,
+    window.XPRS_REMOTE = { station: CALL, gateway: gw, group: GROUP, torrent: TORRENT, home: HOME, ask: ask, use: use, archivers: knownArchivers,
       lib: BASE + 'lib/', install: installer };
     swapIn(html);
     appHead();
