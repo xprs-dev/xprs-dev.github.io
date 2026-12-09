@@ -1,40 +1,40 @@
 {
-  "version": "1.16.19",
-  "tagName": "v1.16.19",
-  "name": "XPRS 1.16.19",
-  "body": "- lxmfDestForCallsign's last resort looks the name up instead of normalising the whole directory per miss (performance.md 8.35)\n- Lookups that normalised every row, a log ring moved per line, five commits a second, directories rewritten whole (performance.md 8.35)\n- A receipt's release counts at once: only parking may read a second-old pending count\n- Core 0df7a27, XPRS 0.4.9, Mesh 1.11.15: a main isolate that keeps up (performance.md 8.34)\n- ...and 3 more changes.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.16.18...v1.16.19",
-  "publishedAt": "2026-12-09T18:11:21Z",
+  "version": "1.16.20",
+  "tagName": "v1.16.20",
+  "name": "XPRS 1.16.20",
+  "body": "- Chat scrolls without rebuilding what is off screen; wapp costs counted per minute (performance.md 8.36)\n- Chat 0.10.47: scrolling up to the oldest message drawn loads the 50 before it\n- Receive and custody costs counted per minute; MeshStore no longer compacts inside a commit (performance.md 8.36)\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.16.19...v1.16.20",
+  "publishedAt": "2026-12-09T20:50:47Z",
   "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.16.19-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.16.19/xprs-1.16.19-android-arm64-v8a.apk",
-      "size": 63655034,
-      "sha256": "856ba9af5a212d76424e2df0842ebc7f33ce80f6c8e4dccfa2a1a446d0a50001"
+      "name": "xprs-1.16.20-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.16.20/xprs-1.16.20-android-arm64-v8a.apk",
+      "size": 63724666,
+      "sha256": "46a4a2ca30c4d22774505530435f3b59ec0268f6ff49f5d1fd9349be07bb185b"
     },
     {
-      "name": "xprs-1.16.19-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.16.19/xprs-1.16.19-android-armeabi-v7a.apk",
-      "size": 58576004,
-      "sha256": "bdca314c84519666b86d8e038d37736673b4ecec56286b2b674933b7625d268f"
+      "name": "xprs-1.16.20-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.16.20/xprs-1.16.20-android-armeabi-v7a.apk",
+      "size": 58612868,
+      "sha256": "6dde709c7d7a8fdfd713f24ecd06e76f777b20f19d431a73b412bf3c9415db81"
     },
     {
-      "name": "xprs-1.16.19-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.16.19/xprs-1.16.19-android-x86_64.apk",
-      "size": 67292267,
-      "sha256": "6ec08d78c882db2564ad6a07403c0cbdf7e381c19bba0d1c727cfb3fe3c83532"
+      "name": "xprs-1.16.20-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.16.20/xprs-1.16.20-android-x86_64.apk",
+      "size": 67296363,
+      "sha256": "f900018aac47873cf8e04e81c4c4931c39aa4af7d6a40e3415e62f5ce468f26f"
     },
     {
-      "name": "xprs-1.16.19-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.16.19/xprs-1.16.19-linux-x64.tar.gz",
-      "size": 43381840,
-      "sha256": "4eb122b2756bd7fd34ef40466321af561a99b7153e384e6bd6f84185d3a7f083"
+      "name": "xprs-1.16.20-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.16.20/xprs-1.16.20-linux-x64.tar.gz",
+      "size": 43388568,
+      "sha256": "00ff3019e5216c16bf84b4728feaf3ef2acdf85a1021421a9cf10b426865704c"
     },
     {
-      "name": "xprs-1.16.19-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.16.19/xprs-1.16.19-windows-x64-setup.exe",
-      "size": 37994871,
-      "sha256": "524c72708ea887c63e9a6b3e80709c41f72fb785f32d10c5ea2d0d6f56dfdd7d"
+      "name": "xprs-1.16.20-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.16.20/xprs-1.16.20-windows-x64-setup.exe",
+      "size": 38003567,
+      "sha256": "56c5410497b37c634c31457a0873f4e17e7c350f98c7a2ddd5e913b4e8d7d107"
     }
   ]
 }
