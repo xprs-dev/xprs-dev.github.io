@@ -1,40 +1,40 @@
 {
-  "version": "1.16.17",
-  "tagName": "v1.16.17",
-  "name": "XPRS 1.16.17",
-  "body": "- Requests and Resources as Reticulum: request ids, response flags, bz2, metadata\n- Answer Reticulum link keepalives: a Python peer's idle link no longer closes\n- Announces can be stamped for Reticulum 1.6 nodes (RnsStamps.stampAnnounces)\n- Link keepalives as Reticulum: plaintext 0xFF, answered with 0xFE\n- Stamped link requests, as Reticulum 1.6\n- Stamped path requests, as Reticulum 1.6\n- ...and 23 more changes.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.16.16...v1.16.17",
-  "publishedAt": "2026-12-08T17:41:45Z",
+  "version": "1.16.18",
+  "tagName": "v1.16.18",
+  "name": "XPRS 1.16.18",
+  "body": "- A range read says why it came back empty\n- A follow looks again when its holder is back, not six hours later\n- A device leaves its identity with its archivers on the airing's cadence, not only beside a hears report\n- Request links say when a proof never came and when one was sent\n- Web chat page: opens in Global, not Local (portal abf10c3)\n- A path through a closed connection is no path\n- ...and 46 more changes.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.16.17...v1.16.18",
+  "publishedAt": "2026-12-09T15:15:28Z",
   "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.16.17-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.16.17/xprs-1.16.17-android-arm64-v8a.apk",
-      "size": 63483002,
-      "sha256": "1de7195ce3df41b8ac7cfc6312827991652ccbfc8bfe638cfbc74c0861393de4"
+      "name": "xprs-1.16.18-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.16.18/xprs-1.16.18-android-arm64-v8a.apk",
+      "size": 63655034,
+      "sha256": "4f3d917271baecc3d2b302e6d7839c2ac6fd8ba481f1c6a385fcb876ae36aa40"
     },
     {
-      "name": "xprs-1.16.17-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.16.17/xprs-1.16.17-android-armeabi-v7a.apk",
-      "size": 58326148,
-      "sha256": "e2b9308074f59b193687c2e6258196b0af0072037ca15f7ad00220bd2c54fca3"
+      "name": "xprs-1.16.18-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.16.18/xprs-1.16.18-android-armeabi-v7a.apk",
+      "size": 58559620,
+      "sha256": "413a85a30dfe9a58daf38c1659043519a7535bfdeb39aaff0f057ecb692141f6"
     },
     {
-      "name": "xprs-1.16.17-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.16.17/xprs-1.16.17-android-x86_64.apk",
-      "size": 66993259,
-      "sha256": "8f3ff5e3abcc0c8c29475ab94990f57f5c97beb4938ce76eb951db5b05cb412a"
+      "name": "xprs-1.16.18-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.16.18/xprs-1.16.18-android-x86_64.apk",
+      "size": 67161195,
+      "sha256": "8780bdb44bb3ebf441173ecb2b54d6d8f42a7bcbfc9239f5c6e7c4b12ac25b66"
     },
     {
-      "name": "xprs-1.16.17-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.16.17/xprs-1.16.17-linux-x64.tar.gz",
-      "size": 43260713,
-      "sha256": "707b7f0871ccc6ed9195adb751236808a553590b9716e88fd889a49ac2270f3e"
+      "name": "xprs-1.16.18-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.16.18/xprs-1.16.18-linux-x64.tar.gz",
+      "size": 43371577,
+      "sha256": "d468dcc123dc5094ae05d9e89d8e1ce0eaa9d0113a090e784fcd7bb066796b43"
     },
     {
-      "name": "xprs-1.16.17-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.16.17/xprs-1.16.17-windows-x64-setup.exe",
-      "size": 37897594,
-      "sha256": "781bf9e0320b555bed0c6118d3ec72597b8e644bdf72770edaeec16fd9dce5ac"
+      "name": "xprs-1.16.18-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.16.18/xprs-1.16.18-windows-x64-setup.exe",
+      "size": 37990515,
+      "sha256": "c8ca8adae4c63d46cea00e0eb687c15755590b77deaa2bf36adf4227bbc78c24"
     }
   ]
 }
