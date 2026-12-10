@@ -1,40 +1,40 @@
 {
-  "version": "1.16.21",
-  "tagName": "v1.16.21",
-  "name": "XPRS 1.16.21",
-  "body": "- Bridge: messages and sensor reports always cross; station talk reaches an addressee behind relays (performance.md 8.38)\n- Bridge LAN and Bluetooth like an iGate: one copy per lane, addressed traffic to its addressee, beacons rate-limited, no stale replays (performance.md 8.38)\n- Forwarder carries only what a person said; a re-offered copy is a duplicate by its content key (performance.md 8.37)\n- Custody carries only what a person said, once per station, read off the UI isolate (performance.md 8.37)\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.16.20...v1.16.21",
-  "publishedAt": "2026-12-10T07:21:26Z",
+  "version": "1.16.22",
+  "tagName": "v1.16.22",
+  "name": "XPRS 1.16.22",
+  "body": "- Collections: the door waits for collections still starting; a vanished archive stops quietly\n- MeshStore: a worker that comes up after close() is closed, not purged\n- Map keeps its bytes on the device; the notification counts everybody heard in 24 h\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.16.21...v1.16.22",
+  "publishedAt": "2026-12-10T10:03:03Z",
   "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.16.21-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.16.21/xprs-1.16.21-android-arm64-v8a.apk",
+      "name": "xprs-1.16.22-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.16.22/xprs-1.16.22-android-arm64-v8a.apk",
       "size": 63724666,
-      "sha256": "229f7a4a43c14aa3812ea64add94786f58a98c88e04e9582fb5e243b1d92fda7"
+      "sha256": "7d78fd49abce9124a427eb2fd1c84b5b6bc73e3f3348e845539b14663f38fe0b"
     },
     {
-      "name": "xprs-1.16.21-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.16.21/xprs-1.16.21-android-armeabi-v7a.apk",
+      "name": "xprs-1.16.22-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.16.22/xprs-1.16.22-android-armeabi-v7a.apk",
       "size": 58645636,
-      "sha256": "c0533d4c0bbf55c4b3e76f2699ac4ed951605c8e94a27b6e91cae1c3baa8ac58"
+      "sha256": "75aa6545a7a1516ddcc6ebfb62f1ae78073b72ba4d1517460089342b238e5bbb"
     },
     {
-      "name": "xprs-1.16.21-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.16.21/xprs-1.16.21-android-x86_64.apk",
+      "name": "xprs-1.16.22-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.16.22/xprs-1.16.22-android-x86_64.apk",
       "size": 67296363,
-      "sha256": "3c3a851dbcd36f88e0f1ebd62a06fe4350401651f348513cd8f1a7e5286fa9dd"
+      "sha256": "970f83812c5a7985b78acfa6ec32f38b07cbb9c81d969b4972f5ae2d40da125d"
     },
     {
-      "name": "xprs-1.16.21-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.16.21/xprs-1.16.21-linux-x64.tar.gz",
-      "size": 43400291,
-      "sha256": "72f932ad9cfc2446aff5cce203b2483884cf4d9043044ed38d89c65dcd5932cd"
+      "name": "xprs-1.16.22-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.16.22/xprs-1.16.22-linux-x64.tar.gz",
+      "size": 43408188,
+      "sha256": "1b6f290742d502eee8de74932ad5b815085d11b1baaf3b7e1b81d45c4f803d13"
     },
     {
-      "name": "xprs-1.16.21-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.16.21/xprs-1.16.21-windows-x64-setup.exe",
-      "size": 38010189,
-      "sha256": "ca6ac99c2e288ebec5980afbe0ae9c69c60fe433a33a10a7ee5b9dbeab0f7a3f"
+      "name": "xprs-1.16.22-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.16.22/xprs-1.16.22-windows-x64-setup.exe",
+      "size": 38011398,
+      "sha256": "390600ccc57acc358fb77b5efc7bbe1b4c23817ee820795d689cdba0de49ab24"
     }
   ]
 }
