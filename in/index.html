@@ -85,13 +85,28 @@ a{color:var(--accent)}
 </div>
 </main>
 <script>
-/* xprs.dev/in/<callsign> opens that station's portal over Reticulum
- * (/in/shell.js), xprs.dev/in/<group name or X5 callsign> a group's, and xprs.dev/in/ the visitor's own, on one
- * of their archivers (in/index.html is this file, copied by
- * tool/sync_in.sh). Any other unknown address is a plain "not here". */
+/* xprs.dev/<callsign> opens that station's portal over Reticulum
+ * (/in/shell.js), xprs.dev/<group name or X5 callsign> a group's, and
+ * xprs.dev/in/ the visitor's own, on one of their archivers (in/index.html
+ * is this file, copied by tool/sync_in.sh). The longer xprs.dev/in/<name>
+ * and xprs.dev/in/g/<name> open the same, as every link shared before the
+ * short form. Any other unknown address is a plain "not here". */
 (function(){
   var home=/^\/in\/?(index\.html)?$/i.test(location.pathname);
-  var m=/^\/in\/([a-z0-9][a-z0-9_-]{0,15})\/?$/i.exec(location.pathname);
+  /* The names a page of xprs.dev has, or may have, at the top: never a
+     group's short link. Real pages are served before this one, so the list
+     keeps the rest free for later; a callsign (X and a digit) is never one
+     of them, and a group named like one is linked as /in/<name>. The same
+     list as the core's kXprsShortLinkReserved, the chat wapp's
+     group_link() and the portal's groupLink(). */
+  var RESERVED=['in','g','docs','tool','updates','wapps','spec','firmware','app','apps',
+    'downloads','server','api','rns','lib','map','help','about','blog','admin','circle',
+    'index','well-known'];
+  var m=/^\/(in\/(?:g\/)?)?([a-z0-9][a-z0-9_-]{0,15})\/?$/i.exec(location.pathname);
+  if(m&&!m[1]&&RESERVED.indexOf(m[2].toLowerCase())>=0)m=null;
+  if(m)m=[m[0],m[2]];
+  /* in/shell.js takes the name from here: one reading of the address. */
+  window.XPRS_IN_NAME=m?m[1]:'';
   var st=document.getElementById('in-status');
   if(home){
     document.getElementById('in-kind').textContent='Archiver';

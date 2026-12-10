@@ -21,12 +21,14 @@
 (function () {
   'use strict';
   var BASE = '/in/';
-  // xprs.dev/in/<name>, in any case: a station by its callsign (X1 to X4,
+  // xprs.dev/<name>, in any case: a station by its callsign (X1 to X4,
   // XPRS.md 3), a closed group by its X5 callsign, and anything else an open
   // group, which is never named like a callsign (XPRS.md 7.3), so the two
   // cannot be mistaken. A group's page is the portal of a station that
   // keeps the group, opened on the group.
-  var seg = /^\/in\/([a-z0-9][a-z0-9_-]{0,15})\/?$/i.exec(location.pathname);
+  // The page that loads this read the address (404.html: xprs.dev/<name>,
+  // /in/<name> and /in/g/<name>); this is its answer.
+  var seg = window.XPRS_IN_NAME ? [location.pathname, window.XPRS_IN_NAME] : null;
   var name = seg ? seg[1].toUpperCase() : '';
   var CALL = /^X[1-4][A-Z0-9]{2,5}(?:-[0-9]{1,2})?$/.test(name) ? name : '';
   // xprs.dev/in/<x6>: a torrent (XPRS.md 10.11). Found as a group is (the
