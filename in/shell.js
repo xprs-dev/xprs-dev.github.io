@@ -42,7 +42,14 @@
   // that keeps the person's things. It is taken when its proof checks and
   // its administrator is the person; the portal opens on it in person mode
   // (XPRS_REMOTE.person), and CALL becomes the X3.
+  // With their devices off (or slow to answer), an archiver that keeps their
+  // words opens instead (XPRS.md 12.9: the gateway's own archiver when it
+  // holds them, and the archivers it names in `try`); KEPT says so.
   var PERSON = /^X1/.test(CALL) ? CALL.split('-')[0] : '';
+  var KEPT = false;
+  // How long the person's own device has before their archivers are asked
+  // too; whichever proves itself first is used.
+  var MINE_FIRST_MS = 8000;
   var GROUP = seg && !CALL && !/^INDEX(\.HTML)?$/.test(name) ? name : '';
   // xprs.dev/in/ itself: the visitor's own portal, on one of THEIR archivers
   // (the stations keeping their mail, XPRS.md 9.12), found on Reticulum and
@@ -208,7 +215,7 @@
   // proof checked again, and make the call once more.
   // [h]: request headers as JSON, or undefined (a Range on a file).
   function rawApi(method, path, query, b, h) {
-    return HOME ? window.XprsRns.api(method, path, query, b, CALL, h) : window.XprsRns.api(method, path, query, b, undefined, h);
+    return HOME || KEPT ? window.XprsRns.api(method, path, query, b, CALL, h) : window.XprsRns.api(method, path, query, b, undefined, h);
   }
   function api(method, path, query, b, h) {
     return rawApi(method, path, query, b, h).then(function (r) {
@@ -517,24 +524,11 @@
       return v;
     });
   }
-  function once(i) {
-    if (HOME) return onceHome(i);
-    if (GROUP) return onceGroup(i);
-    if (i >= gateways.length) return Promise.reject(new Error('no gateway reached ' + CALL));
-    var g = gateways[i];
-    step('gateway');
-    say('Gateway ' + g, false, true);
-    say('Looking for ' + CALL + '…');
-    return window.XprsRns.connect(g).then(function () {
-      step('station');
-      return window.XprsRns.resolve(CALL);
-    }).then(function (j) {
-      var r = JSON.parse(j);
-      if (!r.rns) throw new Error(g + ' has not heard ' + CALL + ' on Reticulum');
-      step('link');
-      say('Opening a link to ' + CALL + '…');
-      return window.XprsRns.open(r.rns);
-    }).then(function (ok) {
+  // The station itself (its own key), proven: what an address names.
+  function mine(rns, g) {
+    step('link');
+    say('Opening a link to ' + CALL + '…');
+    return window.XprsRns.open(rns).then(function (ok) {
       if (!ok) throw new Error('no link to ' + CALL + ' through ' + g);
       step('proof');
       say('Checking it is ' + CALL + '…');
@@ -546,7 +540,79 @@
       });
     }).then(function (v) {
       if (!v.ok) throw new Error('This is not ' + CALL + ': ' + v.why);
+      return v;
+    });
+  }
+  // An archiver that keeps PERSON's words (XPRS.md 12.9), through gateway
+  // [g] whose own archiver is [hs]: that one when it holds their posts, else
+  // the first of the ones it names in `try` to prove itself, else it, when it
+  // knows them at all.
+  function keptBy(hs, g) {
+    if (!hs) return Promise.reject(new Error(g + ' names no archiver of its own'));
+    say('Looking for an archiver that keeps ' + PERSON + '…');
+    return linkNamed(hs, g).then(function () {
+      return window.XprsRns.api('GET', '/api/xprs/history',
+        JSON.stringify({ call: PERSON, kind: 'identity,status,blog', limit: '20' }), null, hs);
+    }).then(function (r) {
+      var d = {};
+      try { d = JSON.parse(new TextDecoder().decode(r.body)) || {}; } catch (e) {}
+      var rows = d.rows || [];
+      var words = rows.some(function (x) { return x.type === 'status' || x.type === 'blog'; });
+      if (words) return { call: hs };
+      var named = uniq((d['try'] || []).map(function (c) { return String(c).toUpperCase().split('-')[0]; })
+        .filter(function (c) { return c !== hs && c !== PERSON; }));
+      var last = function (e) {
+        if (rows.length) return { call: hs };
+        throw e || new Error('no archiver keeps ' + PERSON);
+      };
+      return named.length ? race(named, g).then(function (w) { return { call: w.call, v: w.v }; }, last) : last();
+    }).then(function (w) {
+      return { ok: true, station: w.call, nick: w.v ? w.v.nick : '', kept: true };
+    });
+  }
+  // The person's own device first; their archivers once it has had
+  // MINE_FIRST_MS, or at once when it fails. The first proven wins; both
+  // failing fails with the device's reason.
+  function preferMine(own, other) {
+    return new Promise(function (ok, no) {
+      var done = false, started = false, mineErr = null, otherErr = null;
+      function win(v) { if (!done) { done = true; clearTimeout(t); ok(v); } }
+      function lose() { if (!done && mineErr && otherErr) { done = true; no(mineErr); } }
+      function start() {
+        if (started || done) return;
+        started = true;
+        other().then(win, function (e) { otherErr = e; say(e.message || String(e), true, true); lose(); });
+      }
+      var t = setTimeout(start, MINE_FIRST_MS);
+      own.then(win, function (e) {
+        mineErr = e;
+        say(e.message || String(e), true, true);
+        if (!started) start(); else lose();
+      });
+    });
+  }
+  function once(i) {
+    if (HOME) return onceHome(i);
+    if (GROUP) return onceGroup(i);
+    if (i >= gateways.length) return Promise.reject(new Error('no gateway reached ' + CALL));
+    var g = gateways[i], hs = '';
+    if (PERSON) { CALL = PERSON; KEPT = false; }
+    step('gateway');
+    say('Gateway ' + g, false, true);
+    say('Looking for ' + CALL + '…');
+    return window.XprsRns.connect(g).then(function (hello) {
+      try { hs = (JSON.parse(hello).station || '').toUpperCase().split('-')[0]; } catch (e) {}
+      linked = {};
+      step('station');
+      return window.XprsRns.resolve(CALL);
+    }).then(function (j) {
+      var r = JSON.parse(j);
+      var own = r.rns ? mine(r.rns, g) : Promise.reject(new Error(g + ' has not heard ' + CALL + ' on Reticulum'));
+      if (!PERSON) return own;
+      return preferMine(own, function () { return keptBy(hs, g); });
+    }).then(function (v) {
       if (v.station) CALL = v.station;
+      KEPT = !!v.kept;
       gw = g; nick = v.nick || '';
       memoSet({ gw: g });
     }).catch(function (e) {
@@ -861,7 +927,7 @@
   function install(html) {
     window.XMLHttpRequest = RnsXHR;
     window.fetch = rnsFetch;
-    window.XPRS_REMOTE = { station: CALL, gateway: gw, group: TORRENT ? '' : GROUP, torrent: TORRENT, home: HOME, person: PERSON, ask: ask, use: use, archivers: knownArchivers,
+    window.XPRS_REMOTE = { station: CALL, gateway: gw, group: TORRENT ? '' : GROUP, torrent: TORRENT, home: HOME, person: PERSON, kept: KEPT, ask: ask, use: use, archivers: knownArchivers,
       lib: BASE + 'lib/', install: installer };
     swapIn(html);
     appHead();
