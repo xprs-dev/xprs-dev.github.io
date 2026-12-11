@@ -1,40 +1,40 @@
 {
-  "version": "1.17.1",
-  "tagName": "v1.17.1",
-  "name": "XPRS 1.17.1",
-  "body": "- Groups are fetched from their holders; a directed page is not stopped after its 202\n- Devices 1.5.18 bundled: settings pages without their explanations\n- Devices 1.5.18: settings pages without their explanations\n- Inline people lists and empty details take the page's room only; Devices 1.5.17\n- Devices 1.5.17: a station's page is its status, then its settings\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.17.0...v1.17.1",
-  "publishedAt": "2026-12-10T14:36:54Z",
+  "version": "1.17.2",
+  "tagName": "v1.17.2",
+  "name": "XPRS 1.17.2",
+  "body": "- Free wapp engines: the Mesh page came up empty after a day\n- Web chat page: on a phone a conversation is the whole screen (portal e43b315)\n- Archiver gossip on the bench: a holder says its collection again once its archiver is reachable; a person is never taken for a catalog keeper\n- Short links: xprs.dev/<name> opens like /in/<name>; Chat 0.10.48 and the web page share it\n- Short links: xprs.dev/<name> written and read in one place (xprsWebLink)\n- ...and 12 more changes.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.17.1...v1.17.2",
+  "publishedAt": "2026-12-11T10:06:22Z",
   "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.17.1-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.1/xprs-1.17.1-android-arm64-v8a.apk",
-      "size": 63724666,
-      "sha256": "a08f5917d21ef72cb56a03520139b447970eb78ef3b8ff9d1bd3fa34874feace"
+      "name": "xprs-1.17.2-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.2/xprs-1.17.2-android-arm64-v8a.apk",
+      "size": 63990906,
+      "sha256": "22e944d360e9b623036a2c303c10fbe1a6e1ca83b52fa7d0a7dc65009ca7a2a8"
     },
     {
-      "name": "xprs-1.17.1-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.1/xprs-1.17.1-android-armeabi-v7a.apk",
-      "size": 58662020,
-      "sha256": "6831a0864260e99f0da5660291f7ba1012d078aee760daa11cd6774289516bb1"
+      "name": "xprs-1.17.2-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.2/xprs-1.17.2-android-armeabi-v7a.apk",
+      "size": 58981508,
+      "sha256": "352255b3639acf8a3551d723d5a0d47a1e5f8885dbfd669b922a29aff0420b97"
     },
     {
-      "name": "xprs-1.17.1-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.17.1/xprs-1.17.1-android-x86_64.apk",
-      "size": 67296363,
-      "sha256": "094eeb626083cddd99dadec548f70cfd509a5b75635b1859bb6921f8efb792d1"
+      "name": "xprs-1.17.2-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.17.2/xprs-1.17.2-android-x86_64.apk",
+      "size": 67632235,
+      "sha256": "8e35ce1aa688c47fdf7d3ad946c37cc741bf808557564904c190b9e3e32238d6"
     },
     {
-      "name": "xprs-1.17.1-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.17.1/xprs-1.17.1-linux-x64.tar.gz",
-      "size": 43409108,
-      "sha256": "2973df1d2e4718122cebb4e06011cc365849c817b921905d86503c95426b4c9b"
+      "name": "xprs-1.17.2-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.17.2/xprs-1.17.2-linux-x64.tar.gz",
+      "size": 43612442,
+      "sha256": "523bee67f4b4837b1fd2ac5167220428b1fdca96a4587e51d6c150fa4d59cd0c"
     },
     {
-      "name": "xprs-1.17.1-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.17.1/xprs-1.17.1-windows-x64-setup.exe",
-      "size": 38021332,
-      "sha256": "6216b2e5b361fa9d4a98d8820136ff4e0232c9c7075307ec92a961810c814669"
+      "name": "xprs-1.17.2-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.17.2/xprs-1.17.2-windows-x64-setup.exe",
+      "size": 38185845,
+      "sha256": "01b2e92422df50f190e864b675196c69ead97e4f9ffa6d9e8c568fbaa2102909"
     }
   ]
 }
