@@ -36,6 +36,13 @@
   // the portal's Library (XPRS_REMOTE.torrent). An invitation's secret
   // stays after '#', which no server is sent.
   var TORRENT = /^X6[A-Z0-9]{2,5}$/.test(name) ? name : '';
+  // xprs.dev/<x1>: a person's Homepage (app/docs/plan-homepage.md). An X1 is
+  // an identity and hosts nothing: its name resolves to the install it
+  // speaks from, and what answers there is that device's X3, the archiver
+  // that keeps the person's things. It is taken when its proof checks and
+  // its administrator is the person; the portal opens on it in person mode
+  // (XPRS_REMOTE.person), and CALL becomes the X3.
+  var PERSON = /^X1/.test(CALL) ? CALL.split('-')[0] : '';
   var GROUP = seg && !CALL && !/^INDEX(\.HTML)?$/.test(name) ? name : '';
   // xprs.dev/in/ itself: the visitor's own portal, on one of THEIR archivers
   // (the stations keeping their mail, XPRS.md 9.12), found on Reticulum and
@@ -488,6 +495,28 @@
       return onceGroup(i + 1);
     });
   }
+  // The X3 a proof names (its identity's f:), for a person's link.
+  function stationOf(p) {
+    try {
+      var m = /(?:^| )f:(X3[A-Z0-9]{2,5})(?:-[0-9]{1,2})?(?: |$)/.exec(JSON.parse(p).identity || '');
+      return m ? m[1] : '';
+    } catch (e) { return ''; }
+  }
+  // An X3 answering for PERSON: its own proof, then whether the person
+  // administers it (GET /api/admin, which any visitor reads).
+  function ownedBy(p, x3, n) {
+    var v = JSON.parse(window.XprsRns.verify(p, x3, n));
+    if (!v.ok) return v;
+    say('Checking ' + x3 + ' is ' + PERSON + '’s…');
+    return window.XprsRns.api('GET', '/api/admin', '{}', null).then(function (r) {
+      var d = {};
+      try { d = JSON.parse(new TextDecoder().decode(r.body)); } catch (e) {}
+      var a = String(d.admin || '').toUpperCase().split('-')[0];
+      if (a !== PERSON) return { ok: false, why: x3 + ' is not ' + PERSON + '’s station' };
+      v.station = x3;
+      return v;
+    });
+  }
   function once(i) {
     if (HOME) return onceHome(i);
     if (GROUP) return onceGroup(i);
@@ -510,9 +539,14 @@
       step('proof');
       say('Checking it is ' + CALL + '…');
       var n = nonce();
-      return window.XprsRns.prove(n).then(function (p) { return JSON.parse(window.XprsRns.verify(p, CALL, n)); });
+      return window.XprsRns.prove(n).then(function (p) {
+        var by = PERSON ? stationOf(p) : '';
+        if (!by || by === PERSON) return JSON.parse(window.XprsRns.verify(p, CALL, n));
+        return ownedBy(p, by, n);
+      });
     }).then(function (v) {
       if (!v.ok) throw new Error('This is not ' + CALL + ': ' + v.why);
+      if (v.station) CALL = v.station;
       gw = g; nick = v.nick || '';
       memoSet({ gw: g });
     }).catch(function (e) {
@@ -827,7 +861,7 @@
   function install(html) {
     window.XMLHttpRequest = RnsXHR;
     window.fetch = rnsFetch;
-    window.XPRS_REMOTE = { station: CALL, gateway: gw, group: TORRENT ? '' : GROUP, torrent: TORRENT, home: HOME, ask: ask, use: use, archivers: knownArchivers,
+    window.XPRS_REMOTE = { station: CALL, gateway: gw, group: TORRENT ? '' : GROUP, torrent: TORRENT, home: HOME, person: PERSON, ask: ask, use: use, archivers: knownArchivers,
       lib: BASE + 'lib/', install: installer };
     swapIn(html);
     appHead();
@@ -872,7 +906,7 @@
       install(html);
       if (HOME) learnFromHome();
     }).catch(function (e) {
-      failed('Can’t reach ' + (GROUP || CALL) + ' right now', e.message || String(e));
+      failed('Can’t reach ' + (GROUP || PERSON || CALL) + ' right now', e.message || String(e));
     });
   }
   appShell();
