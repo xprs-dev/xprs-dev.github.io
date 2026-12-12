@@ -47,6 +47,9 @@
   // holds them, and the archivers it names in `try`); KEPT says so.
   var PERSON = /^X1/.test(CALL) ? CALL.split('-')[0] : '';
   var KEPT = false;
+  // Opened on another of the person's devices than the one the gateway
+  // resolved (theirs(): that one hosts none of their rooms): its named link.
+  var NAMED = false;
   // How long the person's own device has before their archivers are asked
   // too; whichever proves itself first is used.
   var MINE_FIRST_MS = 8000;
@@ -103,9 +106,12 @@
       return r.text();
     });
   }
+  function hexOf(a) {
+    return Array.prototype.map.call(a, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+  }
   function nonce() {
     var a = new Uint8Array(12); crypto.getRandomValues(a);
-    return Array.prototype.map.call(a, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+    return hexOf(a);
   }
 
   // ---- the transport: /api/ over the link ----------------------------------
@@ -215,7 +221,7 @@
   // proof checked again, and make the call once more.
   // [h]: request headers as JSON, or undefined (a Range on a file).
   function rawApi(method, path, query, b, h) {
-    return HOME || KEPT ? window.XprsRns.api(method, path, query, b, CALL, h) : window.XprsRns.api(method, path, query, b, undefined, h);
+    return HOME || KEPT || NAMED ? window.XprsRns.api(method, path, query, b, CALL, h) : window.XprsRns.api(method, path, query, b, undefined, h);
   }
   function api(method, path, query, b, h) {
     return rawApi(method, path, query, b, h).then(function (r) {
@@ -254,7 +260,7 @@
       // reads thousands, 256 kB each).
       return onePartAtATime(function () {
         if (dropped && dropped()) return { status: 0 };
-        return api('GET', a.path, a.query, null, h);
+        return api('GET', a.path, a.query, null, h).then(function (r) { return elsewhere(a, h, r); });
       });
     }
     var key = a.path + '?' + a.query, now = Date.now(), g = gets[key];
@@ -263,6 +269,8 @@
     var p = fileGet(ref).then(function (kept) {
       if (kept) return kept;
       return oneAtATime(function () { return api('GET', a.path, a.query, null, h); }).then(function (r) {
+        return elsewhere(a, h, r);
+      }).then(function (r) {
         if (ref) filePut(ref, r, /"session"/.test(a.query));
         return r;
       });
@@ -274,6 +282,49 @@
     p.then(function (r) { if (!r.status && gets[key] && gets[key].p === p) delete gets[key]; },
            function () { if (gets[key] && gets[key].p === p) delete gets[key]; });
     return p;
+  }
+
+  // A file the station does not hold: its 404 names who does, the holders a
+  // `q:have` miss names (API-HTTP.md, file; XPRS.md 8.1, 12.9.2). The same
+  // reference is read there, in the order named, on the same API; a whole
+  // file is taken only when its bytes hash to the reference. The visited
+  // station's session is its own, so it is not passed on.
+  function elsewhere(a, h, r) {
+    var ref = fileRef(a.path);
+    if (!ref || r.status !== 404) return Promise.resolve(r);
+    var d = {};
+    try { d = JSON.parse(new TextDecoder().decode(r.body)) || {}; } catch (e) {}
+    var names = uniq((d['try'] || []).map(function (c) { return String(c).toUpperCase(); })
+      .filter(function (c) { return c !== CALL; }));
+    if (!names.length) return Promise.resolve(r);
+    var q = {};
+    try { q = JSON.parse(a.query) || {}; } catch (e) {}
+    delete q.session;
+    q = JSON.stringify(q);
+    var i = 0;
+    function next() {
+      if (i >= names.length) return r;
+      var c = names[i++];
+      return (linked[c] ? Promise.resolve() : linkNamed(c, gw)).then(function () {
+        return window.XprsRns.api('GET', a.path, q, null, c, h);
+      }).then(function (x) {
+        // 206: a part; 413: held, too large to send whole (read by range).
+        if (x.status === 206 || x.status === 413) return x;
+        if (x.status !== 200) return next();
+        return sameHash(ref, x.body).then(function (ok) { return ok ? x : next(); });
+      }, next);
+    }
+    return next();
+  }
+  // Whether [body] is the file [ref] names (XPRS.md 7.7: base64url or hex).
+  function sameHash(ref, body) {
+    if (!(window.crypto && crypto.subtle)) return Promise.resolve(false);
+    var want = ref.split('.')[0];
+    return crypto.subtle.digest('SHA-256', body).then(function (d) {
+      var b = new Uint8Array(d);
+      if (want.length === 64) return hexOf(b) === want.toLowerCase();
+      return btoa(String.fromCharCode.apply(null, b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') === want;
+    }, function () { return false; });
   }
 
   function RnsXHR() {
@@ -359,18 +410,55 @@
   var blobs = {};
   function blobFor(path) {
     if (!blobs[path]) blobs[path] = call('GET', path, null).then(function (r) {
+      // Larger than the station serves whole (413): read by range, a part
+      // (at most 256 kB over a link) at a time, as the map's tiles are.
+      if (r.status === 413) return byParts(path);
       if (r.status !== 200) throw new Error('HTTP ' + r.status);
-      return URL.createObjectURL(new Blob([r.body], { type: r.type || 'application/octet-stream' }));
+      return r;
+    }).then(function (r) {
+      return URL.createObjectURL(new Blob(r.parts || [r.body], { type: r.type || 'application/octet-stream' }));
     });
     return blobs[path];
+  }
+  // A file read whole by ranges (API-HTTP.md: Range, 206 with Content-Range),
+  // from the station or the holders its 404 names, and taken only when the
+  // bytes hash to the reference.
+  function byParts(path) {
+    var parts = [], got = 0, total = -1, type = '';
+    function more() {
+      return call('GET', path, null, { Range: 'bytes=' + got + '-' }).then(function (r) {
+        if (r.status !== 206 || !r.body || !r.body.length) throw new Error('HTTP ' + r.status);
+        var cr = '';
+        try { var h = JSON.parse(r.headers || '{}') || {}; for (var k in h) if (k.toLowerCase() === 'content-range') cr = String(h[k]); } catch (e) {}
+        var m = /\/(\d+)$/.exec(cr);
+        if (m) total = +m[1];
+        type = type || r.type;
+        parts.push(r.body); got += r.body.length;
+        return total > 0 && got < total ? more() : null;
+      });
+    }
+    return more().then(function () {
+      var all = new Uint8Array(got), o = 0;
+      parts.forEach(function (p) { all.set(p, o); o += p.length; });
+      return sameHash(fileRef(path.split('?')[0]), all).then(function (ok) {
+        if (!ok) throw new Error('not the file its reference names');
+        return { status: 200, type: type, parts: [all] };
+      });
+    });
   }
   function fix(el) {
     ['src', 'href', 'poster'].forEach(function (a) {
       var v = el.getAttribute && el.getAttribute(a);
       if (!v || v.indexOf('/api/xprs/file/') !== 0) return;
+      // A sound or a film the page already started: started again once its
+      // bytes are in (setting src drops a play() asked before).
+      var resume = /^(AUDIO|VIDEO)$/.test(el.tagName || '') && a === 'src' && (!el.paused || el.autoplay);
       el.setAttribute(a, '');
       el.setAttribute('data-rns-' + a, v);
-      blobFor(v).then(function (url) { el.setAttribute(a, url); }, function () {
+      blobFor(v).then(function (url) {
+        el.setAttribute(a, url);
+        if (resume) { var p = el.play(); if (p && p.catch) p.catch(function () {}); }
+      }, function () {
         if (el.onerror) try { el.onerror(); } catch (e) {}
       });
     });
@@ -570,6 +658,48 @@
       return { ok: true, station: w.call, nick: w.v ? w.v.nick : '', kept: true };
     });
   }
+  // A person with several devices (plan-homepage.md 4): the one the gateway
+  // resolved may host none of their rooms (a second desktop). Then the
+  // stations that one names as keeping the person (`try`, 12.9) are asked,
+  // in order, and the first that proves to be theirs (its administrator is
+  // the person) and hosts rooms is opened instead. Any failure keeps [v].
+  function json(r) { try { return JSON.parse(new TextDecoder().decode(r.body)) || {}; } catch (e) { return {}; } }
+  function roomsAt(c) {
+    return window.XprsRns.api('GET', '/api/rooms', '{}', null, c).then(function (r) {
+      return (json(r).rooms || []).length;
+    }, function () { return 0; });
+  }
+  function theirs(v, g) {
+    if (!PERSON || !v.station) return v;
+    return roomsAt(undefined).then(function (n) {
+      if (n) return v;
+      say('Looking for ' + PERSON + '’s other devices…');
+      return window.XprsRns.api('GET', '/api/xprs/history',
+        JSON.stringify({ call: PERSON, kind: 'identity', limit: '1' }), null).then(function (r) {
+        var cs = uniq((json(r)['try'] || []).map(function (c) { return String(c).toUpperCase().split('-')[0]; })
+          .filter(function (c) { return /^X3/.test(c) && c !== v.station; }));
+        var i = 0;
+        function next() {
+          if (i >= cs.length) return v;
+          var c = cs[i++];
+          say('Trying ' + c + '…', false, true);
+          return linkNamed(c, g).then(function (w) {
+            return window.XprsRns.api('GET', '/api/admin', '{}', null, c).then(function (r) {
+              var a = String(json(r).admin || '').toUpperCase().split('-')[0];
+              say(c + ': ' + (r.status || 'no answer') + ' ' + (a || 'no administrator'), false, true);
+              if (a !== PERSON) return next();
+              return roomsAt(c).then(function (k) {
+                say(c + ' hosts ' + k + ' rooms', false, true);
+                return k ? { ok: true, station: c, nick: w.nick || v.nick, named: true } : next();
+              });
+            });
+          }, function (e) { say(e.message || String(e), true, true); return next(); });
+        }
+        say('Other devices: ' + (cs.join(', ') || 'none'), false, true);
+        return next();
+      }, function () { return v; });
+    });
+  }
   // The person's own device first; their archivers once it has had
   // MINE_FIRST_MS, or at once when it fails. The first proven wins; both
   // failing fails with the device's reason.
@@ -596,7 +726,7 @@
     if (GROUP) return onceGroup(i);
     if (i >= gateways.length) return Promise.reject(new Error('no gateway reached ' + CALL));
     var g = gateways[i], hs = '';
-    if (PERSON) { CALL = PERSON; KEPT = false; }
+    if (PERSON) { CALL = PERSON; KEPT = false; NAMED = false; }
     step('gateway');
     say('Gateway ' + g, false, true);
     say('Looking for ' + CALL + '…');
@@ -609,10 +739,13 @@
       var r = JSON.parse(j);
       var own = r.rns ? mine(r.rns, g) : Promise.reject(new Error(g + ' has not heard ' + CALL + ' on Reticulum'));
       if (!PERSON) return own;
-      return preferMine(own, function () { return keptBy(hs, g); });
+      return preferMine(own, function () { return keptBy(hs, g); }).then(function (v) {
+        return v.kept ? v : theirs(v, g);
+      });
     }).then(function (v) {
       if (v.station) CALL = v.station;
       KEPT = !!v.kept;
+      NAMED = !!v.named;
       gw = g; nick = v.nick || '';
       memoSet({ gw: g });
     }).catch(function (e) {
