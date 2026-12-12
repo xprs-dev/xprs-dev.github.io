@@ -673,26 +673,34 @@
       return (json(r).rooms || []).length;
     }, function () { return 0; });
   }
-  // The first of [cs] (X3 callsigns) that proves to be the person's own
-  // device (its administrator is the person) and, with [rooms], hosts
-  // rooms: {ok, station, nick, named} over its named link, else null.
+  // One of [cs] (X3 callsigns) that proves to be the person's own device
+  // (its administrator is the person) and, with [rooms], hosts rooms:
+  // {ok, station, nick, named} over its named link, else null. Asked all at
+  // once, and given up after HERS_MS: a station that does not answer kept
+  // the page waiting for its link to time out, about 50 s (X1WATT behind
+  // X3TPVF, 2026-12-12), when the device already found could show it.
+  var HERS_MS = 8000;
   function hersAmong(cs, g, rooms) {
-    var i = 0;
-    function next() {
-      if (i >= cs.length) return null;
-      var c = cs[i++];
-      say('Trying ' + c + '…', false, true);
-      return linkNamed(c, g).then(function (w) {
-        return window.XprsRns.api('GET', '/api/admin', '{}', null, c).then(function (r) {
-          var a = String(json(r).admin || '').toUpperCase().split('-')[0];
-          say(c + ': ' + (a || 'no administrator'), false, true);
-          if (a !== PERSON) return next();
-          var mine = { ok: true, station: c, nick: w.nick || '', named: true };
-          return !rooms ? mine : roomsAt(c).then(function (k) { return k ? mine : next(); });
-        });
-      }, function (e) { say(e.message || String(e), true, true); return next(); });
-    }
-    return Promise.resolve(next());
+    if (!cs.length) return Promise.resolve(null);
+    return new Promise(function (ok) {
+      var left = cs.length, done = false;
+      var t = setTimeout(function () { finish(null); }, HERS_MS);
+      function finish(v) { if (done) return; done = true; clearTimeout(t); ok(v); }
+      function miss() { if (--left === 0) finish(null); }
+      cs.forEach(function (c) {
+        say('Trying ' + c + '…', false, true);
+        linkNamed(c, g).then(function (w) {
+          return window.XprsRns.api('GET', '/api/admin', '{}', null, c).then(function (r) {
+            var a = String(json(r).admin || '').toUpperCase().split('-')[0];
+            say(c + ': ' + (a || 'no administrator'), false, true);
+            if (a !== PERSON) return miss();
+            var mine = { ok: true, station: c, nick: w.nick || '', named: true };
+            if (!rooms) return finish(mine);
+            return roomsAt(c).then(function (k) { if (k) finish(mine); else miss(); });
+          });
+        }).then(null, function (e) { say(c + ': ' + (e.message || String(e)), true, true); miss(); });
+      });
+    });
   }
   function x3sIn(d, not) {
     return uniq((d['try'] || []).map(function (c) { return String(c).toUpperCase().split('-')[0]; })
