@@ -590,6 +590,14 @@
       return onceGroup(i + 1);
     });
   }
+  // Whether an /api/admin answer says the station is PERSON's: its owners
+  // (XPRS.md 11.9: the profiles on a phone, from its first start) or its
+  // administrator (claimed on the page).
+  function runBy(d) {
+    var base = function (c) { return String(c || '').toUpperCase().split('-')[0]; };
+    if (base(d.admin) === PERSON) return true;
+    return (d.owners || []).some(function (c) { return base(c) === PERSON; });
+  }
   // The X3 a proof names (its identity's f:), for a person's link.
   function stationOf(p) {
     try {
@@ -598,7 +606,7 @@
     } catch (e) { return ''; }
   }
   // An X3 answering for PERSON: its own proof, then whether the person
-  // administers it (GET /api/admin, which any visitor reads).
+  // owns or administers it (GET /api/admin, which any visitor reads).
   function ownedBy(p, x3, n) {
     var v = JSON.parse(window.XprsRns.verify(p, x3, n));
     if (!v.ok) return v;
@@ -606,8 +614,7 @@
     return window.XprsRns.api('GET', '/api/admin', '{}', null).then(function (r) {
       var d = {};
       try { d = JSON.parse(new TextDecoder().decode(r.body)); } catch (e) {}
-      var a = String(d.admin || '').toUpperCase().split('-')[0];
-      if (a !== PERSON) return { ok: false, why: x3 + ' is not ' + PERSON + '’s station' };
+      if (!runBy(d)) return { ok: false, why: x3 + ' is not ' + PERSON + '’s station' };
       v.station = x3;
       return v;
     });
@@ -691,9 +698,9 @@
         say('Trying ' + c + '…', false, true);
         linkNamed(c, g).then(function (w) {
           return window.XprsRns.api('GET', '/api/admin', '{}', null, c).then(function (r) {
-            var a = String(json(r).admin || '').toUpperCase().split('-')[0];
-            say(c + ': ' + (a || 'no administrator'), false, true);
-            if (a !== PERSON) return miss();
+            var d = json(r);
+            say(c + ': ' + (runBy(d) ? PERSON : 'not ' + PERSON + '’s'), false, true);
+            if (!runBy(d)) return miss();
             var mine = { ok: true, station: c, nick: w.nick || '', named: true };
             if (!rooms) return finish(mine);
             return roomsAt(c).then(function (k) { if (k) finish(mine); else miss(); });
