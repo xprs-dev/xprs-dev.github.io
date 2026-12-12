@@ -1,40 +1,40 @@
 {
-  "version": "1.17.4",
-  "tagName": "v1.17.4",
-  "name": "XPRS 1.17.4",
-  "body": "- Homepage 1.0.3 bundled\n- Homepage 1.0.3: the home text is kept as it is typed, until published\n- Homepage 1.0.1 bundled; publisher test: room for the signature (core 10118c9)\n- Homepage 1.0.1: sections as tiles (tap one, then show/hide or move it); Preview off the tabs\n- A wapp's long post is split with room for its signature, and kept\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.17.3...v1.17.4",
-  "publishedAt": "2026-12-11T17:10:50Z",
+  "version": "1.17.5",
+  "tagName": "v1.17.5",
+  "name": "XPRS 1.17.5",
+  "body": "- Homepage 1.2.1 under test\n- Homepage 1.2.1: sections named as the page names them, without numbers (they were cut off on a phone)\n- Homepage 1.2.0 under test: four tabs with distinct icons\n- Homepage 1.2.0: four tabs (Page, Write, Shared, People) with distinct icons\n- Web page from portal 66cb172: the person page reads collections through the shared reader, shows its archiver\n- File API: a 404 names who holds the file\n- Under test: web page from portal 4d2736a\n- ...and 13 more changes.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.17.4...v1.17.5",
+  "publishedAt": "2026-12-12T14:38:23Z",
   "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.17.4-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.4/xprs-1.17.4-android-arm64-v8a.apk",
-      "size": 64146648,
-      "sha256": "54985ef1f597a5d454e1d3884ddb0692393ef86389b0ca44b2116005f235d17c"
+      "name": "xprs-1.17.5-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.5/xprs-1.17.5-android-arm64-v8a.apk",
+      "size": 64183512,
+      "sha256": "9ef7125ea992d5da6cb3850c8e037b07bf2ab8e8e057ca7fb9dc60ddecfaf6f5"
     },
     {
-      "name": "xprs-1.17.4-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.4/xprs-1.17.4-android-armeabi-v7a.apk",
-      "size": 59034850,
-      "sha256": "3f43813e2ccb05542817200e888ca763d971707b63b74270057df025345b3019"
+      "name": "xprs-1.17.5-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.5/xprs-1.17.5-android-armeabi-v7a.apk",
+      "size": 59071714,
+      "sha256": "cc78cbfd80a483fa92c5c849c3e9a16be406091a7b882c8a0be6339f752807e3"
     },
     {
-      "name": "xprs-1.17.4-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.17.4/xprs-1.17.4-android-x86_64.apk",
-      "size": 67718345,
-      "sha256": "c42a5cec59766576453b873491ad7cfd3b30d6d84216bb8a20f928b1efd413d4"
+      "name": "xprs-1.17.5-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.17.5/xprs-1.17.5-android-x86_64.apk",
+      "size": 67755209,
+      "sha256": "71b69353ce78a9e8fe06242187d68500876629e666411a9619884307854a07a6"
     },
     {
-      "name": "xprs-1.17.4-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.17.4/xprs-1.17.4-linux-x64.tar.gz",
-      "size": 43637058,
-      "sha256": "a58d526e303fa2367b94279dd457edc94f201a4858f4d3580901ce1933649540"
+      "name": "xprs-1.17.5-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.17.5/xprs-1.17.5-linux-x64.tar.gz",
+      "size": 43676458,
+      "sha256": "480b16f9180fd2f620b88250533b0913acd2c7e8d7a78856563b7e15d07394af"
     },
     {
-      "name": "xprs-1.17.4-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.17.4/xprs-1.17.4-windows-x64-setup.exe",
-      "size": 38215525,
-      "sha256": "7f8d2513a7eb05c321be7e40e487c2b88558b79a5ac6b9eed1878c1f98bcf456"
+      "name": "xprs-1.17.5-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.17.5/xprs-1.17.5-windows-x64-setup.exe",
+      "size": 38253225,
+      "sha256": "be632f33902ec1d5954b6a48f6b02b2dc25136f189e3d1cc4d84fdb5f540a486"
     }
   ]
 }
