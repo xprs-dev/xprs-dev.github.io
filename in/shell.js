@@ -646,7 +646,10 @@
       try { d = JSON.parse(new TextDecoder().decode(r.body)) || {}; } catch (e) {}
       var rows = d.rows || [];
       var words = rows.some(function (x) { return x.type === 'status' || x.type === 'blog'; });
-      if (words) return { call: hs };
+      // Their own device first, when the archiver names it: the gateway may
+      // have resolved the person to an install they no longer run.
+      var own = x3sIn(d, hs);
+      if (words) return hersAmong(own, g, false).then(function (w) { return w ? { mine: w } : { call: hs }; });
       var named = uniq((d['try'] || []).map(function (c) { return String(c).toUpperCase().split('-')[0]; })
         .filter(function (c) { return c !== hs && c !== PERSON; }));
       var last = function (e) {
@@ -655,6 +658,7 @@
       };
       return named.length ? race(named, g).then(function (w) { return { call: w.call, v: w.v }; }, last) : last();
     }).then(function (w) {
+      if (w.mine) return w.mine;
       return { ok: true, station: w.call, nick: w.v ? w.v.nick : '', kept: true };
     });
   }
@@ -669,37 +673,46 @@
       return (json(r).rooms || []).length;
     }, function () { return 0; });
   }
+  // The first of [cs] (X3 callsigns) that proves to be the person's own
+  // device (its administrator is the person) and, with [rooms], hosts
+  // rooms: {ok, station, nick, named} over its named link, else null.
+  function hersAmong(cs, g, rooms) {
+    var i = 0;
+    function next() {
+      if (i >= cs.length) return null;
+      var c = cs[i++];
+      say('Trying ' + c + '…', false, true);
+      return linkNamed(c, g).then(function (w) {
+        return window.XprsRns.api('GET', '/api/admin', '{}', null, c).then(function (r) {
+          var a = String(json(r).admin || '').toUpperCase().split('-')[0];
+          say(c + ': ' + (a || 'no administrator'), false, true);
+          if (a !== PERSON) return next();
+          var mine = { ok: true, station: c, nick: w.nick || '', named: true };
+          return !rooms ? mine : roomsAt(c).then(function (k) { return k ? mine : next(); });
+        });
+      }, function (e) { say(e.message || String(e), true, true); return next(); });
+    }
+    return Promise.resolve(next());
+  }
+  function x3sIn(d, not) {
+    return uniq((d['try'] || []).map(function (c) { return String(c).toUpperCase().split('-')[0]; })
+      .filter(function (c) { return /^X3/.test(c) && c !== not; }));
+  }
   function theirs(v, g) {
     if (!PERSON || !v.station) return v;
-    return roomsAt(undefined).then(function (n) {
+    var at = v.named ? v.station : undefined;
+    return roomsAt(at).then(function (n) {
       if (n) return v;
       say('Looking for ' + PERSON + '’s other devices…');
       return window.XprsRns.api('GET', '/api/xprs/history',
-        JSON.stringify({ call: PERSON, kind: 'identity', limit: '1' }), null).then(function (r) {
-        var cs = uniq((json(r)['try'] || []).map(function (c) { return String(c).toUpperCase().split('-')[0]; })
-          .filter(function (c) { return /^X3/.test(c) && c !== v.station; }));
-        var i = 0;
-        function next() {
-          if (i >= cs.length) return v;
-          var c = cs[i++];
-          say('Trying ' + c + '…', false, true);
-          return linkNamed(c, g).then(function (w) {
-            return window.XprsRns.api('GET', '/api/admin', '{}', null, c).then(function (r) {
-              var a = String(json(r).admin || '').toUpperCase().split('-')[0];
-              say(c + ': ' + (r.status || 'no answer') + ' ' + (a || 'no administrator'), false, true);
-              if (a !== PERSON) return next();
-              return roomsAt(c).then(function (k) {
-                say(c + ' hosts ' + k + ' rooms', false, true);
-                return k ? { ok: true, station: c, nick: w.nick || v.nick, named: true } : next();
-              });
-            });
-          }, function (e) { say(e.message || String(e), true, true); return next(); });
-        }
-        say('Other devices: ' + (cs.join(', ') || 'none'), false, true);
-        return next();
+        JSON.stringify({ call: PERSON, kind: 'identity', limit: '1' }), null, at).then(function (r) {
+        return hersAmong(x3sIn(json(r), v.station), g, true).then(function (w) {
+          return w ? { ok: true, station: w.station, nick: w.nick || v.nick, named: true } : v;
+        });
       }, function () { return v; });
     });
   }
+
   // The person's own device first; their archivers once it has had
   // MINE_FIRST_MS, or at once when it fails. The first proven wins; both
   // failing fails with the device's reason.
