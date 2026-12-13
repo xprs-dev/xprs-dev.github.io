@@ -302,37 +302,64 @@
     return p;
   }
 
-  // A file the station does not hold: its 404 names who does, the holders a
-  // `q:have` miss names (API-HTTP.md, file; XPRS.md 8.1, 12.9.2). The same
-  // reference is read there, in the order named, on the same API; a whole
-  // file is taken only when its bytes hash to the reference. The visited
-  // station's session is its own, so it is not passed on.
+  // What the station does not hold, read where it is held, on the same API.
+  // A file: its 404 names who does, the holders a `q:have` miss names
+  // (API-HTTP.md, file; XPRS.md 8.1, 12.9.2), and a whole file is taken only
+  // when its bytes hash to the reference. A torrent (`history?room=<X6>`,
+  // XPRS.md 10.11): the devices its own key declared as holding it
+  // (`groups?g=<X6>`, `t:mailbox hold:`); a person's page served by another
+  // of their archivers lists their torrents that way. Those holders are also
+  // asked for that torrent's files when a file's 404 names nobody, and for
+  // its thumbnails (a thumbnail has no hash to check: only from them). The
+  // visited station's session is its own, so it is not passed on.
+  var torHolders = [];
   function elsewhere(a, h, r) {
-    var ref = fileRef(a.path);
-    if (!ref || r.status !== 404) return Promise.resolve(r);
-    var d = {};
-    try { d = JSON.parse(new TextDecoder().decode(r.body)) || {}; } catch (e) {}
-    var names = uniq((d['try'] || []).map(function (c) { return String(c).toUpperCase(); })
-      .filter(function (c) { return c !== CALL; }));
-    if (!names.length) return Promise.resolve(r);
-    var q = {};
+    if (r.status !== 404) return Promise.resolve(r);
+    var ref = fileRef(a.path), q = {};
     try { q = JSON.parse(a.query) || {}; } catch (e) {}
+    var x6 = !ref && a.path === '/api/xprs/history' && /^X6[A-Z0-9]{2,5}$/.test(String(q.room || '').toUpperCase()) ?
+      String(q.room).toUpperCase() : '';
+    if (!ref && !x6) return Promise.resolve(r);
+    var thumb = !!ref && String(q.thumb) === '1';
     delete q.session;
     q = JSON.stringify(q);
-    var i = 0;
-    function next() {
-      if (i >= names.length) return r;
-      var c = names[i++];
-      return (linked[c] ? Promise.resolve() : linkNamed(c, gw)).then(function () {
-        return window.XprsRns.api('GET', a.path, q, null, c, h);
-      }).then(function (x) {
-        // 206: a part; 413: held, too large to send whole (read by range).
-        if (x.status === 206 || x.status === 413) return x;
-        if (x.status !== 200) return next();
-        return sameHash(ref, x.body).then(function (ok) { return ok ? x : next(); });
-      }, next);
+    function others(cs) {
+      return uniq(cs.map(function (c) { return String(c).toUpperCase(); })).filter(function (c) { return c !== CALL; });
     }
-    return next();
+    var names;
+    if (x6) {
+      names = api('GET', '/api/xprs/groups', JSON.stringify({ g: x6 }), null).then(function (g) {
+        var d = {};
+        try { d = JSON.parse(new TextDecoder().decode(g.body)) || {}; } catch (e) {}
+        return others(d.holders || []);
+      }, function () { return []; });
+    } else {
+      var d = {};
+      try { d = JSON.parse(new TextDecoder().decode(r.body)) || {}; } catch (e) {}
+      names = Promise.resolve(thumb ? others(torHolders) : others((d['try'] || []).concat(torHolders)));
+    }
+    return names.then(function (cs) {
+      var i = 0;
+      function next() {
+        if (i >= cs.length) return r;
+        var c = cs[i++];
+        return (linked[c] ? Promise.resolve() : linkNamed(c, gw)).then(function () {
+          return window.XprsRns.api('GET', a.path, q, null, c, h);
+        }).then(function (x) {
+          if (x6) {
+            if (x.status !== 200) return next();
+            if (torHolders.indexOf(c) < 0) torHolders.push(c);
+            return x;
+          }
+          // 206: a part; 413: held, too large to send whole (read by range).
+          if (x.status === 206 || x.status === 413) return x;
+          if (x.status !== 200) return next();
+          if (thumb) return x;
+          return sameHash(ref, x.body).then(function (ok) { return ok ? x : next(); });
+        }, next);
+      }
+      return next();
+    });
   }
   // Whether [body] is the file [ref] names (XPRS.md 7.7: base64url or hex).
   function sameHash(ref, body) {
