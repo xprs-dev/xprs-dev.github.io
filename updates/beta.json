@@ -1,40 +1,40 @@
 {
-  "version": "1.17.7",
-  "tagName": "v1.17.7",
-  "name": "XPRS 1.17.7",
-  "body": "- Homepage 1.3.1 bundled: visits by people who did not sign in get a row\n- Homepage 1.3.1: visits by people who did not sign in get a row\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.17.6...v1.17.7",
-  "publishedAt": "2026-12-12T19:47:37Z",
+  "version": "1.17.9",
+  "tagName": "v1.17.9",
+  "name": "XPRS 1.17.9",
+  "body": "- pubspec.lock: zx 0.7.0; release.sh refuses a lock that does not match the pinned siblings\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.17.8...v1.17.9",
+  "publishedAt": "2026-12-13T12:16:46Z",
   "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.17.7-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.7/xprs-1.17.7-android-arm64-v8a.apk",
-      "size": 64171224,
-      "sha256": "418b1d062ec0405049dd817282ab985318b8bf468d9902071941d413e4105b87"
+      "name": "xprs-1.17.9-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.9/xprs-1.17.9-android-arm64-v8a.apk",
+      "size": 64437464,
+      "sha256": "285747c16015eff671c804db24a2521b2d4a2d78aa7ad27e8af2828a25e14893"
     },
     {
-      "name": "xprs-1.17.7-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.7/xprs-1.17.7-android-armeabi-v7a.apk",
-      "size": 59075810,
-      "sha256": "d4ca6487ab9b2405fb5d79583aff86f2f917f4f739289ef5c83b879e6067fe89"
+      "name": "xprs-1.17.9-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.9/xprs-1.17.9-android-armeabi-v7a.apk",
+      "size": 59407586,
+      "sha256": "a65d3e666631ad78c3c2984710b7c98b66346f0e2bd77245a1d84c8517453556"
     },
     {
-      "name": "xprs-1.17.7-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.17.7/xprs-1.17.7-android-x86_64.apk",
-      "size": 67742921,
-      "sha256": "5cefb02ad2521257c7bcc29b06faf598be8d08af4fe1c1dcf3ca9dcf78ed5f5f"
+      "name": "xprs-1.17.9-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.17.9/xprs-1.17.9-android-x86_64.apk",
+      "size": 68009161,
+      "sha256": "b583766d763145db49b46c31064d690269e3c5fad486fca7fd85c8674bae571e"
     },
     {
-      "name": "xprs-1.17.7-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.17.7/xprs-1.17.7-linux-x64.tar.gz",
-      "size": 43666212,
-      "sha256": "b8b15c7675e842af36009e2b941ad13f1fa6e298948249a58587c333a5dba995"
+      "name": "xprs-1.17.9-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.17.9/xprs-1.17.9-linux-x64.tar.gz",
+      "size": 43790254,
+      "sha256": "422e0d2792f395199ba9956c6b32fa102d321497e7a7b8f68e308e722e430ece"
     },
     {
-      "name": "xprs-1.17.7-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.17.7/xprs-1.17.7-windows-x64-setup.exe",
-      "size": 38240979,
-      "sha256": "606950ff2fd9bbb689f4f5a204f618452717091b078e46fded7d0bdd3e2f751b"
+      "name": "xprs-1.17.9-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.17.9/xprs-1.17.9-windows-x64-setup.exe",
+      "size": 38327338,
+      "sha256": "9bfbfe2d1097b7675caed2abd8a30efbdce8421b954be96099ddf13d34f2634b"
     }
   ]
 }
