@@ -52,7 +52,11 @@
   var NAMED = false;
   // How long the person's own device has before their archivers are asked
   // too; whichever proves itself first is used.
-  var MINE_FIRST_MS = 8000;
+  // How long the person's own device has to answer before the archivers that
+  // keep them are asked too (it is still taken if it answers first). 8 s, with
+  // HERS_MS after it, kept a person's page behind the shell for about 25 s
+  // when their phone was away (xprs.dev/x1watt, 2026-12-13).
+  var MINE_FIRST_MS = 2000;
   var GROUP = seg && !CALL && !/^INDEX(\.HTML)?$/.test(name) ? name : '';
   // xprs.dev/in/ itself: the visitor's own portal, on one of THEIR archivers
   // (the stations keeping their mail, XPRS.md 9.12), found on Reticulum and
@@ -64,7 +68,11 @@
   // place these elements are gone from it, and a later reach() says nothing.
   var box = document.getElementById('in-status'), logBox = document.getElementById('in-log');
   var LEGS = { gateway: 0, station: 1, link: 2, proof: 3, portal: 4 };
+  // What was said, with when (ms since start), kept after the portal took the
+  // page's place: how a slow visit is read afterwards (window.XPRS_TRAIL).
+  var T0 = Date.now(), trail = window.XPRS_TRAIL = [];
   function say(t, bad, quiet) {
+    if (trail.length < 200) trail.push((Date.now() - T0) + ' ' + (bad ? '! ' : '') + t);
     if (!box || !box.isConnected) return;
     if (!quiet) { box.textContent = t; box.className = bad ? 'bad' : ''; }
     if (!logBox) return;
@@ -685,7 +693,7 @@
       // Their own device first, when the archiver names it: the gateway may
       // have resolved the person to an install they no longer run.
       var own = x3sIn(d, hs);
-      if (words) return hersAmong(own, g, false).then(function (w) { return w ? { mine: w } : { call: hs }; });
+      if (words) return hersAmong(own, g, false, HERS_KEPT_MS).then(function (w) { return w ? { mine: w } : { call: hs }; });
       var named = uniq((d['try'] || []).map(function (c) { return String(c).toUpperCase().split('-')[0]; })
         .filter(function (c) { return c !== hs && c !== PERSON; }));
       var last = function (e) {
@@ -715,12 +723,14 @@
   // once, and given up after HERS_MS: a station that does not answer kept
   // the page waiting for its link to time out, about 50 s (X1WATT behind
   // X3TPVF, 2026-12-12), when the device already found could show it.
-  var HERS_MS = 8000;
-  function hersAmong(cs, g, rooms) {
+  // [ms]: how long they have; an archiver that already keeps the person's
+  // words waits HERS_KEPT_MS for them, not the whole HERS_MS.
+  var HERS_MS = 8000, HERS_KEPT_MS = 2000;
+  function hersAmong(cs, g, rooms, ms) {
     if (!cs.length) return Promise.resolve(null);
     return new Promise(function (ok) {
       var left = cs.length, done = false;
-      var t = setTimeout(function () { finish(null); }, HERS_MS);
+      var t = setTimeout(function () { finish(null); }, ms || HERS_MS);
       function finish(v) { if (done) return; done = true; clearTimeout(t); ok(v); }
       function miss() { if (--left === 0) finish(null); }
       cs.forEach(function (c) {
@@ -1117,7 +1127,10 @@
   function install(html) {
     window.XMLHttpRequest = RnsXHR;
     window.fetch = rnsFetch;
-    window.XPRS_REMOTE = { station: CALL, gateway: gw, group: TORRENT ? '' : GROUP, torrent: TORRENT, home: HOME, person: PERSON, kept: KEPT, ask: ask, use: use, archivers: knownArchivers,
+    // station, gateway and kept read live: the portal may be in place before
+    // the station is reached and known (startSoon).
+    window.XPRS_REMOTE = { get station() { return CALL; }, get gateway() { return gw; }, group: TORRENT ? '' : GROUP, torrent: TORRENT, home: HOME, person: PERSON,
+      get kept() { return KEPT; }, ask: ask, use: use, archivers: knownArchivers,
       lib: BASE + 'lib/', install: installer };
     swapIn(html);
     appHead();
@@ -1134,20 +1147,27 @@
   // archivers takes its place when it does not answer.
   function startEarly() {
     CALL = memo().home;
+    startSoon(learnFromHome, 'Can\u2019t reach an archiver right now');
+  }
+  // The portal at once, and the station reached meanwhile: every call waits
+  // for its proof (proven). A station's or a person's address took 25 s to
+  // show anything when the portal waited for the route (2026-12-13).
+  function startSoon(then, sorry) {
     libs().then(gatewayList).then(function () {
       var r = proven = reach();
       return getText(BASE + 'portal.html').then(function (html) {
         install(html);
-        r.then(learnFromHome, trouble);
+        r.then(then, trouble);
       });
     }).catch(function (e) {
-      failed('Can\u2019t reach an archiver right now', e.message || String(e));
+      failed(sorry, e.message || String(e));
     });
   }
   function start() {
     if (!CALL && !GROUP && !HOME) { failed('No station has this name'); return; }
     document.title = HOME ? 'XPRS' : (GROUP || CALL) + ' · XPRS';
     if (HOME && memo().home) { startEarly(); return; }
+    if (!HOME && !GROUP) { startSoon(function () {}, 'Can\u2019t reach ' + (PERSON || CALL) + ' right now'); return; }
     libs().then(gatewayList).then(function () {
       return reach();
     }).then(function () {
