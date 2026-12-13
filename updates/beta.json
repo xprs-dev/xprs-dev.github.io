@@ -1,40 +1,40 @@
 {
-  "version": "1.17.10",
-  "tagName": "v1.17.10",
-  "name": "XPRS 1.17.10",
-  "body": "- Launcher snapshot keyed by the profile id, not by a callsign read\n- Homepage 1.5.0: a blog: posts listed like one, read as articles, written in a real editor\n- Writing and reading formatted text: a WYSIWYG Markdown field for wapps; Homepage 1.5.0 bundled\n- Chat: a quote is a block with a bar down its whole side, in muted italics; link cards come quoted (core dc77288)\n- Link cards: the page's words go out as a Markdown quote, apart from the sender's\n- ...and 7 more changes.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.17.9...v1.17.10",
-  "publishedAt": "2026-12-13T18:24:24Z",
+  "version": "1.17.11",
+  "tagName": "v1.17.11",
+  "name": "XPRS 1.17.11",
+  "body": "- Launcher reads wapp icons again on every scan; Torrents 0.7.10 bundled; web page from portal 73b82ba\n- Torrents 0.7.10: the icon is the download arrow alone, without the peers' dots\n- Web page from portal 3d3d841: a torrent not read yet is asked again; plan-homepage phase 6: torrents listed when another archiver serves the page\n- Homepage 1.7.2 and Torrents 0.7.9 bundled; web page from portal ea52263\n- ...and 6 more changes.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.17.10...v1.17.11",
+  "publishedAt": "2026-12-13T22:43:38Z",
   "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.17.10-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.10/xprs-1.17.10-android-arm64-v8a.apk",
-      "size": 65953213,
-      "sha256": "a4d5a302c9ccb96fa8addad55a7b129a4844b2c147b92d5dc04e9e0542370f9a"
+      "name": "xprs-1.17.11-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.11/xprs-1.17.11-android-arm64-v8a.apk",
+      "size": 65957309,
+      "sha256": "2735ee4d772fed110dc52210c681f435f84fa80c2960ebf4fb898c9a0429992e"
     },
     {
-      "name": "xprs-1.17.10-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.10/xprs-1.17.10-android-armeabi-v7a.apk",
-      "size": 61169095,
-      "sha256": "54fcb44b449852918f76b65ace4ab8d19e934a70bbdbb955755170105a0c7e1e"
+      "name": "xprs-1.17.11-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.11/xprs-1.17.11-android-armeabi-v7a.apk",
+      "size": 61173191,
+      "sha256": "709bcd540639a12d1227213dd35dea2642f08fb4347e3b23aa8a09a6662afb84"
     },
     {
-      "name": "xprs-1.17.10-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.17.10/xprs-1.17.10-android-x86_64.apk",
-      "size": 69590446,
-      "sha256": "f5057eaead7a6e3cb10baf65b465a309fdd7122e215d459930ee52a850072bc4"
+      "name": "xprs-1.17.11-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.17.11/xprs-1.17.11-android-x86_64.apk",
+      "size": 69594542,
+      "sha256": "476a0cd1925748014b41bf5a782e66ac01ea5ea8bf82e96da295e995482482bb"
     },
     {
-      "name": "xprs-1.17.10-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.17.10/xprs-1.17.10-linux-x64.tar.gz",
-      "size": 44546260,
-      "sha256": "8ca9964fa3f5fb98ac681fa35f35043b3f3932cefd856b54160c59e71fca9945"
+      "name": "xprs-1.17.11-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.17.11/xprs-1.17.11-linux-x64.tar.gz",
+      "size": 44553698,
+      "sha256": "2a764f95fc212702cb92b1216479f83ede62f98f43477f318a9cca2e9fa20cb5"
     },
     {
-      "name": "xprs-1.17.10-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.17.10/xprs-1.17.10-windows-x64-setup.exe",
-      "size": 38856501,
-      "sha256": "66740e3eee0bd910c7b818c947abf273217f29f8dee091e966d27b810574bc60"
+      "name": "xprs-1.17.11-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.17.11/xprs-1.17.11-windows-x64-setup.exe",
+      "size": 38862513,
+      "sha256": "9d6e45fc33a45befc781c29704196903fc94ff5e3f72b05560d657de07586c95"
     }
   ]
 }
