@@ -422,7 +422,12 @@
     }).then(function (r) {
       return URL.createObjectURL(new Blob(r.parts || [r.body], { type: r.type || 'application/octet-stream' }));
     });
-    return blobs[path];
+    // A file that did not come (the link lost it, the station was busy) is
+    // asked for again the next time the page draws it, not refused for the
+    // rest of the visit.
+    var p = blobs[path];
+    p.catch(function () { if (blobs[path] === p) delete blobs[path]; });
+    return p;
   }
   // A file read whole by ranges (API-HTTP.md: Range, 206 with Content-Range),
   // from the station or the holders its 404 names, and taken only when the
