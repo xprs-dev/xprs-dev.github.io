@@ -176,6 +176,12 @@
   function fileRef(path) {
     return path.indexOf(FILE_PRE) === 0 && path.length > FILE_PRE.length ? path.slice(FILE_PRE.length) : '';
   }
+  // What a file is kept under: a picture's thumbnail (?thumb=1) apart from
+  // the picture itself.
+  function fileKey(a) {
+    var r = fileRef(a.path);
+    return r && /"thumb":"1"/.test(a.query) ? r + '.thumb' : r;
+  }
   function fileIdx() { try { return JSON.parse(localStorage.getItem(FILES_IDX) || '{}') || {}; } catch (e) { return {}; } }
   function fileIdxSet(m) { try { localStorage.setItem(FILES_IDX, JSON.stringify(m)); } catch (e) {} }
   function fileUsed(ref, size) {
@@ -239,7 +245,7 @@
   // until it proved itself, every call waits here.
   var proven = Promise.resolve();
   function call(method, u, body, hdr, dropped) {
-    var a = method === 'GET' && !(hdr && hdr.Range) ? apiPath(u) : null, ref = a ? fileRef(a.path) : '';
+    var a = method === 'GET' && !(hdr && hdr.Range) ? apiPath(u) : null, ref = a ? fileKey(a) : '';
     var first = ref ? fileGet(ref) : Promise.resolve(null);
     return first.then(function (kept) {
       // A kept file needs no station: it does not wait for its proof.
@@ -269,7 +275,7 @@
     }
     var key = a.path + '?' + a.query, now = Date.now(), g = gets[key];
     if (g && now - g.t < GET_REUSE_MS) return g.p;
-    var ref = fileRef(a.path);
+    var ref = fileKey(a);
     var p = fileGet(ref).then(function (kept) {
       if (kept) return kept;
       return oneAtATime(function () { return api('GET', a.path, a.query, null, h); }).then(function (r) {
