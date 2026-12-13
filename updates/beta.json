@@ -2,7 +2,7 @@
   "version": "1.17.9",
   "tagName": "v1.17.9",
   "name": "XPRS 1.17.9",
-  "body": "- pubspec.lock: zx 0.7.0; release.sh refuses a lock that does not match the pinned siblings\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.17.8...v1.17.9",
+  "body": "Beta on the way to 1.18.0 (v1.17.8 was tagged but its build failed; this replaces it).\n\n**Torrents (0.7.8)**\n- Picture thumbnails: kept in each torrent's .zx catalog, made once on the device, shown in file lists and in the web page's grid (the full photo only opens in the viewer). Followers get them with the catalog.\n- Refresh removes files deleted from a torrent's folder and says what changed (\"Refreshed: 2 new, 1 removed\").\n- Making a torrent public keeps its access list; making it private again restores it.\n- Clearer wording: Edit details, Refresh, Visibility, Source folders, Add people.\n- Earlier in this cycle: privacy changes after creation, source folders in Details, groups (X5) and npubs in Add people.\n\n**Web page**\n- Torrent picture grids load thumbnails, so a folder of photos opens much faster over Reticulum.\n\n**Build**\n- zx 0.7.0; release.sh checks the lock file the F-Droid build enforces before tagging.",
   "publishedAt": "2026-12-13T12:16:46Z",
   "prerelease": true,
   "assets": [
