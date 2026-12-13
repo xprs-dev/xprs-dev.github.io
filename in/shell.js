@@ -537,7 +537,7 @@
     }).then(function (ok) {
       if (!ok) throw new Error('no link to ' + c + ' through ' + g);
       var n = nonce();
-      return window.XprsRns.prove(n).then(function (p) { return JSON.parse(window.XprsRns.verify(p, c, n)); });
+      return window.XprsRns.prove(n).then(function (p) { return verified(p, c, n); });
     }).then(function (v) {
       if (!v.ok) throw new Error('This is not ' + c + ': ' + v.why);
       return v;
@@ -603,6 +603,20 @@
     return (d.owners || []).some(function (c) { return base(c) === PERSON; });
   }
   // The X3 a proof names (its identity's f:), for a person's link.
+  // A station's /xprs/prove answer as rns.js checks it: each wire read with
+  // the page's packet codec (in/xprs_packet.js), its fields, the signed
+  // text (xpCanon) and sig. rns.js reads no wire itself.
+  function proofParts(p) {
+    var o = {}, read = function (w) {
+      var f = xpParse(w);
+      if (!f) return {};
+      f.signed = xpCanon(w);
+      return f;
+    };
+    try { o = JSON.parse(p); } catch (e) { return '{}'; }
+    return JSON.stringify({ link: o.link || '', identity: read(o.identity), session: read(o.session) });
+  }
+  function verified(p, c, n) { return JSON.parse(window.XprsRns.verify(proofParts(p), c, n)); }
   // Read with the page's packet codec (in/xprs_packet.js, xpGet).
   function stationOf(p) {
     var f;
@@ -612,7 +626,7 @@
   // An X3 answering for PERSON: its own proof, then whether the person
   // owns or administers it (GET /api/admin, which any visitor reads).
   function ownedBy(p, x3, n) {
-    var v = JSON.parse(window.XprsRns.verify(p, x3, n));
+    var v = verified(p, x3, n);
     if (!v.ok) return v;
     say('Checking ' + x3 + ' is ' + PERSON + '’s…');
     return window.XprsRns.api('GET', '/api/admin', '{}', null).then(function (r) {
@@ -634,7 +648,7 @@
       var n = nonce();
       return window.XprsRns.prove(n).then(function (p) {
         var by = PERSON ? stationOf(p) : '';
-        if (!by || by === PERSON) return JSON.parse(window.XprsRns.verify(p, CALL, n));
+        if (!by || by === PERSON) return verified(p, CALL, n);
         return ownedBy(p, by, n);
       });
     }).then(function (v) {
@@ -835,7 +849,7 @@
       return window.XprsRns.open(key, c).then(function (ok) {
         if (!ok) throw new Error('no link to ' + c + ' through ' + g);
         var n = nonce();
-        return window.XprsRns.prove(n, c).then(function (p) { return JSON.parse(window.XprsRns.verify(p, c, n)); });
+        return window.XprsRns.prove(n, c).then(function (p) { return verified(p, c, n); });
       }).then(function (v) {
         if (!v.ok) throw new Error('This is not ' + c + ': ' + v.why);
         var k = memo().keys || {}; k[c] = key; memoSet({ keys: k });
