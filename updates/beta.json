@@ -1,40 +1,40 @@
 {
-  "version": "1.17.9",
-  "tagName": "v1.17.9",
-  "name": "XPRS 1.17.9",
-  "body": "Beta on the way to 1.18.0 (v1.17.8 was tagged but its build failed; this replaces it).\n\n**Torrents (0.7.8)**\n- Picture thumbnails: kept in each torrent's .zx catalog, made once on the device, shown in file lists and in the web page's grid (the full photo only opens in the viewer). Followers get them with the catalog.\n- Refresh removes files deleted from a torrent's folder and says what changed (\"Refreshed: 2 new, 1 removed\").\n- Making a torrent public keeps its access list; making it private again restores it.\n- Clearer wording: Edit details, Refresh, Visibility, Source folders, Add people.\n- Earlier in this cycle: privacy changes after creation, source folders in Details, groups (X5) and npubs in Add people.\n\n**Web page**\n- Torrent picture grids load thumbnails, so a folder of photos opens much faster over Reticulum.\n\n**Build**\n- zx 0.7.0; release.sh checks the lock file the F-Droid build enforces before tagging.",
-  "publishedAt": "2026-12-13T12:16:46Z",
+  "version": "1.17.10",
+  "tagName": "v1.17.10",
+  "name": "XPRS 1.17.10",
+  "body": "- Launcher snapshot keyed by the profile id, not by a callsign read\n- Homepage 1.5.0: a blog: posts listed like one, read as articles, written in a real editor\n- Writing and reading formatted text: a WYSIWYG Markdown field for wapps; Homepage 1.5.0 bundled\n- Chat: a quote is a block with a bar down its whole side, in muted italics; link cards come quoted (core dc77288)\n- Link cards: the page's words go out as a Markdown quote, apart from the sender's\n- ...and 7 more changes.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.17.9...v1.17.10",
+  "publishedAt": "2026-12-13T18:24:24Z",
   "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.17.9-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.9/xprs-1.17.9-android-arm64-v8a.apk",
-      "size": 64437464,
-      "sha256": "285747c16015eff671c804db24a2521b2d4a2d78aa7ad27e8af2828a25e14893"
+      "name": "xprs-1.17.10-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.10/xprs-1.17.10-android-arm64-v8a.apk",
+      "size": 65953213,
+      "sha256": "a4d5a302c9ccb96fa8addad55a7b129a4844b2c147b92d5dc04e9e0542370f9a"
     },
     {
-      "name": "xprs-1.17.9-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.9/xprs-1.17.9-android-armeabi-v7a.apk",
-      "size": 59407586,
-      "sha256": "a65d3e666631ad78c3c2984710b7c98b66346f0e2bd77245a1d84c8517453556"
+      "name": "xprs-1.17.10-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.10/xprs-1.17.10-android-armeabi-v7a.apk",
+      "size": 61169095,
+      "sha256": "54fcb44b449852918f76b65ace4ab8d19e934a70bbdbb955755170105a0c7e1e"
     },
     {
-      "name": "xprs-1.17.9-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.17.9/xprs-1.17.9-android-x86_64.apk",
-      "size": 68009161,
-      "sha256": "b583766d763145db49b46c31064d690269e3c5fad486fca7fd85c8674bae571e"
+      "name": "xprs-1.17.10-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.17.10/xprs-1.17.10-android-x86_64.apk",
+      "size": 69590446,
+      "sha256": "f5057eaead7a6e3cb10baf65b465a309fdd7122e215d459930ee52a850072bc4"
     },
     {
-      "name": "xprs-1.17.9-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.17.9/xprs-1.17.9-linux-x64.tar.gz",
-      "size": 43790254,
-      "sha256": "422e0d2792f395199ba9956c6b32fa102d321497e7a7b8f68e308e722e430ece"
+      "name": "xprs-1.17.10-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.17.10/xprs-1.17.10-linux-x64.tar.gz",
+      "size": 44546260,
+      "sha256": "8ca9964fa3f5fb98ac681fa35f35043b3f3932cefd856b54160c59e71fca9945"
     },
     {
-      "name": "xprs-1.17.9-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.17.9/xprs-1.17.9-windows-x64-setup.exe",
-      "size": 38327338,
-      "sha256": "9bfbfe2d1097b7675caed2abd8a30efbdce8421b954be96099ddf13d34f2634b"
+      "name": "xprs-1.17.10-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.17.10/xprs-1.17.10-windows-x64-setup.exe",
+      "size": 38856501,
+      "sha256": "66740e3eee0bd910c7b818c947abf273217f29f8dee091e966d27b810574bc60"
     }
   ]
 }
