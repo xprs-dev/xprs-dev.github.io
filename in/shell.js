@@ -98,6 +98,10 @@
       document.head.appendChild(s);
     });
   }
+  // The page's packet codec and Reticulum for the browser.
+  function libs() {
+    return load(BASE + 'xprs_packet.js').then(function () { return load(BASE + 'rns.js'); });
+  }
   // The app's own files. Installed (sw.js), they come from the device and
   // the network is not asked; an update is asked for once a day (appShell).
   function getText(url) {
@@ -599,11 +603,11 @@
     return (d.owners || []).some(function (c) { return base(c) === PERSON; });
   }
   // The X3 a proof names (its identity's f:), for a person's link.
+  // Read with the page's packet codec (in/xprs_packet.js, xpGet).
   function stationOf(p) {
-    try {
-      var m = /(?:^| )f:(X3[A-Z0-9]{2,5})(?:-[0-9]{1,2})?(?: |$)/.exec(JSON.parse(p).identity || '');
-      return m ? m[1] : '';
-    } catch (e) { return ''; }
+    var f;
+    try { f = xpGet(JSON.parse(p).identity || '', 'f').toUpperCase().split('-')[0]; } catch (e) { return ''; }
+    return f.slice(0, 2) === 'X3' ? f : '';
   }
   // An X3 answering for PERSON: its own proof, then whether the person
   // owns or administers it (GET /api/admin, which any visitor reads).
@@ -1105,7 +1109,7 @@
   // archivers takes its place when it does not answer.
   function startEarly() {
     CALL = memo().home;
-    load(BASE + 'rns.js').then(gatewayList).then(function () {
+    libs().then(gatewayList).then(function () {
       var r = proven = reach();
       return getText(BASE + 'portal.html').then(function (html) {
         install(html);
@@ -1119,7 +1123,7 @@
     if (!CALL && !GROUP && !HOME) { failed('No station has this name'); return; }
     document.title = HOME ? 'XPRS' : (GROUP || CALL) + ' · XPRS';
     if (HOME && memo().home) { startEarly(); return; }
-    load(BASE + 'rns.js').then(gatewayList).then(function () {
+    libs().then(gatewayList).then(function () {
       return reach();
     }).then(function () {
       step('portal');
