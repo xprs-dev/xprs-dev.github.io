@@ -674,11 +674,11 @@
   function ownedBy(p, x3, n) {
     var v = verified(p, x3, n);
     if (!v.ok) return v;
-    say('Checking ' + x3 + ' is ' + PERSON + '’s…');
+    say('Checking ' + x3 + ' belongs to ' + PERSON + '…');
     return window.XprsRns.api('GET', '/api/admin', '{}', null).then(function (r) {
       var d = {};
       try { d = JSON.parse(new TextDecoder().decode(r.body)); } catch (e) {}
-      if (!runBy(d)) return { ok: false, why: x3 + ' is not ' + PERSON + '’s station' };
+      if (!runBy(d)) return { ok: false, why: x3 + ' does not belong to ' + PERSON };
       v.station = x3;
       return v;
     });
@@ -765,7 +765,7 @@
         linkNamed(c, g).then(function (w) {
           return window.XprsRns.api('GET', '/api/admin', '{}', null, c).then(function (r) {
             var d = json(r);
-            say(c + ': ' + (runBy(d) ? PERSON : 'not ' + PERSON + '’s'), false, true);
+            say(c + ': ' + (runBy(d) ? PERSON : 'not ' + PERSON), false, true);
             if (!runBy(d)) return miss();
             var mine = { ok: true, station: c, nick: w.nick || '', named: true };
             if (!rooms) return finish(mine);
@@ -784,7 +784,7 @@
     var at = v.named ? v.station : undefined;
     return roomsAt(at).then(function (n) {
       if (n) return v;
-      say('Looking for ' + PERSON + '’s other devices…');
+      say('Looking for other devices of ' + PERSON + '…');
       return window.XprsRns.api('GET', '/api/xprs/history',
         JSON.stringify({ call: PERSON, kind: 'identity', limit: '1' }), null, at).then(function (r) {
         return hersAmong(x3sIn(json(r), v.station), g, true).then(function (w) {
@@ -1083,7 +1083,7 @@
     var d = document.createElement('div');
     d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:84px;z-index:99;background:#262220;color:#fff;' +
       'border:1px solid rgba(255,168,106,.4);border-radius:10px;padding:10px 14px;font:14px system-ui,sans-serif';
-    d.innerHTML = 'Can\u2019t reach an archiver right now \u00b7 <a href="" style="color:#ffa86a">Try again</a>';
+    d.innerHTML = 'Cannot reach an archiver right now \u00b7 <a href="" style="color:#ffa86a">Try again</a>';
     document.body.appendChild(d);
   }
   // ---- the app on the device -------------------------------------------
@@ -1174,7 +1174,7 @@
   // archivers takes its place when it does not answer.
   function startEarly() {
     CALL = memo().home;
-    startSoon(learnFromHome, 'Can\u2019t reach an archiver right now');
+    startSoon(learnFromHome, 'Cannot reach an archiver right now');
   }
   // The portal at once, and the station reached meanwhile: every call waits
   // for its proof (proven). A station's or a person's address took 25 s to
@@ -1194,7 +1194,7 @@
     if (!CALL && !GROUP && !HOME) { failed('No station has this name'); return; }
     document.title = HOME ? 'XPRS' : (GROUP || CALL) + ' · XPRS';
     if (HOME && memo().home) { startEarly(); return; }
-    if (!HOME && !GROUP) { startSoon(function () {}, 'Can\u2019t reach ' + (PERSON || CALL) + ' right now'); return; }
+    if (!HOME && !GROUP) { startSoon(function () {}, 'Cannot reach ' + (PERSON || CALL) + ' right now'); return; }
     libs().then(gatewayList).then(function () {
       return reach();
     }).then(function () {
@@ -1209,7 +1209,7 @@
       install(html);
       if (HOME) learnFromHome();
     }).catch(function (e) {
-      failed('Can’t reach ' + (GROUP || PERSON || CALL) + ' right now', e.message || String(e));
+      failed('Cannot reach ' + (GROUP || PERSON || CALL) + ' right now', e.message || String(e));
     });
   }
   appShell();
