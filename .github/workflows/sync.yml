@@ -59,7 +59,7 @@ jobs:
       # 1.5.0 the XPRS core is its own repository, xprs-dev/core.
       # zx, the stores' database, is core's own path dependency at
       # ../../x1watt/zx as seen from core/, i.e. beside this workspace.
-      - name: Fetch reticulum-dart, core and zx (path dependencies of the app)
+      - name: Fetch reticulum-dart, core, mtproto-dart and zx (path dependencies of the app)
         run: |
           set -euo pipefail
           fetch() {
@@ -79,6 +79,10 @@ jobs:
           fetch reticulum-dart reticulum-dart "$(cat app/.reticulum-dart-commit 2>/dev/null || true)"
           fetch core core "$(cat app/.core-commit 2>/dev/null || true)"
           fetch x1watt/zx ../x1watt/zx "$(cat app/.zx-commit 2>/dev/null || true)"
+          # Since 1.17.13 core also needs its Telegram client beside it.
+          if [ -f app/.mtproto-dart-commit ]; then
+            fetch mtproto-dart mtproto-dart "$(cat app/.mtproto-dart-commit)"
+          fi
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
