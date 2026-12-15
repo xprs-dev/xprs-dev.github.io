@@ -1,40 +1,40 @@
 {
-  "version": "1.17.14",
-  "tagName": "v1.17.14",
-  "name": "XPRS 1.17.14",
-  "body": "- Telegram page: no API key form; the build carries it\n- Telegram: XPRS's API id and hash are in every build; nobody is asked for one\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.17.13...v1.17.14",
-  "publishedAt": "2026-12-15T02:07:32Z",
+  "version": "1.17.15",
+  "tagName": "v1.17.15",
+  "name": "XPRS 1.17.15",
+  "body": "- Background wapps restart on a profile switch; Chat 0.10.57; perf 8.42: Telegram history one per turn, no receipts for account chats, VM sampler\n- Chat 0.10.57: one-to-one previews read 'You: …' for own words and drop the peer's name\n- Telegram: keep history/own marks until an engine hears the row, no read receipts for account chats, TG: finds any part of a name\n- chat 0.10.56: words the person wrote elsewhere (own) are on their side of the conversation\n- ...and 15 more changes.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.17.14...v1.17.15",
+  "publishedAt": "2026-12-15T10:08:29Z",
   "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.17.14-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.14/xprs-1.17.14-android-arm64-v8a.apk",
-      "size": 70041496,
-      "sha256": "5fcb8fef9e6a378ea87d68f578c3a2bd53bbe89063159d19e613bd21acbcfdf3"
+      "name": "xprs-1.17.15-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.15/xprs-1.17.15-android-arm64-v8a.apk",
+      "size": 70111128,
+      "sha256": "0852de0043c2fd14a8a9b4852fc822381753e2b1f6b6b6ff7ba8d26bce021b19"
     },
     {
-      "name": "xprs-1.17.14-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.14/xprs-1.17.14-android-armeabi-v7a.apk",
-      "size": 65666978,
-      "sha256": "37fcc81a70c95d54ee07294d2167f6492672703b29143b2740cae31163fa79b9"
+      "name": "xprs-1.17.15-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.15/xprs-1.17.15-android-armeabi-v7a.apk",
+      "size": 65703842,
+      "sha256": "526f030950783d1dcbc136aa09914d841aafc508faf6f935e39ef378812649e4"
     },
     {
-      "name": "xprs-1.17.14-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.17.14/xprs-1.17.14-android-x86_64.apk",
-      "size": 73678729,
-      "sha256": "c375dec61d47015d20aa8405f49ea7b4cbdb114865d664db2c9da03eeb23691a"
+      "name": "xprs-1.17.15-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.17.15/xprs-1.17.15-android-x86_64.apk",
+      "size": 73682825,
+      "sha256": "f6e70703a4c2f0450675a66867b892fd9cf8e94ef17692ebdaae54af2ac29493"
     },
     {
-      "name": "xprs-1.17.14-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.17.14/xprs-1.17.14-linux-x64.tar.gz",
-      "size": 45903943,
-      "sha256": "c8d7e0c7ca0b1cf0f464dbe70ed5b555ad85fbb1eac5600d176818a125cadffb"
+      "name": "xprs-1.17.15-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.17.15/xprs-1.17.15-linux-x64.tar.gz",
+      "size": 45920212,
+      "sha256": "b225f7743e502c582a4a5cd9d4268784fefcd5f20868f62f70dd046281adaafe"
     },
     {
-      "name": "xprs-1.17.14-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.17.14/xprs-1.17.14-windows-x64-setup.exe",
-      "size": 39765592,
-      "sha256": "7dbf339077cbc2d8f84997da85a84516fcdf4d67092e02c290561997eda01cf4"
+      "name": "xprs-1.17.15-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.17.15/xprs-1.17.15-windows-x64-setup.exe",
+      "size": 39781820,
+      "sha256": "98fcbdb152668e85a36c7c29879e8f52e5db6f5181141a4d83db4a3f20a6f17b"
     }
   ]
 }
