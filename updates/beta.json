@@ -1,40 +1,40 @@
 {
-  "version": "1.17.12",
-  "tagName": "v1.17.12",
-  "name": "XPRS 1.17.12",
-  "body": "- Bridges: a drawer panel for this device's identities on other networks\n- A group's mailbox is re-signed only when its kept archivers change\n- MQTT uplink: no read receipts in groups; group posts age as broadcasts\n- Bridges: this device's identity on Meshtastic, MeshCore and LXMF\n- Groups: own groups listed first to wapps; tests for routing to declared archivers\n- Join requests and grants go where the other side reads (9.12)\n- ...and 37 more changes.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.17.11...v1.17.12",
-  "publishedAt": "2026-12-14T20:44:01Z",
+  "version": "1.17.13",
+  "tagName": "v1.17.13",
+  "name": "XPRS 1.17.13",
+  "body": "- Telegram page: the API hash is typed hidden, like a password\n- Bridges: Telegram (plan-telegram.md step 1)\n- Telegram: the store follows the profile folder in use, never a handle on a folder that is gone\n- chat 0.10.52: a Telegram contact's bubbles say Telegram\n- Telegram: the person's own account in XPRS conversations (app/docs/plan-telegram.md step 1)\n- Devices 1.5.20, and the app says it is the app edition\n- ...and 2 more changes.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.17.12...v1.17.13",
+  "publishedAt": "2026-12-15T01:04:39Z",
   "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.17.12-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.12/xprs-1.17.12-android-arm64-v8a.apk",
-      "size": 66232216,
-      "sha256": "047f99ad074bc793b874e367b9aba503c2eb375d11eea3e6457c6d6e7006e32d"
+      "name": "xprs-1.17.13-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.13/xprs-1.17.13-android-arm64-v8a.apk",
+      "size": 70041496,
+      "sha256": "cd7b1b7fc5b0206b33943a9daf60a5fe12f9df6b03cc4c6fccb379a955cfb520"
     },
     {
-      "name": "xprs-1.17.12-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.12/xprs-1.17.12-android-armeabi-v7a.apk",
-      "size": 61419426,
-      "sha256": "f46557645dd5ead1595d1b1dd1bcb531d5870a8073b4730091fa01ae9b894abb"
+      "name": "xprs-1.17.13-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.13/xprs-1.17.13-android-armeabi-v7a.apk",
+      "size": 65666978,
+      "sha256": "f7f74aacbe2e6f0e9ca60205eb7e3efb429b88c6507666c8ff1177ff6ff37c93"
     },
     {
-      "name": "xprs-1.17.12-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.17.12/xprs-1.17.12-android-x86_64.apk",
-      "size": 69808009,
-      "sha256": "b97985bf5f057d91e9dba9f8d89ab38f0a8504be46e529a1ce19a49a89607c78"
+      "name": "xprs-1.17.13-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.17.13/xprs-1.17.13-android-x86_64.apk",
+      "size": 73678729,
+      "sha256": "d373e2d49e08369953eac0e96d979ebe405ce1073c2a54ee8a7f16fa9b5bdd0f"
     },
     {
-      "name": "xprs-1.17.12-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.17.12/xprs-1.17.12-linux-x64.tar.gz",
-      "size": 44659305,
-      "sha256": "f84b0df9bdd4521bfd076c967abd3c7fdb0099193640438ea3bf7021196d77da"
+      "name": "xprs-1.17.13-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.17.13/xprs-1.17.13-linux-x64.tar.gz",
+      "size": 45908142,
+      "sha256": "5deedc7ae2cd1b263acf58bd5794b61ea8c7524cba5443a6e65930363d099706"
     },
     {
-      "name": "xprs-1.17.12-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.17.12/xprs-1.17.12-windows-x64-setup.exe",
-      "size": 38938818,
-      "sha256": "2b2c25c0ac710852a764179e9e28fc28a7291c3768ae76df2843d5fa528a6984"
+      "name": "xprs-1.17.13-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.17.13/xprs-1.17.13-windows-x64-setup.exe",
+      "size": 39769627,
+      "sha256": "af1ad340f2958f4702b594f3a74a894f015579dbd5b207bb03005c5b33fcf516"
     }
   ]
 }
