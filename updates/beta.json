@@ -1,40 +1,40 @@
 {
-  "version": "1.17.18",
-  "tagName": "v1.17.18",
-  "name": "XPRS 1.17.18",
-  "body": "- Karma: one-word banner titles in every language\n- Karma: the first banner is titled Intro\n- Bots: a script that posts (http_post) uses the web, like one that gets\n- Karma answers on Telegram with banners she draws, in the language of whoever writes\n- Telegram accounts fold into the XPRS callsign that states them (6.3.3)\n- XprsBots.adopt: a bot from a key made elsewhere, its X2 at the length asked\n- Karma: a natural voice; on XPRS her help is general, no network named\n- ...and 6 more changes.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.17.17...v1.17.18",
-  "publishedAt": "2026-12-16T16:10:42Z",
+  "version": "1.17.19",
+  "tagName": "v1.17.19",
+  "name": "XPRS 1.17.19",
+  "body": "- Chat: pictures laid out as Telegram does, caption below\n- Open-group pictures: public, uploaded once, asked of archivers\n- Attachments: open groups are public too\n- Karma: a banner card Telegram on Android shows whole (576 x 624)\n- Attachments of public messages: one upload, the archivers copy, the phone last\n- Karma: no Python cache in the tree\n- Karma: upright banners a phone shows whole, slash commands on XPRS too\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.17.18...v1.17.19",
+  "publishedAt": "2026-12-16T18:23:29Z",
   "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.17.18-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.18/xprs-1.17.18-android-arm64-v8a.apk",
-      "size": 70447000,
-      "sha256": "617ca290ee8a4f87ca1e31f396c4927108cb4da5126c59943525432ddd90c4b5"
+      "name": "xprs-1.17.19-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.19/xprs-1.17.19-android-arm64-v8a.apk",
+      "size": 70512536,
+      "sha256": "6b82611928c89f4525d75bfda9f55138840c5d6cd0abef1afe687087adc95f27"
     },
     {
-      "name": "xprs-1.17.18-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.18/xprs-1.17.18-android-armeabi-v7a.apk",
-      "size": 66105250,
-      "sha256": "35c833016fa883f0fe0d295959cf2df0b7d0164c6ad6db2c3478b2d2e6ac56ac"
+      "name": "xprs-1.17.19-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.19/xprs-1.17.19-android-armeabi-v7a.apk",
+      "size": 66138018,
+      "sha256": "9ab017082901fe50a6c806ff06774353e38980547ba195fbed3ae40ccc20bf2f"
     },
     {
-      "name": "xprs-1.17.18-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.17.18/xprs-1.17.18-android-x86_64.apk",
-      "size": 74084233,
-      "sha256": "e453f62d984b871fa2826ebe4f681557d51262c011fe79b041686a69d840d852"
+      "name": "xprs-1.17.19-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.17.19/xprs-1.17.19-android-x86_64.apk",
+      "size": 74149769,
+      "sha256": "8416a8c1ee5869ebcf4235ed28b9c26239ae99132200f28b9c8cbf0b64bc4725"
     },
     {
-      "name": "xprs-1.17.18-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.17.18/xprs-1.17.18-linux-x64.tar.gz",
-      "size": 46089751,
-      "sha256": "1e73e9f90a081e02637ec5f6289d8e8b2407cb05d99518211eaddbe6d3403ea3"
+      "name": "xprs-1.17.19-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.17.19/xprs-1.17.19-linux-x64.tar.gz",
+      "size": 46097026,
+      "sha256": "612384330272828966b1ed05ecf00e00b542e2c4f0ebb7085b7eb75efc07a086"
     },
     {
-      "name": "xprs-1.17.18-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.17.18/xprs-1.17.18-windows-x64-setup.exe",
-      "size": 39902789,
-      "sha256": "422982d18a1e2b590edbc03ee641ac00ced1196c777c3c56cc190a590a112948"
+      "name": "xprs-1.17.19-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.17.19/xprs-1.17.19-windows-x64-setup.exe",
+      "size": 39920753,
+      "sha256": "44e3cc14f7f2f770d16c6eeeea52d9fa71e42476e7728e1bbbbf4fd910e63b12"
     }
   ]
 }
