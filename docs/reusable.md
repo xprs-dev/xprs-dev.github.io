@@ -56,3 +56,10 @@
   (`404.html` for unknown addresses), a secure context, for trying the
   worker and the install offer.
 
+- `keepReaching(first, done)` (`in/shell.js`): waits for a connection that
+  may come later. It tries again on `online`, on the page being shown again,
+  and after a pause growing from 5 s to a minute while the tab is visible (a
+  hidden tab tries nothing). It stops at the first success. `trouble()` /
+  `troubleGone()` show and remove the note, and `retryNow` is its Try again.
+  Reuse it for anything a page must reach again after the network comes
+  back, instead of leaving a failed promise in place.
