@@ -1078,13 +1078,53 @@
     window.dispatchEvent(new Event('load'));
   }
 
-  // Where no archiver answers after the portal is already shown.
+  // Where no archiver answers after the portal is already shown: a note,
+  // and the archiver reached again in the background (keepReaching). The
+  // note goes when it answers; Try again tries at once, without a reload.
   function trouble() {
+    if (document.getElementById('xprs-trouble')) return;
     var d = document.createElement('div');
+    d.id = 'xprs-trouble';
     d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:84px;z-index:99;background:#262220;color:#fff;' +
       'border:1px solid rgba(255,168,106,.4);border-radius:10px;padding:10px 14px;font:14px system-ui,sans-serif';
     d.innerHTML = 'Cannot reach an archiver right now \u00b7 <a href="" style="color:#ffa86a">Try again</a>';
+    d.querySelector('a').addEventListener('click', function (e) { e.preventDefault(); if (retryNow) retryNow(); });
     document.body.appendChild(d);
+  }
+  function troubleGone() {
+    var d = document.getElementById('xprs-trouble');
+    if (d) d.parentNode.removeChild(d);
+  }
+  // Reached, then [done]; until then, tried again when the network comes
+  // back, when the page is shown again, and after a pause growing from 5 s
+  // to a minute while it is on screen (nothing is tried in a hidden tab).
+  // A first reach that failed (a laptop waking up, the WiFi gone a moment)
+  // used to leave every call failing until the page was reloaded.
+  var retryNow = null;
+  function keepReaching(first, done) {
+    var wait = 5000, timer = 0, busy = false, over = false;
+    function stop() {
+      over = true; retryNow = null; clearTimeout(timer);
+      window.removeEventListener('online', attempt);
+      document.removeEventListener('visibilitychange', shown);
+    }
+    function later() {
+      clearTimeout(timer);
+      if (over || document.hidden) return;
+      timer = setTimeout(attempt, wait);
+      wait = Math.min(wait * 2, 60000);
+    }
+    function settle(p) {
+      busy = true;
+      p.then(function () { busy = false; stop(); troubleGone(); done(); },
+             function () { busy = false; if (over) return; trouble(); later(); });
+    }
+    function attempt() { if (!over && !busy) { clearTimeout(timer); settle(reach()); } }
+    function shown() { if (!document.hidden) attempt(); }
+    retryNow = function () { wait = 5000; attempt(); };
+    window.addEventListener('online', attempt);
+    document.addEventListener('visibilitychange', shown);
+    settle(first);
   }
   // ---- the app on the device -------------------------------------------
   // sw.js keeps the app's files; an update is asked for at most once a day,
@@ -1181,10 +1221,13 @@
   // show anything when the portal waited for the route (2026-12-13).
   function startSoon(then, sorry) {
     libs().then(gatewayList).then(function () {
-      var r = proven = reach();
+      // Calls wait until the station is reached, however long that takes;
+      // a failed first reach is not their answer (keepReaching).
+      var r = reach(), reached;
+      proven = new Promise(function (ok) { reached = ok; });
       return getText(BASE + 'portal.html').then(function (html) {
         install(html);
-        r.then(then, trouble);
+        keepReaching(r, function () { reached(); then(); });
       });
     }).catch(function (e) {
       failed(sorry, e.message || String(e));
