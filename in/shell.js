@@ -707,8 +707,8 @@
   // the first of the ones it names in `try` to prove itself, else it, when it
   // knows them at all.
   function keptBy(hs, g) {
-    if (!hs) return Promise.reject(new Error(g + ' names no archiver of its own'));
-    say('Looking for an archiver that keeps ' + PERSON + '…');
+    if (!hs) return Promise.reject(new Error(g + ' names no archive of its own'));
+    say('Looking for an archive that keeps ' + PERSON + '…');
     return linkNamed(hs, g).then(function () {
       return window.XprsRns.api('GET', '/api/xprs/history',
         JSON.stringify({ call: PERSON, kind: 'identity,status,blog', limit: '20' }), null, hs);
@@ -725,7 +725,7 @@
         .filter(function (c) { return c !== hs && c !== PERSON; }));
       var last = function (e) {
         if (rows.length) return { call: hs };
-        throw e || new Error('no archiver keeps ' + PERSON);
+        throw e || new Error('no archive keeps ' + PERSON);
       };
       return named.length ? race(named, g).then(function (w) { return { call: w.call, v: w.v }; }, last) : last();
     }).then(function (w) {
@@ -918,7 +918,7 @@
   // finish in the background and stay linked for the portal's mail.
   function race(cands, g) {
     return new Promise(function (ok, no) {
-      var i = 0, live = 0, won = false, last = 'no archiver known';
+      var i = 0, live = 0, won = false, last = 'no archive known';
       function next() {
         while (!won && live < 3 && i < cands.length) {
           (function (c) {
@@ -942,7 +942,7 @@
   // first: a first visit opens at once instead of waiting on stations the
   // gateway heard of but cannot reach. The others stay remembered.
   function discover(own, g) {
-    say('Looking for archivers…');
+    say('Looking for archives…');
     return linkNamed(own, g).then(function () {
       return window.XprsRns.api('GET', '/api/xprs/history', JSON.stringify({ kind: 'service', limit: '200' }), null, own);
     }).then(function (r) {
@@ -956,11 +956,11 @@
   var gwOrder = null;
   function onceHome(i) {
     if (!gwOrder) gwOrder = gateways.slice();
-    if (i >= gwOrder.length) return Promise.reject(new Error('no archiver answered'));
+    if (i >= gwOrder.length) return Promise.reject(new Error('no archive answered'));
     var g = gwOrder[i], own = '', tried = {};
     step('gateway');
     say('Gateway ' + g, false, true);
-    say('Looking for an archiver…');
+    say('Looking for an archive…');
     return window.XprsRns.connect(g).then(function (hello) {
       own = (JSON.parse(hello).station || '').toUpperCase();
       linked = {};
@@ -1087,7 +1087,7 @@
     d.id = 'xprs-trouble';
     d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:84px;z-index:99;background:#262220;color:#fff;' +
       'border:1px solid rgba(255,168,106,.4);border-radius:10px;padding:10px 14px;font:14px system-ui,sans-serif';
-    d.innerHTML = 'Cannot reach an archiver right now \u00b7 <a href="" style="color:#ffa86a">Try again</a>';
+    d.innerHTML = 'Cannot reach an archive right now \u00b7 <a href="" style="color:#ffa86a">Try again</a>';
     d.querySelector('a').addEventListener('click', function (e) { e.preventDefault(); if (retryNow) retryNow(); });
     document.body.appendChild(d);
   }
@@ -1214,7 +1214,7 @@
   // archivers takes its place when it does not answer.
   function startEarly() {
     CALL = memo().home;
-    startSoon(learnFromHome, 'Cannot reach an archiver right now');
+    startSoon(learnFromHome, 'Cannot reach an archive right now');
   }
   // The portal at once, and the station reached meanwhile: every call waits
   // for its proof (proven). A station's or a person's address took 25 s to
