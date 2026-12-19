@@ -701,7 +701,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;
 .snackbar{visibility:hidden;min-width:250px;background:var(--snack);color:var(--snack-text);
         text-align:center;border-radius:4px;padding:12px;position:fixed;
         z-index:10;left:50%;bottom:calc(60px + var(--sab));transform:translateX(-50%);
-        font-size:14px}
+        font-size:14px;max-width:calc(100vw - 32px);box-sizing:border-box;overflow-wrap:anywhere}
 .snackbar.show{visibility:visible;animation:fadein .3s,fadeout .3s 2.7s}
 /* Tabs. The station shows seven panels on its own screen; the phone on the
    hotspot gets the same material in five, chat first because that is what
@@ -842,7 +842,7 @@ body.mapui.focus #content{top:0;bottom:0;height:auto!important;border-radius:0;b
 body.mapui.focus #shead{padding:calc(8px + var(--sat)) 10px 8px;background:var(--panel);touch-action:auto}
 body.mapui.focus #shead b{font-size:19px}
 body.mapui.focus .input-area{padding-bottom:calc(8px + var(--sab))}
-/* Accounts and archivers: one row each, its actions at the end. */
+/* Accounts and archives: one row each, its actions at the end. */
 .accs{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .acc{display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .acc:last-child{border-bottom:0}
@@ -1117,7 +1117,7 @@ var XprsTg = (function () {
       <button id="extbtn" style="display:none" onclick="toggleExtension()">Use my NOSTR extension</button>
       <button onclick="showNpub()">Show my npub</button>
       <button onclick="exportNsec()">Export nsec</button>
-      <button onclick="openView('accounts')">Accounts and archivers</button>
+      <button onclick="openView('accounts')">Accounts and archives</button>
       <div class="menu-sec">This station</div>
       <button onclick="closeMenu();goHome()">Chat</button>
       <button onclick="openView('map')">Map</button>
@@ -2125,11 +2125,15 @@ function mdCallShaped(s){
   var shape=/^(X[1-6][A-Z0-9]{2,5}|[A-Z0-9]{1,3}[0-9][A-Z0-9]*)(-[0-9]{1,2})?(\/[A-Z0-9]{1,4})?$/;
   return (/^X[1-5]/.test(s)&&shape.test(s))||/^M[TC][0-9A-F]{8}$/.test(s)||
     /^[A-Z0-9]{1,3}[0-9][A-Z]{1,4}(-[0-9]{1,2})?(\/[A-Z0-9]{1,4})?$/.test(s);}
-/* An open group's name as 7.5.3 reads it after a #: 1 to 16 of A-Z 0-9 - _,
- * a letter or digit at each end, a letter in it, no callsign's shape. */
+/* An open group's name as 7.5.3 reads it after a #, in any case and any
+ * script: 1 to 16 letters and digits (with their marks), - and _, at most 32
+ * bytes, a letter or digit at each end, a letter in it, no callsign's shape.
+ * The group is the name in uppercase (#русский is РУССКИЙ). */
 function mdIsGroupName(n){
-  return /^[A-Z0-9](?:[A-Z0-9_-]{0,14}[A-Z0-9])?$/.test(n||'')&&/[A-Z]/.test(n)&&!mdCallShaped(n);}
-/* What a composer sends: an @x1abc or #lisboa typed in any case goes out
+  var u=String(n||'').toUpperCase();
+  return /^[\p{L}\p{N}](?:[\p{L}\p{M}\p{N}_-]*[\p{L}\p{M}\p{N}])?$/u.test(u)&&/\p{L}/u.test(u)&&
+    Array.from(u).length<=16&&unescape(encodeURIComponent(u)).length<=32&&!mdCallShaped(u);}
+/* What a composer sends: an @x1abc, #lisboa or #русский typed in any case goes out
  * uppercase when it reads as a callsign (7.5.2) or an open group's name
  * (7.5.3), the only form either has on the wire; an address, a URL's
  * fragment, #1 and `code` stay as typed. */
@@ -2138,7 +2142,7 @@ function mdUpcaseRefs(t){
   var shape=/^(X[1-6][A-Z0-9]{2,5}|[A-Z0-9]{1,3}[0-9][A-Z0-9]*)(-[0-9]{1,2})?(\/[A-Z0-9]{1,4})?$/;
   for(i=0;i<parts.length;i+=2){
     if(i===parts.length-1&&parts.length%2===0)break;
-    parts[i]=parts[i].replace(/(^|[^A-Za-z0-9_@#&\/:.])([@#])([A-Za-z0-9][A-Za-z0-9\/_-]*[A-Za-z0-9]|[A-Za-z0-9])(?![A-Za-z0-9])/g,
+    parts[i]=parts[i].replace(/(^|[^\p{L}\p{M}\p{N}_@#&\/:.])([@#])([\p{L}\p{N}](?:[\p{L}\p{M}\p{N}\/_-]*[\p{L}\p{M}\p{N}])?)(?![\p{L}\p{M}\p{N}])/gu,
       function(all,pre,sig,word){var u=word.toUpperCase();
         return (sig==='@'?shape.test(u):mdIsGroupName(u))?pre+sig+u:all;});
   }
@@ -2146,11 +2150,11 @@ function mdUpcaseRefs(t){
 /* The @ or # word being typed just before the cursor (in `before`),
  * uppercase, or '': what the composer offers to complete. */
 function mdTypingRef(before){
-  var m=/(?:^|[^A-Za-z0-9_@#&\/:.])([@#][A-Za-z0-9\/_-]{0,16})$/.exec(before||'');
+  var m=/(?:^|[^\p{L}\p{M}\p{N}_@#&\/:.])([@#][\p{L}\p{M}\p{N}\/_-]{0,16})$/u.exec(before||'');
   return m?m[1].toUpperCase():'';}
 /* One line of text -> HTML. opts.img(ref, alt) and opts.file(ref, label) draw
  * the references; opts.mention(call) an @CALL (7.5.2), opts.group(name) a
- * #GROUP (7.5.3). */
+ * #GROUP (7.5.3), given as written: the group is its uppercase. */
 function mdInline(s,opts){
   var keep=[],put=function(h){keep.push(h);return '\u0000'+(keep.length-1)+'\u0000';};
   s=String(s).replace(/\u0000/g,'');
@@ -2173,7 +2177,7 @@ function mdInline(s,opts){
     function(_,pre,id,sh){return pre+put(opts.mention(id?'MT'+id.toUpperCase():sh));});
   if(opts.mention)s=s.replace(/(^|[^A-Za-z0-9_@])@([A-Z0-9][A-Z0-9\/-]*[A-Z0-9]|[A-Z0-9])(?![a-z])/g,
     function(_,pre,c){return pre+put(opts.mention(c));});
-  if(opts.group)s=s.replace(/(^|[^A-Za-z0-9_#&])#([A-Z0-9](?:[A-Z0-9_-]{0,14}[A-Z0-9])?)(?![A-Za-z0-9])/g,
+  if(opts.group)s=s.replace(/(^|[^\p{L}\p{M}\p{N}_#&\/])#([\p{L}\p{N}](?:[\p{L}\p{M}\p{N}_-]*[\p{L}\p{M}\p{N}])?)(?![\p{L}\p{M}\p{N}])/gu,
     function(all,pre,g){return mdIsGroupName(g)?pre+put(opts.group(g)):all;});
   s=mdEmph(mdEsc(s));
   return s.replace(/\u0000(\d+)\u0000/g,function(_,i){return keep[+i];});
@@ -2446,7 +2450,27 @@ function randKey(){
   if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(b);
   else for(var i=0;i<32;i++)b[i]=Math.floor(Math.random()*256);
   return (b2n(b)===0n||b2n(b)>=N)?randKey():b;}
-function showNpub(){toggleMenu();prompt('Your public key (share freely):',npub);}
+/* Text onto the clipboard; done(true) when it is there. A station's page
+   is plain http, where browsers offer no navigator.clipboard (a secure page
+   only), so a selected text field and execCommand('copy') come next. */
+function copyText(t,done){
+  function old(){
+    var ok=false,ta=document.createElement('textarea');
+    ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);done(ok);
+  }
+  if(window.isSecureContext&&navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(t).then(function(){done(true);},old);
+  else old();
+}
+function showNpub(){toggleMenu();
+  /* Copied, with the key shown in the snack: a browser prompt is titled
+     with the page's address, which on a captive sign-in is somebody else's. */
+  copyText(npub,function(ok){
+    if(ok)snack('Public key copied: '+npub);
+    else prompt('Your public key (share freely):',npub);});}
 function exportNsec(){toggleMenu();
   if(extMode){snack('Your key is in your extension');return;}
   prompt('Your SECRET key. Anyone holding it IS '+mycall+':',nsecEncode(priv));}
@@ -2608,6 +2632,8 @@ function fetchKey(call,cb){
 }
 /* The station did not answer the last ask for this callsign's key. */
 var keyDown={};
+/* Held here already, so fetchKey answers at once. */
+function keyHeld(call){var c=baseCall(call);return !!(keys[c]||keyKept(c));}
 
 // ---- a session: proof of the key behind our callsign -----------------------
 //
@@ -2678,12 +2704,12 @@ function ensureSession(tries){
         else if(x.status>=500)again();
         else{end();snack('Not signed in: '+((j&&j.error)||'the station said '+x.status));}
       };
-      x.send(JSON.stringify({wire:w}));
+      netSend(x,JSON.stringify({wire:w}),true,again);
     });
   },25000);
 }
 
-// ---- sending: POST -> GET -> Image() (hostile WebViews) ----
+// ---- sending: POST, then GET for a WebView that refuses POST ----
 /* Taken: 200, or 202 for a part of a longer message the station holds
    until its set is whole (7.6), which is no refusal. */
 function sentOk(x){return x.status===200||x.status===202;}
@@ -2708,9 +2734,10 @@ function postWire(wire,cb){
       y.timeout=30000;
       y.onload=function(){fin(sentOk(y),sentOk(y)?'':replyWhy(y));};
       y.onerror=y.ontimeout=function(){fin(false,'the station did not answer; try again');};
-      y.send(JSON.stringify({wire:wire}));
+      netSend(y,JSON.stringify({wire:wire}),true,function(){
+        fin(false,'the station did not answer; try again');});
     };
-    x.send(JSON.stringify({wire:wire}));
+    netSend(x,JSON.stringify({wire:wire}),true,function(){getFallback(wire,fin);});
   }catch(e){getFallback(wire,fin);}
 }
 /* The station's own words for a refusal: {"ok":false,"error":"..."}. */
@@ -2721,13 +2748,13 @@ function getFallback(wire,fin){
   try{
     var x=new XMLHttpRequest();
     x.open('GET','/api/xprs/send?wire='+encodeURIComponent(wire),true);
-    x.timeout=4000;
+    x.timeout=20000;
     x.onload=function(){fin(sentOk(x),sentOk(x)?'':replyWhy(x));};
-    x.onerror=x.ontimeout=function(){
-      try{new Image().src='/api/xprs/send?wire='+encodeURIComponent(wire);}catch(e){}
-      fin(true);};
-    x.send();
-  }catch(e){fin(false);}
+    /* No answer is no proof: the sender is told and may send again (one
+       packet by its identifier, however often it arrives). */
+    x.onerror=x.ontimeout=function(){fin(false,'the station did not answer; try again');};
+    netSend(x,undefined,true,function(){fin(false,'the station did not answer; try again');});
+  }catch(e){fin(false,'the station did not answer; try again');}
 }
 
 var identSent=0;
@@ -2946,6 +2973,7 @@ function sendMsg(){
   /* A direct message is sealed to the peer's key by default (XPRS.md 6.2);
      clear text is the visitor's choice for the conversation, and the only
      form amateur bands allow (6.4). Never in the clear by accident. */
+  if(peer&&!dmClear[peer]&&!keyHeld(peer))snack('Looking up the key of '+peer+' to seal the message...');
   if(peer&&!dmClear[peer])fetchKey(peer,function(k){
     /* No answer is not "no key": nothing is offered in clear text then. */
     if(!k&&keyDown[baseCall(peer)]){
@@ -3281,7 +3309,7 @@ function scopeRoom(w){
 var myGroups=(function(){try{return JSON.parse(stGet('xprs_groups')||'[]')||[];}catch(e){return [];}})();
 function groupName(v){
   var g=(v||'').trim().toUpperCase().replace(/^#/,'').replace(/\s+/g,'_');
-  return /^[A-Z0-9][A-Z0-9_-]{0,15}$/.test(g)?g:'';
+  return /^[A-Z0-9][A-Z0-9_-]{0,15}$/.test(g)||mdIsGroupName(g)?g:'';
 }
 function followGroup(g,on){
   var i=myGroups.indexOf(g);
@@ -3417,10 +3445,7 @@ function groupLink(g){
 }
 function shareGroup(g){
   var u=groupLink(g);
-  var done=function(){snack('Link copied: '+u);};
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(u).then(done,function(){prompt('Link to this group:',u);});
-  }else prompt('Link to this group:',u);
+  copyText(u,function(ok){if(ok)snack('Link copied: '+u);else prompt('Link to this group:',u);});
 }
 /* The group the address asks for (#g=<name or X5 callsign>): followed and
    opened. How a shared link, a station's own address and the app all say
@@ -3989,7 +4014,7 @@ function openGroupNamed(g){
 /* A bubble's words with its mentions and group names as links; everything
  * else stays text (nothing typed becomes HTML). */
 function refWords(box,text){
-  var re=/(^|[^A-Za-z0-9_@#&])(?:@!([0-9a-fA-F]{8})(?![A-Za-z0-9_])|@((?=[a-fA-F]{0,3}[0-9])[0-9a-fA-F]{4})(?![A-Za-z0-9_\/-])|@([A-Z0-9][A-Z0-9\/-]*[A-Z0-9]|[A-Z0-9])(?![a-z])|#([A-Z0-9](?:[A-Z0-9_-]{0,14}[A-Z0-9])?)(?![A-Za-z0-9]))/g;
+  var re=/(^|[^A-Za-z0-9_@#&])(?:@!([0-9a-fA-F]{8})(?![A-Za-z0-9_])|@((?=[a-fA-F]{0,3}[0-9])[0-9a-fA-F]{4})(?![A-Za-z0-9_\/-])|@([A-Z0-9][A-Z0-9\/-]*[A-Z0-9]|[A-Z0-9])(?![a-z])|#([\p{L}\p{N}](?:[\p{L}\p{M}\p{N}_-]*[\p{L}\p{M}\p{N}])?)(?![\p{L}\p{M}\p{N}]))/gu;
   var at=0,m,s=String(text);
   while((m=re.exec(s))){
     /* Meshtastic people name each other by node id (@!92550b8c is the node
@@ -3997,7 +4022,9 @@ function refWords(box,text){
      * four digits: @7811 is the one writer of this room whose node ends so. */
     var call=m[2]?'MT'+m[2].toUpperCase():m[3]?meshShortCall(m[3]):m[4],g=m[5];
     if(m[3]&&!call)continue;
-    if(g&&!mdIsGroupName(g))continue;
+    /* A group's # is not inside a word of any script, nor after a / (a
+     * URL's fragment, 7.5.3). */
+    if(g&&(!mdIsGroupName(g)||/[\p{L}\p{M}\p{N}\/]/u.test(m[1])))continue;
     var start=m.index+m[1].length;
     box.appendChild(document.createTextNode(s.slice(at,start)));
     var a=document.createElement('span');
@@ -4011,7 +4038,8 @@ function refWords(box,text){
         if(/^X5[A-Z0-9]{4}$/.test(c))openGroupNamed(c);else openDm(c);};})(call);
     }else{
       a.title='Open the group';
-      (function(n){a.onclick=function(ev){ev.stopPropagation();openGroupNamed(n);};})(g);
+      /* Any case, any script: the group is the name in uppercase (7.5.3). */
+      (function(n){a.onclick=function(ev){ev.stopPropagation();openGroupNamed(n);};})(g.toUpperCase());
     }
     box.appendChild(a);
     at=re.lastIndex;
@@ -4143,6 +4171,7 @@ function startDm(){
   }
   v=v.toUpperCase();
   if(!/^[A-Z0-9]{3,12}(-[A-Z0-9]{1,3})?$/.test(v))return snack('A callsign or an npub, please');
+  if(!keyHeld(v))snack('Looking up the key of '+v+'...');
   fetchKey(v,function(k){
     if(!k)snack('No key heard for '+v+' yet: messages to them go in clear text until it is');
     openDm(v);
@@ -4470,9 +4499,9 @@ function dayLabel(ts){
   var t0=dayStart(Date.now()/1000),d0=dayStart(ts),days=Math.round((t0-d0)/86400),d=new Date(ts*1000);
   if(days===0)return 'Today';
   if(days===1)return 'Yesterday';
-  if(days>1&&days<7)return d.toLocaleDateString(undefined,{weekday:'long'});
+  if(days>1&&days<7)return d.toLocaleDateString('en',{weekday:'long'});
   var o={day:'numeric',month:'long'};if(d.getFullYear()!==new Date().getFullYear())o.year='numeric';
-  return d.toLocaleDateString(undefined,o);
+  return d.toLocaleDateString('en',o);
 }
 var daysTimer=null;
 function daysSoon(){if(!daysTimer)daysTimer=setTimeout(function(){daysTimer=null;drawDays();},0);}
@@ -4605,7 +4634,7 @@ function load(){
           (d.held!==undefined?d.held+' packets held':'ok');
       }catch(e){}
     };
-    x.send();
+    netSend(x,undefined,false,function(){loadBusy=false;});
   }catch(e){loadBusy=false;}
 }
 
@@ -4654,15 +4683,84 @@ function kb(n){
   if(n==null)return '-';
   return n>=1048576?(n/1048576).toFixed(1)+' MB':Math.round(n/1024)+' KB';
 }
+// ---- one door to the station: its turn for every request ------------------
+//
+// A board answers with one web worker, one request after another, and keeps
+// working on a request whose asker has given up. The page asked for
+// everything at once on opening (about seven listings and the conversation),
+// each timeout counted from the moment it was asked, so the last ones ran
+// out while they queued on the board: "station did not answer" from a
+// station answering as fast as it can, and a socket held there for each
+// (C3 2026-12-19). Measured against a stand-in with the C3's spread of
+// answer times (1.5 to 5 s a history ask): 8 of 15 requests failed with
+// everything at once, and still 8 with two in flight, because the second
+// waits on the board while its clock runs.
+//
+// So every request to the station takes its turn here: on the board page
+// (NOMAP, build.py lite_of) over the board's own network one at a time,
+// elsewhere six, as a browser does by itself. A timeout starts when the
+// request is really sent. What a person did (a send, a setting) goes before
+// what the page asks by itself. A listing already asked for and not
+// answered yet is not asked again: the second caller gets the same answer.
+var netBusy=0,netWait=[],netAsked={};
+function netMax(){return (typeof NOMAP!=='undefined'&&NOMAP&&!window.XPRS_REMOTE)?1:6;}
+/* go(release) runs at its turn and calls release() exactly when done. */
+function netTurn(go,first){
+  if(first)netWait.unshift(go);else netWait.push(go);
+  netPump();
+}
+function netPump(){
+  while(netBusy<netMax()&&netWait.length){
+    var go=netWait.shift(),gone=false;
+    netBusy++;
+    var release=function(){if(gone)return;gone=true;netBusy--;netPump();};
+    try{go(release);}catch(e){release();}
+  }
+}
+/* Send a prepared XMLHttpRequest at its turn. The turn ends at loadend,
+   chained after the caller's own onloadend (the Reticulum stand-in of
+   xprs.dev/in fires only the property and nothing on abort), or when the
+   caller aborts it. Aborted while it waits, it is never sent. failed() is
+   called if send() itself throws. */
+function netSend(x,body,first,failed){
+  var state=0,rel=null;          /* 0 waiting, 1 sent, 2 called off */
+  var abort=x.abort;
+  x.abort=function(){
+    if(state===0){state=2;return;}
+    try{abort.call(x);}finally{if(rel)rel();}
+  };
+  netTurn(function(release){
+    if(state===2){release();return;}
+    state=1;rel=release;
+    var own=x.onloadend;
+    x.onloadend=function(e){try{if(own)own.call(x,e);}finally{release();}};
+    try{x.send(body===undefined?null:body);}
+    catch(e){release();if(failed)failed();}
+  },first);
+}
 function getJSON(url,cb,ms){
+  var same=netAsked[url];
+  if(same){same.push(cb);return;}
+  netAsked[url]=[cb];
+  function fin(text){
+    var cbs=netAsked[url]||[];
+    delete netAsked[url];
+    /* Parsed for each caller: one of them may change what it was given. */
+    cbs.forEach(function(f){
+      if(text===null){f(null);return;}
+      var v;
+      try{v=JSON.parse(text);}catch(e){f(null);return;}
+      try{f(v);}catch(e){f(null);}
+    });
+  }
   try{
     var x=new XMLHttpRequest();
     x.open('GET',url,true);
     x.timeout=ms||6000;
-    x.onload=function(){try{cb(JSON.parse(x.responseText));}catch(e){cb(null);}};
-    x.onerror=x.ontimeout=function(){cb(null);};
-    x.send();
-  }catch(e){cb(null);}
+    x.onload=function(){fin(x.responseText);};
+    x.onerror=x.ontimeout=function(){fin(null);};
+    netSend(x,undefined,false,function(){fin(null);});
+  }catch(e){fin(null);}
 }
 // ---- thrift: what was read is kept, only what is new is asked for ---------
 //
@@ -4973,9 +5071,19 @@ function trafficGroups(rows){
   }
   return order;
 }
+/* As the chat's load(): never two at once, the newest 40 first (every board
+   answers them in about a second), then 120 with time to spare. A station
+   without PSRAM serves 120 rows in 2 to 8 s while its flash is written, so
+   a 6 s ask every 5 s queued at its one HTTP worker and the panel said
+   "unavailable" (C3, 2026-12-19). A refresh that fails keeps what is shown. */
+var trafficBusy=false,trafficShown=false;
 function loadTraffic(){
-  getJSON('/api/xprs/history?limit=120',function(d){
-    if(!d||!d.rows)return fail('v-traffic','History');
+  if(trafficBusy)return;
+  trafficBusy=true;
+  getJSON('/api/xprs/history?limit='+(trafficShown?120:40),function(d){
+    trafficBusy=false;
+    if(!d||!d.rows){if(!trafficShown)fail('v-traffic','History');return;}
+    trafficShown=true;
     var h='',now=Math.floor(Date.now()/1000);
     var gs=trafficGroups(d.rows);
     for(var i=0;i<gs.length&&i<60;i++){
@@ -4999,7 +5107,7 @@ function loadTraffic(){
     }
     el('v-traffic').innerHTML=(d.held!==undefined?
       '<p class="dim">'+d.held+' packets held on this station</p>':'')+h;
-  });
+  },trafficShown?20000:8000);
 }
 
 // Devices: the Reachable panel, same list, same five-minute window.
@@ -5258,7 +5366,7 @@ function wifiScan(){
   x.onload=function(){scanTries=0;setTimeout(scanPoll,2500);};
   x.onerror=function(){el('wf-scan').disabled=false;
     el('wf-nets').innerHTML=row('','No answer. Try again.');};
-  x.send('');
+  netSend(x,'',true);
 }
 function scanPoll(){
   getJSON('/api/wifi/scan',function(r){
@@ -5301,8 +5409,8 @@ function wifiJoin(){
   };
   // A join can take the hotspot off its channel for a moment.
   x.onerror=function(){m.textContent='No answer. Reload in a minute.';};
-  x.send('ssid='+encodeURIComponent(s)+'&pass='+encodeURIComponent(p)+
-    (sess?'&session='+encodeURIComponent(sess):''));
+  netSend(x,'ssid='+encodeURIComponent(s)+'&pass='+encodeURIComponent(p)+
+    (sess?'&session='+encodeURIComponent(sess):''),true);
 }
 
 // ---- collections: Gallery, Music, Library (API-HTTP.md) -----------------
@@ -5778,7 +5886,7 @@ function galPost(w,cb){
   x.onload=function(){var j=null;try{j=JSON.parse(x.responseText);}catch(e){}
     if(x.status===200&&j&&j.ok)cb(j.id||wireId(w));else{snack(replyWhy(x));cb(null);}};
   x.onerror=function(){snack('No answer');cb(null);};
-  x.send(JSON.stringify({wire:w}));
+  netSend(x,JSON.stringify({wire:w}),true);
 }
 function galRefresh(){galClose();galAt=0;loadGallery(true);}
 function galLike(id){
@@ -5854,7 +5962,7 @@ function galPut(ref,blob,preview,progress,cb){
   x.setRequestHeader('Content-Type',blob.type||'application/octet-stream');
   x.onload=function(){cb(x.status===200,replyWhy(x));};
   x.onerror=function(){cb(false,'no answer');};
-  x.send(blob);
+  netSend(x,blob,true);
 }
 function galSize(n){return n>=1073741824?(n/1073741824).toFixed(1)+'GB':n>=1048576?(n/1048576).toFixed(1)+'MB':Math.max(1,Math.round(n/1024))+'kB';}
 /* One upload, for every kind: the preview first where the kind shows one,
@@ -6262,7 +6370,7 @@ function askToWrite(r){
       snack('Asked. The administrator will see it.');roomGate();}
     else snack(j&&j.error||('HTTP '+x.status));};
   x.onerror=x.ontimeout=function(){snack('The station did not answer');};
-  x.send(JSON.stringify({action:'ask',session:sess,room:r}));
+  netSend(x,JSON.stringify({action:'ask',session:sess,room:r}),true);
 }
 function drawModeration(d,isAdmin){
   if(d.role===undefined)return '';
@@ -6389,7 +6497,7 @@ function loadRank(){
       return '<div class="card rank" data-g="'+esc(g.g)+'"><b>'+(i+1)+'. '+esc(g.name)+'</b>'+
         '<div class="lead">'+esc(bits.join(' \u00b7 '))+'</div></div>';}).join(''):
       '<div class="roomnote">'+(d&&d.sources?'No public groups counted yet.':
-        'No archiver has published a groups index yet.')+'</div>';
+        'No archive has published a groups index yet.')+'</div>';
     lookDone();
     box.innerHTML='<div class="card"><b>Public groups</b><div class="lead">'+tabs+'</div></div>'+list;
     [].forEach.call(box.querySelectorAll('.rank'),function(e){
@@ -6433,7 +6541,7 @@ function roomPost(b,done){
     else snack(j&&j.error||('HTTP '+x.status));
   };
   x.onerror=x.ontimeout=function(){snack('The station did not answer');};
-  x.send(JSON.stringify(b));
+  netSend(x,JSON.stringify(b),true);
 }
 function roomCreate(){
   roomCreateFrom('rn-',el('rn-kind').value,function(){snack('Room created');});
@@ -7058,7 +7166,7 @@ function mdUpload(ref,bytes,type){
     x.setRequestHeader('Content-Type',type||'application/octet-stream');
     x.onload=function(){done(x.status===200,replyWhy(x));};
     x.onerror=x.ontimeout=function(){done(false,'no answer');};
-    x.send(bytes);
+    netSend(x,bytes,true,function(){done(false,'no answer');});
   }catch(e){done(false,String(e));}
 }
 /* Formatted text as this page draws it: images from the browser's own copy or
@@ -7575,10 +7683,8 @@ function ppBack(){
   else personOpen(personView.slice(0,5)==='post:'?'writing':'');
 }
 function sharePerson(c){
-  var u=groupLink(c),done=function(){snack('Link copied: '+u);};
-  if(navigator.clipboard&&navigator.clipboard.writeText)
-    navigator.clipboard.writeText(u).then(done,function(){prompt('Link:',u);});
-  else prompt('Link:',u);
+  var u=groupLink(c);
+  copyText(u,function(ok){if(ok)snack('Link copied: '+u);else prompt('Link:',u);});
 }
 function loadPerson(force){
   var c=personCall;if(!c)return;
@@ -7699,7 +7805,9 @@ function postAlert(){
   var text=(el('al-text').value||'').trim().replace(/[\x00-\x1f]/g,' ');
   if(!canSign())return snack('Not ready');
   sendIdentity();
-  var head={t:typ,f:mycall,kind:kind,sev:typ==='warning'?sev:'',
+  /* A place's alert is the room's (scope:local), as the Alerts wapp posts
+   * it: a station gives only local warnings to whoever arrives (25.3). */
+  var head={t:typ,f:mycall,kind:kind,sev:typ==='warning'?sev:'',scope:'local',
             ts:tsNow(),until:tsAt(Date.now()+hours*3600000),m:text};
   signAny(head,function(w,why){
     if(!w)return snack('Not sent: '+(why||'not signed'));
@@ -7713,7 +7821,10 @@ function postAlert(){
 }
 function withdrawAlert(id,typ){
   if(!confirm('Withdraw this alert?'))return;
-  signAny({t:typ,f:mycall,ts:tsNow(),r:id,remove:typ},function(w){
+  /* Withdrawn in the alert's own room and kept as long as it (25.2). */
+  var al=alerts[id],ao=al&&al.row?(xpParse(al.row.wire||'')||{}):{};
+  signAny({t:typ,f:mycall,scope:'local',ts:tsNow(),
+           until:ao.until||tsAt(Date.now()+86400000),r:id,remove:typ},function(w){
     if(!w)return snack('Not signed');
     postWire(w,function(ok,why){
       if(!ok)return snack(why||'The station refused it');
@@ -7748,7 +7859,7 @@ function adminDo(action,extra){
     }else{snack(j&&j.error||('HTTP '+x.status));loadAdmin();}
   };
   x.onerror=x.ontimeout=function(){snack('The station did not answer');};
-  x.send(JSON.stringify(b));
+  netSend(x,JSON.stringify(b),true);
 }
 function adminSet(settings){adminDo('set',{settings:settings});
   /* The page's own settings take effect here at once; others see them on their next load. */
@@ -8276,7 +8387,7 @@ function loadAccounts(){
     (nostrAvailable()&&!extMode?'<button class="act" onclick="useExtension(false,null)">Use my NOSTR extension</button>':'')+
     tgLinkButton()+
     '</div>';
-  h+='<h3>My archivers</h3><div class="accs">';
+  h+='<h3>My archives</h3><div class="accs">';
   if(!mine.length)h+='<p class="dim">'+(sess?'None yet':'Proving your identity to the station…')+'</p>';
   mine.forEach(function(c,i){
     h+='<div class="acc"><b>'+esc(c)+'</b>'+(c===stationCall?'<span class="dim">this station</span>':'')+
@@ -8289,7 +8400,7 @@ function loadAccounts(){
   if(!R&&stationCall&&mine.indexOf(stationCall)<0&&sess)
     more=[{call:stationCall}];
   if(more.length){
-    h+='<h3>Archivers in reach</h3><div class="accs">';
+    h+='<h3>Archives in reach</h3><div class="accs">';
     more.slice(0,20).forEach(function(x){
       h+='<div class="acc"><b>'+esc(x.call)+'</b>'+(x.at?'<span class="dim">'+esc(ago(Date.now()/1000-x.at))+'</span>':'')+
         '<span class="sp"></span>'+useBtn(x.call)+'<button class="act" onclick="holdAdd(\''+esc(x.call)+'\')">Add</button></div>';
@@ -8307,7 +8418,7 @@ function loadAccounts(){
    visitor's mail is kept is not changed: that is Add. */
 function canSwitch(){var R=remote();return !!(R&&R.use);}
 function useBtn(c){
-  return canSwitch()&&baseCall(c)!==baseCall(stationCall)?'<button class="act" title="Visit this archiver" onclick="baseSwitch(\''+esc(c)+'\')">Visit</button>':'';
+  return canSwitch()&&baseCall(c)!==baseCall(stationCall)?'<button class="act" title="Visit this archive" onclick="baseSwitch(\''+esc(c)+'\')">Visit</button>':'';
 }
 var MAP_VIEW='xprs.in.view';
 function baseSwitch(c){
@@ -8623,7 +8734,7 @@ function mapRanges(ref){
         else if(x.status===200)ok(x.response.slice(off,off+len));
         else no(new Error('HTTP '+x.status));};
       x.onerror=function(){no(new Error('range'));};
-      x.send();});
+      netSend(x,undefined,false,function(){no(new Error('range'));});});
   }
   return {getKey:function(){return url;},getBytes:function(off,len,signal){
     var out=new Uint8Array(len),got=0,key=ref+'|'+off+'|'+len;
@@ -8880,7 +8991,7 @@ function mapCluster(pts,project,near){
 }
 /* What a station is, for the filter over the map: an archiver whatever it
    runs on, a person (X1), or any other station (boards, relays, gateways). */
-var MAP_KINDS=[['all','All'],['archive','Archivers'],['people','People'],['other','Other']];
+var MAP_KINDS=[['all','All'],['archive','Archives'],['people','People'],['other','Other']];
 var MAP_SHOW='xprs.in.mapshow';
 var mapShowKind=(function(){try{var v=localStorage.getItem(MAP_SHOW);
   return /^(all|archive|people|other)$/.test(v||'')?v:'all';}catch(e){return 'all';}})();
@@ -9136,12 +9247,12 @@ function mapWrite(c){
 // (serve:archive, source:solar...), so a new kind of station is a new chip
 // without a change here.
 var mapFilter={q:'',area:'',tags:{}};
-var MAP_TAG_NAMES={'serve:archive':'Archivers','serve:relay':'Relays','serve:internet':'Internet',
+var MAP_TAG_NAMES={'serve:archive':'Archives','serve:relay':'Relays','serve:internet':'Internet',
   'serve:aprs':'APRS','serve:files':'Files','serve:meshtastic':'Meshtastic','source:solar':'Solar',
   'source:battery':'Battery','source:mains':'Mains power',placed:NOMAP?'Says where':'On the map',key:'Can be messaged'};
 /* One station's tag, in a popup: what it is (an Archiver), where the chips
    name groups of them (Archivers). */
-var MAP_TAG_ONE={'serve:archive':'Archiver','serve:relay':'Relay','serve:internet':'Internet',
+var MAP_TAG_ONE={'serve:archive':'Archive','serve:relay':'Relay','serve:internet':'Internet',
   'serve:aprs':'APRS','serve:files':'Files','serve:meshtastic':'Meshtastic'};
 function mapTagOne(t){return MAP_TAG_ONE[t]||mapTagName(t);}
 function mapTagName(t){
@@ -9461,7 +9572,7 @@ function mapuiOn(){
     '<svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6M20 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
   el('tabs').innerHTML=t;el('tabs').hidden=false;
   el('call').onclick=function(){sheetOpen('more',function(){showTab('accounts');});};
-  el('call').title='Accounts and archivers';
+  el('call').title='Accounts and archives';
   mapInit(bg);
   if(el('mapbox'))el('v-map').innerHTML='';
   gripWire();
@@ -9561,7 +9672,7 @@ function sheetDraw(){
   for(var i=0;i<bs.length;i++)bs[i].className=bs[i].getAttribute('data-st')===sheetTab&&(wide?!railed:st!=='peek')?'on':'';
   el('stitle').textContent=listy?SHEET_NAMES[sheetTab]:
     (tab==='chat'?(curRoom==='forum'?'Forum':roomTitle(curRoom)):
-     ({accounts:'Accounts and archivers',station:'Station',traffic:'Traffic',devices:'Devices',stats:'Stats',settings:'Settings',admin:'Administration'})[tab]||SHEET_NAMES[sheetTab]);
+     ({accounts:'Accounts and archives',station:'Station',traffic:'Traffic',devices:'Devices',stats:'Stats',settings:'Settings',admin:'Administration'})[tab]||SHEET_NAMES[sheetTab]);
   el('shead').className=listy?'list':'';
   var inRoom=!listy&&tab==='chat';
   /* Full screen, the station's header is gone: which station serves the
@@ -9638,7 +9749,7 @@ function loadMore(){
     row(blogLabel(),'sheetRoom(\'blog\')')+row('Forum','sheetRoom(\'forum\')');
   for(var gk in GAL_KINDS)if(canGallery)h+=row(GAL_KINDS[gk].name,'sheetRoom(\''+gk+'\')');
   h+='</div><h3>You</h3><div class="mlist">'+
-    row('Accounts and archivers','sheetOpen(\'more\',function(){showTab(\'accounts\')})',esc(mycall))+
+    row('Accounts and archives','sheetOpen(\'more\',function(){showTab(\'accounts\')})',esc(mycall))+
     row('Show my npub','prompt(\'Your public key (share freely):\',npub)')+
     (extMode?'':row('Export nsec','prompt(\'Your SECRET key. Anyone holding it IS \'+mycall+\':\',nsecEncode(priv))'))+
     '</div><h3>This station</h3><div class="mlist">';
