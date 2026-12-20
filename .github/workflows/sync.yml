@@ -140,6 +140,12 @@ jobs:
         if: steps.check.outputs.current != 'yes'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # The project's publisher key (X1WATT, the firmware folder's key):
+          # publish_release.dart signs one description per file with it, and
+          # the servers pass a release among themselves on that signature
+          # (app docs/updates.md 4.1). Unset: the feed is written unsigned,
+          # as before.
+          XPRS_PUBLISHER_NSEC: ${{ secrets.XPRS_PUBLISHER_NSEC }}
         run: |
           set -euo pipefail
           publish() {
