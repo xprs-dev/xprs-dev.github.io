@@ -140,12 +140,6 @@ jobs:
         if: steps.check.outputs.current != 'yes'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # The project's publisher key (X1WATT, the firmware folder's key):
-          # publish_release.dart signs one description per file with it, and
-          # the servers pass a release among themselves on that signature
-          # (app docs/updates.md 4.1). Unset: the feed is written unsigned,
-          # as before.
-          XPRS_PUBLISHER_NSEC: ${{ secrets.XPRS_PUBLISHER_NSEC }}
         run: |
           set -euo pipefail
           publish() {
@@ -198,8 +192,40 @@ jobs:
           # Pages would otherwise run Jekyll over the tree.
           touch .nojekyll
 
+      # The publisher's signatures (X1WATT, the key that signs the firmware):
+      # the firmware repository signs one description per release file with
+      # the firmware's own signer and secret (its app-releases.yml) and serves
+      # them; each channel document gets the ones naming its files, as
+      # `publisher` and `wires`. The servers pass a release among themselves
+      # on that signature (app docs/updates.md 4.1). Runs every time, since
+      # the signatures arrive after the feed names a new release; a document
+      # none of them names stays as it was.
+      - name: Attach the publisher signatures
+        run: |
+          set -euo pipefail
+          KEY=7756ba1e8d04b9eea1bd7e8be8e573b93add4cbfd388abe7bb1bf6673e7b47e9
+          if ! curl -fsS "https://xprs.dev/firmware/docs/app-releases.json?t=$(date +%s)" \
+               -o "$RUNNER_TEMP/sig.json"; then
+            echo "::notice::no app signatures served yet"
+            exit 0
+          fi
+          if [ "$(jq -r '.publisher.key // ""' "$RUNNER_TEMP/sig.json")" != "$KEY" ]; then
+            echo "::warning::app signatures are not by the pinned publisher; not attached"
+            exit 0
+          fi
+          for f in updates/stable.json updates/beta.json; do
+            [ -f "$f" ] || continue
+            jq --slurpfile s "$RUNNER_TEMP/sig.json" '
+              [.assets[].name] as $names
+              | ([$s[0].wires[] | . as $w
+                  | select(any($names[]; . as $n | $w | contains(" name:\($n) sig:")))]) as $mine
+              | if ($mine | length) == 0 then .
+                else . + {publisher: $s[0].publisher, wires: $mine} end' \
+              "$f" > "$f.new"
+            mv "$f.new" "$f"
+          done
+
       - name: Commit
-        if: steps.check.outputs.current != 'yes'
         run: |
           set -euo pipefail
           git config user.name  'xprs-release-bot'
@@ -209,5 +235,9 @@ jobs:
             echo "no change"
             exit 0
           fi
-          git commit -m "feed: stable ${{ steps.tags.outputs.stable }}, beta ${{ steps.tags.outputs.newest }}"
+          if [ "${{ steps.check.outputs.current }}" = yes ]; then
+            git commit -m "feed: publisher signatures"
+          else
+            git commit -m "feed: stable ${{ steps.tags.outputs.stable }}, beta ${{ steps.tags.outputs.newest }}"
+          fi
           git push
