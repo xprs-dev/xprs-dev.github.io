@@ -5,18 +5,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>XPRS</title>
 <link rel="icon" href="/favicon.svg">
-<!-- xprs.dev/in/ installs as an app (in/manifest.webmanifest, in/sw.js): these
-     are read when it is added to a home screen. in/shell.js puts them on the
+<!-- Where the app's own files are. /in/ on xprs.dev; a station that serves
+     this app at the root of a name of its own (xprs.chat) rewrites this ONE
+     line to '/' (server tool/sync_shell.sh), and nothing else in the app is
+     written for one base or the other. -->
+<script>window.XPRS_IN_BASE='/in/';</script>
+<!-- The app installs from here (manifest.webmanifest, sw.js): these are read
+     when it is added to a home screen, and they live under the base, so they
+     are written here rather than spelled out. in/shell.js puts them on the
      portal's head too, once the portal took this page's place. -->
-<link rel="manifest" href="/in/manifest.webmanifest">
-<link rel="apple-touch-icon" href="/in/icons/icon-180.png">
+<script>
+(function(){var b=window.XPRS_IN_BASE;
+document.write('<link rel="manifest" href="'+b+'manifest.webmanifest">'+
+  '<link rel="apple-touch-icon" href="'+b+'icons/icon-180.png">'+
+  '<link rel="stylesheet" href="'+b+'logo-font.css">');})();
+</script>
 <meta name="theme-color" content="#0a0a0b">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="XPRS">
-<!-- The portal's logo font (portal/page/logo-font.css, copied by tool/sync_in.sh). -->
-<link rel="stylesheet" href="/in/logo-font.css">
 <style>
 /* The page shown while a station is looked for. It wears the portal's look
    (portal/page/chat_page.html: the palette on :root, .header, .card, .act),
@@ -71,7 +79,7 @@ a{color:var(--accent)}
 </style>
 </head>
 <body>
-<div class="header"><a class="logo" href="/in/" title="Stations">XPRS</a><span class="stcall" id="in-head"></span></div>
+<div class="header"><a class="logo" id="in-home" href="/in/" title="Stations">XPRS</a><span class="stcall" id="in-head"></span></div>
 <main>
 <div class="card">
   <div id="in-call"></div>
@@ -79,7 +87,7 @@ a{color:var(--accent)}
   <div id="in-steps"><i></i><i></i><i></i><i></i><i></i></div>
   <div id="in-legs"><span>Gateway</span><span>Station</span><span>Link</span><span>Proof</span><span>Portal</span></div>
   <div id="in-status"></div>
-  <div id="in-acts"><button class="act primary" onclick="location.reload()">Try again</button><a class="act quiet" href="/in/">Stations</a></div>
+  <div id="in-acts"><button class="act primary" onclick="location.reload()">Try again</button><a class="act quiet" id="in-home2" href="/in/">Stations</a></div>
   <details id="in-more"><summary>Details</summary><div id="in-log"></div></details>
   <noscript>This page needs JavaScript.</noscript>
 </div>
@@ -90,9 +98,18 @@ a{color:var(--accent)}
  * xprs.dev/in/ the visitor's own, on one of their archivers (in/index.html
  * is this file, copied by tool/sync_in.sh). The longer xprs.dev/in/<name>
  * and xprs.dev/in/g/<name> open the same, as every link shared before the
- * short form. Any other unknown address is a plain "not here". */
+ * short form. Any other unknown address is a plain "not here".
+ *
+ * Where the whole name is the portal (xprs.chat, the app served by a station
+ * at '/'), the short form IS the only form: xprs.chat/<name>, xprs.chat/g/
+ * <name>, and xprs.chat/ for the visitor's own. Nothing there is reserved,
+ * because the site has no other pages to collide with. */
 (function(){
-  var home=/^\/in\/?(index\.html)?$/i.test(location.pathname);
+  var BASE=window.XPRS_IN_BASE||'/in/',ROOT=BASE==='/';
+  var B=BASE.replace(/\/$/,'');
+  /* The way back to the app's own root, wherever it is. */
+  ['in-home','in-home2'].forEach(function(id){var a=document.getElementById(id);if(a)a.href=BASE;});
+  var home=new RegExp('^'+B+'/?(index\\.html)?$','i').test(location.pathname);
   /* The names a page of xprs.dev has, or may have, at the top: never a
      group's short link. Real pages are served before this one, so the list
      keeps the rest free for later; a callsign (X and a digit) is never one
@@ -102,8 +119,12 @@ a{color:var(--accent)}
   var RESERVED=['in','g','docs','tool','updates','wapps','spec','firmware','app','apps',
     'downloads','server','api','rns','lib','map','help','about','blog','admin','circle',
     'index','well-known'];
-  var m=/^\/(in\/(?:g\/)?)?([a-z0-9][a-z0-9_-]{0,15})\/?$/i.exec(location.pathname);
-  if(m&&!m[1]&&RESERVED.indexOf(m[2].toLowerCase())>=0)m=null;
+  /* Under /in/ the page answers for the site's root too (the short form) and
+     for /in/ and /in/g/; at '/' there is only the root and /g/. */
+  var m=new RegExp(ROOT?'^/(g/)?([a-z0-9][a-z0-9_-]{0,15})/?$'
+                       :'^/(in/(?:g/)?)?([a-z0-9][a-z0-9_-]{0,15})/?$','i')
+    .exec(location.pathname);
+  if(m&&!ROOT&&!m[1]&&RESERVED.indexOf(m[2].toLowerCase())>=0)m=null;
   if(m)m=[m[0],m[2]];
   /* in/shell.js takes the name from here: one reading of the address. */
   window.XPRS_IN_NAME=m?m[1]:'';
@@ -111,13 +132,14 @@ a{color:var(--accent)}
   if(home){
     document.getElementById('in-kind').textContent='Archive';
     st.textContent='Looking for an archive\u2026';
-    var h=document.createElement('script');h.src='/in/shell.js';document.body.appendChild(h);
+    var h=document.createElement('script');h.src=BASE+'shell.js';document.body.appendChild(h);
     return;
   }
   if(!m){
     document.getElementById('in-call').textContent='404';
     document.getElementById('in-steps').style.display=document.getElementById('in-legs').style.display='none';
-    st.className='still';st.innerHTML='Nothing here. <a href="/">xprs.dev</a>';
+    st.className='still';st.innerHTML=ROOT?'Nothing here. <a href="/">Stations</a>'
+      :'Nothing here. <a href="/">xprs.dev</a>';
     return;
   }
   var name=m[1].toUpperCase();
@@ -129,7 +151,7 @@ a{color:var(--accent)}
   document.getElementById('in-head').textContent=name;
   document.getElementById('in-kind').textContent=/^X6/.test(name)?'Torrent':grp?'Group':'Station';
   st.textContent='Looking for '+name+'…';
-  var s=document.createElement('script');s.src='/in/shell.js';document.body.appendChild(s);
+  var s=document.createElement('script');s.src=BASE+'shell.js';document.body.appendChild(s);
 })();
 </script>
 </body>

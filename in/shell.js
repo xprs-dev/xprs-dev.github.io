@@ -1,5 +1,7 @@
 /*
- * xprs.dev/in/<callsign>: a station's portal from anywhere, over Reticulum
+ * xprs.dev/in/<callsign> (and xprs.chat/<callsign>, where a station serves
+ * this app itself at the root of a name of its own, BASE below):
+ * a station's portal from anywhere, over Reticulum
  * (portal/docs/plan-browser-reticulum.md, spec/API-HTTP.md "The same API over
  * a Reticulum link").
  *
@@ -20,7 +22,10 @@
  */
 (function () {
   'use strict';
-  var BASE = '/in/';
+  // Where the app's own files are. On xprs.dev that is /in/; a site whose
+  // whole name is the portal (xprs.chat, served by the station itself) sets
+  // '/' in the looking page, and nothing else here changes.
+  var BASE = window.XPRS_IN_BASE || '/in/';
   // xprs.dev/<name>, in any case: a station by its callsign (X1 to X4,
   // XPRS.md 3), a closed group by its X5 callsign, and anything else an open
   // group, which is never named like a callsign (XPRS.md 7.3), so the two
@@ -61,7 +66,8 @@
   // xprs.dev/in/ itself: the visitor's own portal, on one of THEIR archivers
   // (the stations keeping their mail, XPRS.md 9.12), found on Reticulum and
   // never a fixed server. CALL is whichever answered.
-  var HOME = !CALL && !GROUP && /^\/in\/?(index\.html)?$/i.test(location.pathname);
+  var HOME = !CALL && !GROUP &&
+    new RegExp('^' + BASE.replace(/\/$/, '') + '/?(index\\.html)?$', 'i').test(location.pathname);
   // What the page shows while it looks (404.html): one line saying what is
   // being done now, the legs of the way lit as they are done (step()), and
   // everything said so far under Details. After the portal took the page's
@@ -180,6 +186,9 @@
   // FILES_MAX the files unused longest go; one larger than FILE_KEEP_MAX is
   // not kept at all. Parts read by range (the map) are kept by the page.
   var FILES = 'xprs-files-v1', FILES_MAX = 200 * 1048576, FILE_KEEP_MAX = 32 * 1048576;
+  // A kept file's key in that cache. Under BASE, so it is never a real
+  // address of this site and moves with the app's own files.
+  var FILE_KEY = BASE + '_file/';
   var FILE_PRE = '/api/xprs/file/', FILES_IDX = 'xprs_files';
   function fileRef(path) {
     return path.indexOf(FILE_PRE) === 0 && path.length > FILE_PRE.length ? path.slice(FILE_PRE.length) : '';
@@ -204,7 +213,7 @@
         while (total > FILES_MAX * 0.8 && old.length) {
           var x = old.shift();
           if (x === ref) continue;
-          total -= m[x][0]; delete m[x]; c.delete('/in/_file/' + x);
+          total -= m[x][0]; delete m[x]; c.delete(FILE_KEY + x);
         }
         fileIdxSet(m);
       }, function () {});
@@ -214,7 +223,7 @@
   }
   function fileGet(ref) {
     if (!ref || !window.caches) return Promise.resolve(null);
-    return caches.open(FILES).then(function (c) { return c.match('/in/_file/' + ref); }).then(function (r) {
+    return caches.open(FILES).then(function (c) { return c.match(FILE_KEY + ref); }).then(function (r) {
       if (!r) return null;
       var type = r.headers.get('content-type') || '';
       return r.arrayBuffer().then(function (b) {
@@ -230,7 +239,7 @@
     // Said to be private, or not said at all while a session opened it.
     if (/private|no-store/i.test(cc) || (!cc && withSession)) return;
     caches.open(FILES).then(function (c) {
-      return c.put('/in/_file/' + ref, new Response(r.body, { headers: { 'content-type': r.type || 'application/octet-stream' } }));
+      return c.put(FILE_KEY + ref, new Response(r.body, { headers: { 'content-type': r.type || 'application/octet-stream' } }));
     }).then(function () { fileUsed(ref, r.body.length); }, function () {});
   }
 

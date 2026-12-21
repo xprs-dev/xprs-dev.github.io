@@ -8,6 +8,10 @@
  * /in/<callsign> and /in/<group> get the kept looking page, whatever the
  * address, so the app opens while GitHub Pages cannot be reached.
  *
+ * BASE is where the app lives, read from this worker's own scope: /in/ on
+ * xprs.dev, / where a station serves the app at the root of a name of its
+ * own (xprs.chat). Nothing here is written down twice.
+ *
  * An update is asked for, never looked for at a start: the page sends
  * {op:'check'} at most once a day, version.json (a hash per file, a few
  * hundred bytes) is read, and only a file whose hash changed is fetched.
@@ -16,7 +20,8 @@
  * next start.
  */
 var CACHE = 'xprs-app-v1';
-var SHELL = '/in/index.html', VERSION = '/in/version.json';
+var BASE = new URL(self.registration.scope).pathname;
+var SHELL = BASE + 'index.html', VERSION = BASE + 'version.json';
 
 function hex(buf) {
   var b = new Uint8Array(buf), s = '';
@@ -89,7 +94,7 @@ self.addEventListener('fetch', function (e) {
   // Somebody else's, a station's API (carried over the link by shell.js, not
   // by the network), or an ask with a query (the network is meant): not ours.
   if (u.origin !== location.origin || u.pathname.indexOf('/api/') === 0 || u.search) return;
-  var app = u.pathname === '/in' || u.pathname.indexOf('/in/') === 0;
+  var app = u.pathname === BASE.replace(/\/$/, '') || u.pathname.indexOf(BASE) === 0;
   if (q.mode === 'navigate') {
     if (!app) return;
     e.respondWith(caches.open(CACHE).then(function (c) { return c.match(SHELL); })
