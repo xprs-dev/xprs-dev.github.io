@@ -1,51 +1,40 @@
 {
-  "version": "1.17.25",
-  "tagName": "v1.17.25",
-  "name": "XPRS 1.17.25",
-  "body": "- Profile copy: a callsign is held by the first key heard, not always yours (6.4.2)\n- XprsCallsignFree: say what hub1 answered in the log\n- Callsign directory in the app: hub1 check at onboarding, contested line\n- Callsign directory: one callsign, one key, hub1 primary (6.4.2)\n- Leaving a wapp page reads everything it showed\n- Chat 0.10.83: leaving the page reads everything; late-word marks last one visit\n- updates: say where the app releases are signed\n- ...and 11 more changes.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.17.24...v1.17.25",
-  "publishedAt": "2026-12-21T06:49:46Z",
+  "version": "1.17.26",
+  "tagName": "v1.17.26",
+  "name": "XPRS 1.17.26",
+  "body": "Beta on the way to 1.18.0.\n\n**E-mail (new)**\n- Settings, Bridges, E-mail: turn e-mail on, receive and send separately, choose the domain and the archive (default xprs.chat). The page shows whether the domain is reachable and whether it lets you send.\n- New Emails app: Inbox, Sent, Outbox, Spam, Trash and your own folders, created and deleted from the menu (top right).\n- Search across all folders, autocomplete on the To field, select several mails at once (long press or tap the picture) to mark, move, mark as spam or delete.\n- Writing in formatted text, with a Markdown view, sent as Markdown. A mail that does not fit in one packet arrives as a file to download; attachments download separately.\n- The Emails screens use the Inter typeface, laid out like a mail service.\n- Sending is a test mode on the server for now: mail you send is recorded, not delivered yet.\n\n**Telegram**\n- Topics of a group bridged by a bot get their XPRS folders.\n\n**Wapp screens**\n- Pick several rows, a wapp's own entries in the menu, suggestions on a text field, e-mail fields with the e-mail keyboard.\n- Writing on a phone: the fields step aside while you type the text, and nothing overlaps with the keyboard up.\n\n**Also**\n- Chat: a 1:1 with somebody blocked says so and offers Unblock.\n- Profile: when another key holds your X1, the longer label of your key is offered.",
+  "publishedAt": "2026-12-22T06:29:04Z",
   "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.17.25-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.25/xprs-1.17.25-android-arm64-v8a.apk",
-      "size": 70872984,
-      "sha256": "a162f5115f3f9d934b84c9380517a54313b3aefc55d53e2068eaf4efed645c89"
+      "name": "xprs-1.17.26-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.26/xprs-1.17.26-android-arm64-v8a.apk",
+      "size": 72057336,
+      "sha256": "2168df19b39bedd8cad8f14054d51a14afb80e5a341898bc2f4008af45c56dec"
     },
     {
-      "name": "xprs-1.17.25-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.25/xprs-1.17.25-android-armeabi-v7a.apk",
-      "size": 66531234,
-      "sha256": "c55905773e73f74ef4c776abe8385ccc7b035b8f151faed794da04393a6c04cd"
+      "name": "xprs-1.17.26-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.26/xprs-1.17.26-android-armeabi-v7a.apk",
+      "size": 67781122,
+      "sha256": "b8843fd4c943732c15bc7ac1f0271cc7cd21ff7b570e9bc9006bdc737afc4a2e"
     },
     {
-      "name": "xprs-1.17.25-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.17.25/xprs-1.17.25-android-x86_64.apk",
-      "size": 74444681,
-      "sha256": "bac222e68eb239fb04e45a2ce6bab0f8b9d3d2e2e3f9ec4795cf9cbcb3bc9129"
+      "name": "xprs-1.17.26-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.17.26/xprs-1.17.26-android-x86_64.apk",
+      "size": 75694569,
+      "sha256": "b6bee89e68bac60abddf8b9db585fec91ff0d8b8cbee1618c735f3f87744703e"
     },
     {
-      "name": "xprs-1.17.25-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.17.25/xprs-1.17.25-linux-x64.tar.gz",
-      "size": 46277721,
-      "sha256": "e211fa987ce40f29c17d1bee5c78d0906789c9e0e20a8b2b49bca77787c4e4b9"
+      "name": "xprs-1.17.26-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.17.26/xprs-1.17.26-linux-x64.tar.gz",
+      "size": 47424388,
+      "sha256": "c4b29310660c920d87885d3172f365f78dc38d96b5dd872add96503af0c6152e"
     },
     {
-      "name": "xprs-1.17.25-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.17.25/xprs-1.17.25-windows-x64-setup.exe",
-      "size": 40043402,
-      "sha256": "b09896244ab2036d444b4df764452d4f963bb71a703f10c8a112e11d82054e60"
+      "name": "xprs-1.17.26-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.17.26/xprs-1.17.26-windows-x64-setup.exe",
+      "size": 40627130,
+      "sha256": "704f2e5c5dced206046f58fa7c112d9346873eec35697f90127b3fb9f55a8a70"
     }
-  ],
-  "publisher": {
-    "callsign": "X1WATT",
-    "key": "7756ba1e8d04b9eea1bd7e8be8e573b93add4cbfd388abe7bb1bf6673e7b47e9"
-  },
-  "wires": [
-    "t:file f:X1WATT ts:2026-12-21_06:53:47 file:oWL1EV8_nZNLhMk4BRelQxOzrvxV1T4gaOr07-1kXIk.apk size:70872984 tag:update name:xprs-1.17.25-android-arm64-v8a.apk sig:[h?QiFp6u2.54RwX]v7/X5PRM>E)p<rT[J?j5qA+0i9FW/+mn0.=)z+VK;(i",
-    "t:file f:X1WATT ts:2026-12-21_06:53:47 file:xVkFdz5z9070x3ar6DhczHsDW48VH67XlNoEOTpsBM0.apk size:66531234 tag:update name:xprs-1.17.25-android-armeabi-v7a.apk sig:/IrQSgYMA]E%+nWLxyr+3wTRdxSlE5V?b#YEkuNsStR87/=ujKjrB@B9H/mN",
-    "t:file f:X1WATT ts:2026-12-21_06:53:47 file:usIi5o6yOfsE5Fos5rqw-LnT0uLj-exHlc-cvLO8kSk.apk size:74444681 tag:update name:xprs-1.17.25-android-x86_64.apk sig:yI>Gsx_(Sz/?@tlQRcQ2UR(@I^1;%>T;t[r&xj@[.efDJXj=0B)zOUI-#$IW",
-    "t:file f:X1WATT ts:2026-12-21_06:53:47 file:4hH6mHzkDynBfRvuXHjQkGeJyeDiCosrSbynd4fE5Lk.gz size:46277721 tag:update name:xprs-1.17.25-linux-x64.tar.gz sig:Jw;o4)ul=gJn0v@(o6OVK*TZpOkkI)Y(EY@ekH>-AOzFZ*7w2LJ*sK*wDe@I",
-    "t:file f:X1WATT ts:2026-12-21_06:53:47 file:sJiWJEqyA21ES033ZEUtT5Y7txpwPxDIoRLhHYIFTmA.exe size:40043402 tag:update name:xprs-1.17.25-windows-x64-setup.exe sig:6DyTM@CQUop8[g27MIcXXa$4&2Ms+xB7Y41nQ2y#nK%,b(HDDajN8mf5OkYj"
   ]
 }
