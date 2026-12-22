@@ -42,10 +42,10 @@
     "key": "7756ba1e8d04b9eea1bd7e8be8e573b93add4cbfd388abe7bb1bf6673e7b47e9"
   },
   "wires": [
-    "t:file f:X1WATT ts:2026-12-22_11:46:33 file:14ZMlJnOV-5tAHINxfRODkrzOqRBvPAMtHJpYr6AOUk.apk size:63724666 tag:update name:xprs-1.17.0-android-arm64-v8a.apk sig:N=ndk]N6vcGgLHNd*D8PR[1w8iwRj)WzJLT&e$M9Xykc/#R,*xy_PZyy5y,l",
-    "t:file f:X1WATT ts:2026-12-22_11:46:33 file:0lU2UMCwo_XsqmhWYq-8T--wkpkgJZ1ksepv141jRIM.apk size:58645636 tag:update name:xprs-1.17.0-android-armeabi-v7a.apk sig:m3CMQf_Sfk/gE!,)u4=nVcG6iFG6y040,lDE8Ba0ji3>nM6F-Us(GFh?zi8;",
-    "t:file f:X1WATT ts:2026-12-22_11:46:33 file:T8GTZ8lLgUO0VlPncYLybxz7kwMbp49CfUwWifpS1qs.apk size:67296363 tag:update name:xprs-1.17.0-android-x86_64.apk sig:[n2RkO_Ak_]YNu9S*%Q;)qpz0)C%=4TIxc;cc&^@#^*CI*xj]iXNWr(W;#<s",
-    "t:file f:X1WATT ts:2026-12-22_11:46:33 file:Phxa-99-L0R79ja5EnQ9fmrBISWrIDXipQ0rkXDsxEg.gz size:43405555 tag:update name:xprs-1.17.0-linux-x64.tar.gz sig:kZ1>v*/IR>Ej?EiQL>WwhH4=dLR>Y!@Bw@BRoo.Ig)pMuf>A*0>&e*g@)2yr",
-    "t:file f:X1WATT ts:2026-12-22_11:46:33 file:Jg3is-Fo7iOnCJOuaf0a7yIGZYO_fOk3u0Riw338n4w.exe size:38015432 tag:update name:xprs-1.17.0-windows-x64-setup.exe sig:xI/;dfM3Kdp57N$W41Q$Umf%g+p@0@abe[@he#mDM8WFhdJu<n&^mla/%Mgs"
+    "t:file f:X1WATT ts:2026-12-22_19:27:32 file:14ZMlJnOV-5tAHINxfRODkrzOqRBvPAMtHJpYr6AOUk.apk size:63724666 tag:update name:xprs-1.17.0-android-arm64-v8a.apk sig:B+pT>O*LeB/QM!(I-5Z,CKZ4TDyHvy?7dtsmZQ<dak-!c34<ul6T-Wj<,a_b",
+    "t:file f:X1WATT ts:2026-12-22_19:27:32 file:0lU2UMCwo_XsqmhWYq-8T--wkpkgJZ1ksepv141jRIM.apk size:58645636 tag:update name:xprs-1.17.0-android-armeabi-v7a.apk sig:+AA*SQ7Xc_MNw-CHois09@w//mDzZ[Z$v+zz7;-TlzE7-<_TsD>v@hphKxOA",
+    "t:file f:X1WATT ts:2026-12-22_19:27:32 file:T8GTZ8lLgUO0VlPncYLybxz7kwMbp49CfUwWifpS1qs.apk size:67296363 tag:update name:xprs-1.17.0-android-x86_64.apk sig:c.L105wJ_at?CqWn+i5(Bo[PGFQSP0hwcl@8XR/<s(+.N+BuXV1b<[#Qzc?4",
+    "t:file f:X1WATT ts:2026-12-22_19:27:32 file:Phxa-99-L0R79ja5EnQ9fmrBISWrIDXipQ0rkXDsxEg.gz size:43405555 tag:update name:xprs-1.17.0-linux-x64.tar.gz sig:^B#5MAZC4]36b#vb9_H.qH.5F1(%s6@n#61go<-^L-_fA-yI&f=TI+^im*$W",
+    "t:file f:X1WATT ts:2026-12-22_19:27:32 file:Jg3is-Fo7iOnCJOuaf0a7yIGZYO_fOk3u0Riw338n4w.exe size:38015432 tag:update name:xprs-1.17.0-windows-x64-setup.exe sig:gsFJML/<T73j^#fzay#dwmLJc9.zEPJyEC&)0w%u6-Kl4s.npUbmy>9wPc3P"
   ]
 }
