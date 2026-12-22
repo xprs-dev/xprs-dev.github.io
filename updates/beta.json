@@ -1,40 +1,40 @@
 {
-  "version": "1.17.27",
-  "tagName": "v1.17.27",
-  "name": "XPRS 1.17.27",
-  "body": "- SSH: use XPRS from a terminal. In Bridges, SSH and Telnet, set up access with an 8-digit PIN on this device or on another archive such as X3N5K5, then log in with ssh.\n- SSH and Telnet to this device are off until you turn them on, with your own ports and list of callsigns.\n- Folders are listed with their group.\n- Archive: messages that share a short id are no longer lost.\n- Emails: unfinished messages are kept in Drafts.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.17.26...v1.17.27",
-  "publishedAt": "2026-12-22T13:15:42Z",
+  "version": "1.17.28",
+  "tagName": "v1.17.28",
+  "name": "XPRS 1.17.28",
+  "body": "- SSH: passwords of 8 to 64 characters, and a login like any other SSH server.\n- Groups: folders open inside their group, and older messages of an opened group come at once.\n- Emails: messages can carry pictures; written offline, they go out when the connection is back; what cannot be sent returns to the Outbox with the reason; new mail shows at once. Outlook, GMX, Yahoo, T-Online and iCloud still refuse mail from our server.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.17.27...v1.17.28",
+  "publishedAt": "2026-12-22T19:12:04Z",
   "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.17.27-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.27/xprs-1.17.27-android-arm64-v8a.apk",
-      "size": 72454648,
-      "sha256": "7341427d6d1757a245d4772342a8b4e3ec0c332ca3465fb509c588bc0275c9ab"
+      "name": "xprs-1.17.28-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.28/xprs-1.17.28-android-arm64-v8a.apk",
+      "size": 72458744,
+      "sha256": "d4dd0c7347fd45d6bede08dce17bd03b959220eaace96da7e5272d6ff7d54e74"
     },
     {
-      "name": "xprs-1.17.27-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.27/xprs-1.17.27-android-armeabi-v7a.apk",
-      "size": 68112898,
-      "sha256": "3a1ee9c6b2323799691536154b7da6fce7e231306a3fd1d16bb04f7ce956e6ae"
+      "name": "xprs-1.17.28-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.28/xprs-1.17.28-android-armeabi-v7a.apk",
+      "size": 68149762,
+      "sha256": "d4c1433110be8b04b5ecf3c810b0b1f5a55d94054c0dcd3d5a59b1c521f34922"
     },
     {
-      "name": "xprs-1.17.27-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.17.27/xprs-1.17.27-android-x86_64.apk",
-      "size": 76026345,
-      "sha256": "852a5ff4fb60790cc59045d7ae86d0b3038bd3785037438267abe98824f18bce"
+      "name": "xprs-1.17.28-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.17.28/xprs-1.17.28-android-x86_64.apk",
+      "size": 76095977,
+      "sha256": "695c215619ecb1b4003b25b18d8bfb9623c7c30cc14659fc7a3be45b86eaded8"
     },
     {
-      "name": "xprs-1.17.27-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.17.27/xprs-1.17.27-linux-x64.tar.gz",
-      "size": 47566499,
-      "sha256": "062d776a6267037bc2ac11768410f9306af0acbcf341b8bdca7cb2ec20a3cd16"
+      "name": "xprs-1.17.28-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.17.28/xprs-1.17.28-linux-x64.tar.gz",
+      "size": 47577982,
+      "sha256": "aa37b0316302b5aa0481fdc6aea673d100bb260b422bd56d41f67eb679717c2a"
     },
     {
-      "name": "xprs-1.17.27-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.17.27/xprs-1.17.27-windows-x64-setup.exe",
-      "size": 40739127,
-      "sha256": "cf5a4fc94fc5b400b410627aa8a94895762426a9b7543517c231590ce68e73dd"
+      "name": "xprs-1.17.28-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.17.28/xprs-1.17.28-windows-x64-setup.exe",
+      "size": 40741036,
+      "sha256": "2a02c3ffc6300efd2cbe115a53bc728b8e65585841980eeca64d69316272eb2c"
     }
   ]
 }
