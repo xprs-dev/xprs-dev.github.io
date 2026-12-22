@@ -1,40 +1,40 @@
 {
-  "version": "1.17.26",
-  "tagName": "v1.17.26",
-  "name": "XPRS 1.17.26",
-  "body": "Beta on the way to 1.18.0.\n\n**E-mail (new)**\n- Settings, Bridges, E-mail: turn e-mail on, receive and send separately, choose the domain and the archive (default xprs.chat). The page shows whether the domain is reachable and whether it lets you send.\n- New Emails app: Inbox, Sent, Outbox, Spam, Trash and your own folders, created and deleted from the menu (top right).\n- Search across all folders, autocomplete on the To field, select several mails at once (long press or tap the picture) to mark, move, mark as spam or delete.\n- Writing in formatted text, with a Markdown view, sent as Markdown. A mail that does not fit in one packet arrives as a file to download; attachments download separately.\n- The Emails screens use the Inter typeface, laid out like a mail service.\n- Sending is a test mode on the server for now: mail you send is recorded, not delivered yet.\n\n**Telegram**\n- Topics of a group bridged by a bot get their XPRS folders.\n\n**Wapp screens**\n- Pick several rows, a wapp's own entries in the menu, suggestions on a text field, e-mail fields with the e-mail keyboard.\n- Writing on a phone: the fields step aside while you type the text, and nothing overlaps with the keyboard up.\n\n**Also**\n- Chat: a 1:1 with somebody blocked says so and offers Unblock.\n- Profile: when another key holds your X1, the longer label of your key is offered.",
-  "publishedAt": "2026-12-22T06:29:04Z",
+  "version": "1.17.27",
+  "tagName": "v1.17.27",
+  "name": "XPRS 1.17.27",
+  "body": "- SSH: use XPRS from a terminal. In Bridges, SSH and Telnet, set up access with an 8-digit PIN on this device or on another archive such as X3N5K5, then log in with ssh.\n- SSH and Telnet to this device are off until you turn them on, with your own ports and list of callsigns.\n- Folders are listed with their group.\n- Archive: messages that share a short id are no longer lost.\n- Emails: unfinished messages are kept in Drafts.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.17.26...v1.17.27",
+  "publishedAt": "2026-12-22T13:15:42Z",
   "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.17.26-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.26/xprs-1.17.26-android-arm64-v8a.apk",
-      "size": 72057336,
-      "sha256": "2168df19b39bedd8cad8f14054d51a14afb80e5a341898bc2f4008af45c56dec"
+      "name": "xprs-1.17.27-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.27/xprs-1.17.27-android-arm64-v8a.apk",
+      "size": 72454648,
+      "sha256": "7341427d6d1757a245d4772342a8b4e3ec0c332ca3465fb509c588bc0275c9ab"
     },
     {
-      "name": "xprs-1.17.26-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.26/xprs-1.17.26-android-armeabi-v7a.apk",
-      "size": 67781122,
-      "sha256": "b8843fd4c943732c15bc7ac1f0271cc7cd21ff7b570e9bc9006bdc737afc4a2e"
+      "name": "xprs-1.17.27-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.27/xprs-1.17.27-android-armeabi-v7a.apk",
+      "size": 68112898,
+      "sha256": "3a1ee9c6b2323799691536154b7da6fce7e231306a3fd1d16bb04f7ce956e6ae"
     },
     {
-      "name": "xprs-1.17.26-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.17.26/xprs-1.17.26-android-x86_64.apk",
-      "size": 75694569,
-      "sha256": "b6bee89e68bac60abddf8b9db585fec91ff0d8b8cbee1618c735f3f87744703e"
+      "name": "xprs-1.17.27-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.17.27/xprs-1.17.27-android-x86_64.apk",
+      "size": 76026345,
+      "sha256": "852a5ff4fb60790cc59045d7ae86d0b3038bd3785037438267abe98824f18bce"
     },
     {
-      "name": "xprs-1.17.26-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.17.26/xprs-1.17.26-linux-x64.tar.gz",
-      "size": 47424388,
-      "sha256": "c4b29310660c920d87885d3172f365f78dc38d96b5dd872add96503af0c6152e"
+      "name": "xprs-1.17.27-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.17.27/xprs-1.17.27-linux-x64.tar.gz",
+      "size": 47566499,
+      "sha256": "062d776a6267037bc2ac11768410f9306af0acbcf341b8bdca7cb2ec20a3cd16"
     },
     {
-      "name": "xprs-1.17.26-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.17.26/xprs-1.17.26-windows-x64-setup.exe",
-      "size": 40627130,
-      "sha256": "704f2e5c5dced206046f58fa7c112d9346873eec35697f90127b3fb9f55a8a70"
+      "name": "xprs-1.17.27-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.17.27/xprs-1.17.27-windows-x64-setup.exe",
+      "size": 40739127,
+      "sha256": "cf5a4fc94fc5b400b410627aa8a94895762426a9b7543517c231590ce68e73dd"
     }
   ]
 }
