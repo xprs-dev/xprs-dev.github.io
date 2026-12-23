@@ -1,51 +1,40 @@
 {
-  "version": "1.17.28",
-  "tagName": "v1.17.28",
-  "name": "XPRS 1.17.28",
-  "body": "- SSH: passwords of 8 to 64 characters, and a login like any other SSH server.\n- Groups: folders open inside their group, and older messages of an opened group come at once.\n- Emails: messages can carry pictures; written offline, they go out when the connection is back; what cannot be sent returns to the Outbox with the reason; new mail shows at once. Outlook, GMX, Yahoo, T-Online and iCloud still refuse mail from our server.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.17.27...v1.17.28",
-  "publishedAt": "2026-12-22T19:12:04Z",
+  "version": "1.17.29",
+  "tagName": "v1.17.29",
+  "name": "XPRS 1.17.29",
+  "body": "Beta, towards 1.18.0. This one is about battery, memory and storage.\n\n**Battery and memory**\n- The Telegram archive no longer compresses pictures and videos again each time it is rewritten. This is the probable cause of a processor core being busy for hours on one phone.\n- Two internal lists (sent messages, file permissions) could grow to gigabytes. They now shrink by themselves after the update.\n- The message archive is written less often, and rewriting it needs less than half the extra memory.\n- The app records its own cost once a minute, on the device only: processor use, what is being worked on, memory, storage and battery level. No messages, no names. File: `usage/usage.jsonl`, or `/api/usage` with the Remote control API on.\n\n**Notifications and chat**\n- Conversations are on the bell and stay there until opened. The top bar has no Chat icon any more.\n- A muted group silences its folders too.\n- Tapping the Android status line opens the main screen.\n- Pictures are made from the original, can be saved to the device, and several files can be sent at once.\n- Links in private messages arrive whole.\n\n**E-mail (Emails 0.2.1)**\n- New reading page with pictures, and replies that keep the conversation.\n- The phone asks the server for mail. Attachments are downloaded only on a tap.\n- Known limit: mail to outside providers can still land in the spam folder.",
+  "publishedAt": "2026-12-23T16:40:25Z",
   "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.17.28-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.28/xprs-1.17.28-android-arm64-v8a.apk",
-      "size": 72458744,
-      "sha256": "d4dd0c7347fd45d6bede08dce17bd03b959220eaace96da7e5272d6ff7d54e74"
+      "name": "xprs-1.17.29-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.29/xprs-1.17.29-android-arm64-v8a.apk",
+      "size": 72675832,
+      "sha256": "218481f1cb0b88cf5076aeff9729c9aaf3fd4c73c775854414e51f8d1797c30d"
     },
     {
-      "name": "xprs-1.17.28-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.28/xprs-1.17.28-android-armeabi-v7a.apk",
-      "size": 68149762,
-      "sha256": "d4c1433110be8b04b5ecf3c810b0b1f5a55d94054c0dcd3d5a59b1c521f34922"
+      "name": "xprs-1.17.29-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.29/xprs-1.17.29-android-armeabi-v7a.apk",
+      "size": 68416002,
+      "sha256": "adaa62a789c7eb729e72aa48144de524b5dfad06c24fa25b580e3c7d1407d85d"
     },
     {
-      "name": "xprs-1.17.28-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.17.28/xprs-1.17.28-android-x86_64.apk",
-      "size": 76095977,
-      "sha256": "695c215619ecb1b4003b25b18d8bfb9623c7c30cc14659fc7a3be45b86eaded8"
+      "name": "xprs-1.17.29-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.17.29/xprs-1.17.29-android-x86_64.apk",
+      "size": 76313065,
+      "sha256": "e5be39a203f6db2f74d0fdb4fe521539aa0756000ef4a8e9dd2e60fd2632cbb4"
     },
     {
-      "name": "xprs-1.17.28-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.17.28/xprs-1.17.28-linux-x64.tar.gz",
-      "size": 47577982,
-      "sha256": "aa37b0316302b5aa0481fdc6aea673d100bb260b422bd56d41f67eb679717c2a"
+      "name": "xprs-1.17.29-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.17.29/xprs-1.17.29-linux-x64.tar.gz",
+      "size": 47746527,
+      "sha256": "a3a7e92c442cdbe5afcbeb48ab07c4aa0e9f48aff9bdc854e4fce761bd111423"
     },
     {
-      "name": "xprs-1.17.28-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.17.28/xprs-1.17.28-windows-x64-setup.exe",
-      "size": 40741036,
-      "sha256": "2a02c3ffc6300efd2cbe115a53bc728b8e65585841980eeca64d69316272eb2c"
+      "name": "xprs-1.17.29-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.17.29/xprs-1.17.29-windows-x64-setup.exe",
+      "size": 40833945,
+      "sha256": "2b0bec26148487c70798beab79d5ce3990662c2e24a12c7f5d55be82ff515671"
     }
-  ],
-  "publisher": {
-    "callsign": "X1WATT",
-    "key": "7756ba1e8d04b9eea1bd7e8be8e573b93add4cbfd388abe7bb1bf6673e7b47e9"
-  },
-  "wires": [
-    "t:file f:X1WATT ts:2026-12-22_19:27:32 file:1N0Mc0f9Rda-3gjc4XvQO5WSIOqs6W2n5Sctb_fVTnQ.apk size:72458744 tag:update name:xprs-1.17.28-android-arm64-v8a.apk sig:9x#tPCMefFYv[dp]sv3!G.qMq[L$Cm=Uyi@a.AM0vxi=er#fkqIyQjROwH)<",
-    "t:file f:X1WATT ts:2026-12-22_19:27:32 file:1MFDMRC-iwS17PPIELCx9aVdlAVMDc09WlmxxSHzSSI.apk size:68149762 tag:update name:xprs-1.17.28-android-armeabi-v7a.apk sig:&ln;.)*Hjvyr3=h)<hx?&n#yN)I4IMWHM[aovo^E2(C/bqMi7xqouVJirHkQ",
-    "t:file f:X1WATT ts:2026-12-22_19:27:32 file:aVwhVhnssbQAOyWxjYv7liPHwwzBRln8ejvkW4bq3tg.apk size:76095977 tag:update name:xprs-1.17.28-android-x86_64.apk sig:0e&3)YGo*N1W=,@zbx95Uz9];tB<g1^m6e>TZ(FvEC1/w[/**moOK2jlDCJ[",
-    "t:file f:X1WATT ts:2026-12-22_19:27:32 file:qjewMWMCtaoEgf3GrqZz0QC7JgtCK9VtQfZ-tnlxfCo.gz size:47577982 tag:update name:xprs-1.17.28-linux-x64.tar.gz sig:mLH.SR.4)fH]H.!)J06>vBJO/jJQg;Iy<lbC]s,X^*RN0z-Hs7x?HkbI!B?@",
-    "t:file f:X1WATT ts:2026-12-22_19:27:32 file:KgLD_8YwDv0svhFaU7xyi45lWFhBmA7spk1pMWJy6yw.exe size:40741036 tag:update name:xprs-1.17.28-windows-x64-setup.exe sig:HhEwK3[3TsOsW*AyS1,^>d9UsOSC5@0_jeEP=AbiBnvCpiCV%9s%1zODWzYv"
   ]
 }
