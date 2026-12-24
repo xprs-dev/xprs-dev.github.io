@@ -36,5 +36,16 @@
       "size": 40903722,
       "sha256": "06a35e30d6d0eb840eebff35718f749d74c42a2c3548e20a56e261838facd44d"
     }
+  ],
+  "publisher": {
+    "callsign": "X1WATT",
+    "key": "7756ba1e8d04b9eea1bd7e8be8e573b93add4cbfd388abe7bb1bf6673e7b47e9"
+  },
+  "wires": [
+    "t:file f:X1WATT ts:2026-12-24_17:49:42 file:VO7rTsopigr0T8tyUR5DJP8JYcCaHa-TmM0-DaWxD1k.apk size:72917496 tag:update name:xprs-1.17.31-android-arm64-v8a.apk sig:HGd9^k8u(5P?Ht;zDjZq6[s.Ex?],P+VTr#YU&N6^&4rl=VSLv7x*5EnA8+g",
+    "t:file f:X1WATT ts:2026-12-24_17:49:42 file:vvXlSeLMvbAqZEV2onGtHeYMbUqJMakWnrXLUJ9NJRY.apk size:68624898 tag:update name:xprs-1.17.31-android-armeabi-v7a.apk sig:-t#_@%vlT/j#qbvnx]2w@B$BW49gh_8WAZj%kh,?7L.;TPn6fRJ-eu_!WEH@",
+    "t:file f:X1WATT ts:2026-12-24_17:49:42 file:eM_g86RTX5oC3-IXT0aYlhNDAe7ja69XviAQtfg4npE.apk size:76554729 tag:update name:xprs-1.17.31-android-x86_64.apk sig:p7Ruib6Jg!V3oO$/5i=(uu^tFpZaSEkFCeY6.EE/i8?^HZ4h]j6;,i1e+tjA",
+    "t:file f:X1WATT ts:2026-12-24_17:49:42 file:M0ir2IrSxKAEN_VXN5qaEehLLToLUHMonWygmFu5I9k.gz size:47824399 tag:update name:xprs-1.17.31-linux-x64.tar.gz sig:p]-gR6ZRx]azO;Tn?4XS(*S*,4y[9f(V5=DweT3jV*k/W.5<T,8j%16v?<N5",
+    "t:file f:X1WATT ts:2026-12-24_17:49:42 file:BqNeMNbQ64QO6_81cY90nXTEKiw1SOIKVuJhg4-s1E0.exe size:40903722 tag:update name:xprs-1.17.31-windows-x64-setup.exe sig:m>!1RKe2JZ$Pud;$%Uw[r$wtRwECUzSUc28-j-xhZ)N=Nvo#G)n@Bm!@tsnR"
   ]
 }
