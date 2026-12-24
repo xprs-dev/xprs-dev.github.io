@@ -1,51 +1,40 @@
 {
-  "version": "1.17.31",
-  "tagName": "v1.17.31",
-  "name": "XPRS 1.17.31",
-  "body": "Replaces 1.17.30, which could not be installed over an earlier version. Same changes, plus Chat 0.10.104, Mesh 1.11.19 and Status 0.5.22.\n\nBeta, towards 1.18.0. This one is about speed: the app should no longer freeze for a moment when it starts or when a page opens.\n\n**Speed**\n- Starting the app no longer reads every public message to fill the chat rooms. On the test phone this took 0.4 to 0.8 seconds at each start and is now too short to measure.\n- A tapped room is drawn at once, and the rooms on screen are read ahead.\n- Opening Mesh no longer holds the screen: from up to 1.1 seconds down to about 0.1 seconds, and the short freezes every few seconds while Mesh was open are gone (Mesh 1.11.18, Check-in 0.12.12).\n- Files go into the media store without holding the screen.\n- Known limit: short holds of 0.1 to 0.2 seconds remain when Mesh first opens, on the XPRS traffic page and while packets arrive. Battery use is still being worked on.\n\n**Chat and notifications**\n- A Telegram chat of somebody who is also on XPRS shows as one conversation.\n- Opening a group shows its history without announcing old messages again.\n- Bots answer long messages.\n- The number on the bell goes away once its list was seen.\n\n**E-mail and writing**\n- On a phone the formatting tools fit in one row, and the head of a letter is shown as plain lines.\n- Emails says where a sent mail stands.\n\n**Other**\n- Android icon on trial: mountains instead of the star.\n- Bundled: Chat 0.10.104, Status 0.5.22, Mesh 1.11.19, Check-in 0.12.12, Emails 0.2.3.",
-  "publishedAt": "2026-12-24T11:20:04Z",
+  "version": "1.17.32",
+  "tagName": "v1.17.32",
+  "name": "XPRS 1.17.32",
+  "body": "Beta, towards 1.18.0.\n\n**Chat**\n- \"Mark all as read\" in the three-dot menu of each conversation and group in the list. It clears the group and its folders without opening them (Chat 0.10.105).\n- In Telegram groups bridged to XPRS, your own messages written on Telegram no longer notify as somebody else's, old messages do not ring when a folder is opened, and link previews from the group's bot replace the bare link (Chat 0.10.106).\n\n**Mesh**\n- Your own phone is on the map, with a line that says where it is shown or why not. The position now follows you when you travel, also when no fresh GPS fix comes (Mesh 1.11.21).\n\n**Known limits**\n- Short holds of 0.1 to 0.2 seconds remain when Mesh first opens, on the XPRS traffic page and while packets arrive. Battery use is still being worked on.\n- The Telegram group changes for a phone logged in to Telegram were checked in tests only, not on a phone.",
+  "publishedAt": "2026-12-24T18:52:12Z",
   "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.17.31-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.31/xprs-1.17.31-android-arm64-v8a.apk",
-      "size": 72917496,
-      "sha256": "54eeeb4eca298a0af44fcb72511e4324ff0961c09a1daf9398cd3e0da5b10f59"
+      "name": "xprs-1.17.32-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.32/xprs-1.17.32-android-arm64-v8a.apk",
+      "size": 72921592,
+      "sha256": "f99a07314185b447210c8a9d130cc107fafba270e3c553f6ded74556c47b14c3"
     },
     {
-      "name": "xprs-1.17.31-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.31/xprs-1.17.31-android-armeabi-v7a.apk",
-      "size": 68624898,
-      "sha256": "bef5e549e2ccbdb02a644576a271ad1de60c6d4a8931a9169eb5cb509f4d2516"
+      "name": "xprs-1.17.32-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.32/xprs-1.17.32-android-armeabi-v7a.apk",
+      "size": 68661762,
+      "sha256": "bf75a8acff887bed38bc4621a809e688c96fce3412a7aebc1e6f9b57f2f8dd34"
     },
     {
-      "name": "xprs-1.17.31-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.17.31/xprs-1.17.31-android-x86_64.apk",
-      "size": 76554729,
-      "sha256": "78cfe0f3a4535f9a02dfe2174f469896134301eee36baf57be2010b5f8389e91"
+      "name": "xprs-1.17.32-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.17.32/xprs-1.17.32-android-x86_64.apk",
+      "size": 76558825,
+      "sha256": "6e36936a04c2cffd198bfd420fe395017af9aea8da61b394f7965ebbe1b993cb"
     },
     {
-      "name": "xprs-1.17.31-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.17.31/xprs-1.17.31-linux-x64.tar.gz",
-      "size": 47824399,
-      "sha256": "3348abd88ad2c4a00437f557379a9a11e84b2d3a0b5073289d6ca0985bb923d9"
+      "name": "xprs-1.17.32-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.17.32/xprs-1.17.32-linux-x64.tar.gz",
+      "size": 47835783,
+      "sha256": "6b4cc58fcedfc637652959a762f506ff98c70c9ea508cc08831205d26656b27c"
     },
     {
-      "name": "xprs-1.17.31-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.17.31/xprs-1.17.31-windows-x64-setup.exe",
-      "size": 40903722,
-      "sha256": "06a35e30d6d0eb840eebff35718f749d74c42a2c3548e20a56e261838facd44d"
+      "name": "xprs-1.17.32-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.17.32/xprs-1.17.32-windows-x64-setup.exe",
+      "size": 40913504,
+      "sha256": "2717427ce0e833b916e887b2bfee6835d119ba99e2fa93c909b0eef997ab3c04"
     }
-  ],
-  "publisher": {
-    "callsign": "X1WATT",
-    "key": "7756ba1e8d04b9eea1bd7e8be8e573b93add4cbfd388abe7bb1bf6673e7b47e9"
-  },
-  "wires": [
-    "t:file f:X1WATT ts:2026-12-24_17:49:42 file:VO7rTsopigr0T8tyUR5DJP8JYcCaHa-TmM0-DaWxD1k.apk size:72917496 tag:update name:xprs-1.17.31-android-arm64-v8a.apk sig:HGd9^k8u(5P?Ht;zDjZq6[s.Ex?],P+VTr#YU&N6^&4rl=VSLv7x*5EnA8+g",
-    "t:file f:X1WATT ts:2026-12-24_17:49:42 file:vvXlSeLMvbAqZEV2onGtHeYMbUqJMakWnrXLUJ9NJRY.apk size:68624898 tag:update name:xprs-1.17.31-android-armeabi-v7a.apk sig:-t#_@%vlT/j#qbvnx]2w@B$BW49gh_8WAZj%kh,?7L.;TPn6fRJ-eu_!WEH@",
-    "t:file f:X1WATT ts:2026-12-24_17:49:42 file:eM_g86RTX5oC3-IXT0aYlhNDAe7ja69XviAQtfg4npE.apk size:76554729 tag:update name:xprs-1.17.31-android-x86_64.apk sig:p7Ruib6Jg!V3oO$/5i=(uu^tFpZaSEkFCeY6.EE/i8?^HZ4h]j6;,i1e+tjA",
-    "t:file f:X1WATT ts:2026-12-24_17:49:42 file:M0ir2IrSxKAEN_VXN5qaEehLLToLUHMonWygmFu5I9k.gz size:47824399 tag:update name:xprs-1.17.31-linux-x64.tar.gz sig:p]-gR6ZRx]azO;Tn?4XS(*S*,4y[9f(V5=DweT3jV*k/W.5<T,8j%16v?<N5",
-    "t:file f:X1WATT ts:2026-12-24_17:49:42 file:BqNeMNbQ64QO6_81cY90nXTEKiw1SOIKVuJhg4-s1E0.exe size:40903722 tag:update name:xprs-1.17.31-windows-x64-setup.exe sig:m>!1RKe2JZ$Pud;$%Uw[r$wtRwECUzSUc28-j-xhZ)N=Nvo#G)n@Bm!@tsnR"
   ]
 }
