@@ -1,51 +1,40 @@
 {
-  "version": "1.17.29",
-  "tagName": "v1.17.29",
-  "name": "XPRS 1.17.29",
-  "body": "Beta, towards 1.18.0. This one is about battery, memory and storage.\n\n**Battery and memory**\n- The Telegram archive no longer compresses pictures and videos again each time it is rewritten. This is the probable cause of a processor core being busy for hours on one phone.\n- Two internal lists (sent messages, file permissions) could grow to gigabytes. They now shrink by themselves after the update.\n- The message archive is written less often, and rewriting it needs less than half the extra memory.\n- The app records its own cost once a minute, on the device only: processor use, what is being worked on, memory, storage and battery level. No messages, no names. File: `usage/usage.jsonl`, or `/api/usage` with the Remote control API on.\n\n**Notifications and chat**\n- Conversations are on the bell and stay there until opened. The top bar has no Chat icon any more.\n- A muted group silences its folders too.\n- Tapping the Android status line opens the main screen.\n- Pictures are made from the original, can be saved to the device, and several files can be sent at once.\n- Links in private messages arrive whole.\n\n**E-mail (Emails 0.2.1)**\n- New reading page with pictures, and replies that keep the conversation.\n- The phone asks the server for mail. Attachments are downloaded only on a tap.\n- Known limit: mail to outside providers can still land in the spam folder.",
-  "publishedAt": "2026-12-23T16:40:25Z",
+  "version": "1.17.30",
+  "tagName": "v1.17.30",
+  "name": "XPRS 1.17.30",
+  "body": "Beta, towards 1.18.0. This one is about speed: the app should no longer freeze for a moment when it starts or when a page opens.\n\n**Speed**\n- Starting the app no longer reads every public message to fill the chat rooms. On the test phone this took 0.4 to 0.8 seconds at each start and is now too short to measure.\n- A tapped room is drawn at once, and the rooms on screen are read ahead.\n- Opening Mesh no longer holds the screen: from up to 1.1 seconds down to about 0.1 seconds, and the short freezes every few seconds while Mesh was open are gone (Mesh 1.11.18, Check-in 0.12.12).\n- Files go into the media store without holding the screen.\n- Known limit: short holds of 0.1 to 0.2 seconds remain when Mesh first opens, on the XPRS traffic page and while packets arrive. Battery use is still being worked on.\n\n**Chat and notifications**\n- A Telegram chat of somebody who is also on XPRS shows as one conversation.\n- Opening a group shows its history without announcing old messages again.\n- Bots answer long messages.\n- The number on the bell goes away once its list was seen.\n\n**E-mail and writing**\n- On a phone the formatting tools fit in one row, and the head of a letter is shown as plain lines.\n- Emails says where a sent mail stands.\n\n**Other**\n- Android icon on trial: mountains instead of the star.\n- Bundled: Chat 0.10.103, Status 0.5.21, Mesh 1.11.18, Check-in 0.12.12, Emails 0.2.3.",
+  "publishedAt": "2026-12-24T08:31:43Z",
   "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.17.29-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.29/xprs-1.17.29-android-arm64-v8a.apk",
-      "size": 72675832,
-      "sha256": "218481f1cb0b88cf5076aeff9729c9aaf3fd4c73c775854414e51f8d1797c30d"
+      "name": "xprs-1.17.30-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.30/xprs-1.17.30-android-arm64-v8a.apk",
+      "size": 72917496,
+      "sha256": "4c033867ae1a1b7049b52d36e2dc5bb18776bdaccf69a37c15a2638cf2b3937d"
     },
     {
-      "name": "xprs-1.17.29-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.29/xprs-1.17.29-android-armeabi-v7a.apk",
-      "size": 68416002,
-      "sha256": "adaa62a789c7eb729e72aa48144de524b5dfad06c24fa25b580e3c7d1407d85d"
+      "name": "xprs-1.17.30-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.30/xprs-1.17.30-android-armeabi-v7a.apk",
+      "size": 68624898,
+      "sha256": "b9c00a8f846c46d015b0d3d0e4630c437e7ae7bb8b603eec9068092a5823aed2"
     },
     {
-      "name": "xprs-1.17.29-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.17.29/xprs-1.17.29-android-x86_64.apk",
-      "size": 76313065,
-      "sha256": "e5be39a203f6db2f74d0fdb4fe521539aa0756000ef4a8e9dd2e60fd2632cbb4"
+      "name": "xprs-1.17.30-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.17.30/xprs-1.17.30-android-x86_64.apk",
+      "size": 76554729,
+      "sha256": "abfe2a2bf77a446a03afde8cbb6c8c9a7307b7564ddd3107362d26a74e564972"
     },
     {
-      "name": "xprs-1.17.29-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.17.29/xprs-1.17.29-linux-x64.tar.gz",
-      "size": 47746527,
-      "sha256": "a3a7e92c442cdbe5afcbeb48ab07c4aa0e9f48aff9bdc854e4fce761bd111423"
+      "name": "xprs-1.17.30-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.17.30/xprs-1.17.30-linux-x64.tar.gz",
+      "size": 47830369,
+      "sha256": "3913de3ddb04dfe0ce12584a83011e80b81dd64c3db3a7527c9b34e3657860f9"
     },
     {
-      "name": "xprs-1.17.29-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.17.29/xprs-1.17.29-windows-x64-setup.exe",
-      "size": 40833945,
-      "sha256": "2b0bec26148487c70798beab79d5ce3990662c2e24a12c7f5d55be82ff515671"
+      "name": "xprs-1.17.30-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.17.30/xprs-1.17.30-windows-x64-setup.exe",
+      "size": 40901675,
+      "sha256": "ef8dec1bd53134211a0214bb03d2cb5e44d92bccae9f3de24ac6db9148fabeab"
     }
-  ],
-  "publisher": {
-    "callsign": "X1WATT",
-    "key": "7756ba1e8d04b9eea1bd7e8be8e573b93add4cbfd388abe7bb1bf6673e7b47e9"
-  },
-  "wires": [
-    "t:file f:X1WATT ts:2026-12-23_21:24:06 file:IYSB8csLiM9Qdq7_lynJqvP9THPHdYVEFOUfjReXww0.apk size:72675832 tag:update name:xprs-1.17.29-android-arm64-v8a.apk sig:+Re0bhY[cR#N5O^GlYBG/0yqBR8YX-6CAG>VgN#rxGw#qh?RXHN@qm8)+giP",
-    "t:file f:X1WATT ts:2026-12-23_21:24:06 file:rapip4nH63KecqpIFE3lJLXfrQbCT6JbWA48fRQH2F0.apk size:68416002 tag:update name:xprs-1.17.29-android-armeabi-v7a.apk sig:.-Uz_ucW.rkU;chk[!q4i%g0fk8t=juugl2.b.s2x4R!14)NY7DM-].Si%4w",
-    "t:file f:X1WATT ts:2026-12-23_21:24:06 file:5b45ogP22y900P20_lIVOaoHVgAO9Kjp3S5g_SYyy7Q.apk size:76313065 tag:update name:xprs-1.17.29-android-x86_64.apk sig:18Lc]TlFM;r_8uc/*HswLzGF1K^e2^y>9y6)nt[viwAu!b,;hC.a9u;r&<vk",
-    "t:file f:X1WATT ts:2026-12-23_21:24:06 file:o6fpLEQs2-Wvy-tIqwfEqg6fSK_5vchU5PznYb0RFCM.gz size:47746527 tag:update name:xprs-1.17.29-linux-x64.tar.gz sig:v04T>Zu43V*4k8$jMEo%6u9kNyG*OC(V$PDWwm+;dHWMhxLQ$z8A#$P@USYp",
-    "t:file f:X1WATT ts:2026-12-23_21:24:06 file:KwvsJhSEh8cHmL6redXOOZBmLC4koSx_XVW-gv9RVnE.exe size:40833945 tag:update name:xprs-1.17.29-windows-x64-setup.exe sig:=^yy.M8TjrH7Mjay!AjAeZU=W#na6P>AzIvH0t$tN^qPIu^J)R63=wUT6K9y"
   ]
 }
