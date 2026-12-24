@@ -1,40 +1,40 @@
 {
-  "version": "1.17.30",
-  "tagName": "v1.17.30",
-  "name": "XPRS 1.17.30",
-  "body": "Beta, towards 1.18.0. This one is about speed: the app should no longer freeze for a moment when it starts or when a page opens.\n\n**Speed**\n- Starting the app no longer reads every public message to fill the chat rooms. On the test phone this took 0.4 to 0.8 seconds at each start and is now too short to measure.\n- A tapped room is drawn at once, and the rooms on screen are read ahead.\n- Opening Mesh no longer holds the screen: from up to 1.1 seconds down to about 0.1 seconds, and the short freezes every few seconds while Mesh was open are gone (Mesh 1.11.18, Check-in 0.12.12).\n- Files go into the media store without holding the screen.\n- Known limit: short holds of 0.1 to 0.2 seconds remain when Mesh first opens, on the XPRS traffic page and while packets arrive. Battery use is still being worked on.\n\n**Chat and notifications**\n- A Telegram chat of somebody who is also on XPRS shows as one conversation.\n- Opening a group shows its history without announcing old messages again.\n- Bots answer long messages.\n- The number on the bell goes away once its list was seen.\n\n**E-mail and writing**\n- On a phone the formatting tools fit in one row, and the head of a letter is shown as plain lines.\n- Emails says where a sent mail stands.\n\n**Other**\n- Android icon on trial: mountains instead of the star.\n- Bundled: Chat 0.10.103, Status 0.5.21, Mesh 1.11.18, Check-in 0.12.12, Emails 0.2.3.",
-  "publishedAt": "2026-12-24T08:31:43Z",
+  "version": "1.17.31",
+  "tagName": "v1.17.31",
+  "name": "XPRS 1.17.31",
+  "body": "Replaces 1.17.30, which could not be installed over an earlier version. Same changes, plus Chat 0.10.104, Mesh 1.11.19 and Status 0.5.22.\n\nBeta, towards 1.18.0. This one is about speed: the app should no longer freeze for a moment when it starts or when a page opens.\n\n**Speed**\n- Starting the app no longer reads every public message to fill the chat rooms. On the test phone this took 0.4 to 0.8 seconds at each start and is now too short to measure.\n- A tapped room is drawn at once, and the rooms on screen are read ahead.\n- Opening Mesh no longer holds the screen: from up to 1.1 seconds down to about 0.1 seconds, and the short freezes every few seconds while Mesh was open are gone (Mesh 1.11.18, Check-in 0.12.12).\n- Files go into the media store without holding the screen.\n- Known limit: short holds of 0.1 to 0.2 seconds remain when Mesh first opens, on the XPRS traffic page and while packets arrive. Battery use is still being worked on.\n\n**Chat and notifications**\n- A Telegram chat of somebody who is also on XPRS shows as one conversation.\n- Opening a group shows its history without announcing old messages again.\n- Bots answer long messages.\n- The number on the bell goes away once its list was seen.\n\n**E-mail and writing**\n- On a phone the formatting tools fit in one row, and the head of a letter is shown as plain lines.\n- Emails says where a sent mail stands.\n\n**Other**\n- Android icon on trial: mountains instead of the star.\n- Bundled: Chat 0.10.104, Status 0.5.22, Mesh 1.11.19, Check-in 0.12.12, Emails 0.2.3.",
+  "publishedAt": "2026-12-24T11:20:04Z",
   "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.17.30-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.30/xprs-1.17.30-android-arm64-v8a.apk",
+      "name": "xprs-1.17.31-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.31/xprs-1.17.31-android-arm64-v8a.apk",
       "size": 72917496,
-      "sha256": "4c033867ae1a1b7049b52d36e2dc5bb18776bdaccf69a37c15a2638cf2b3937d"
+      "sha256": "54eeeb4eca298a0af44fcb72511e4324ff0961c09a1daf9398cd3e0da5b10f59"
     },
     {
-      "name": "xprs-1.17.30-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.30/xprs-1.17.30-android-armeabi-v7a.apk",
+      "name": "xprs-1.17.31-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.31/xprs-1.17.31-android-armeabi-v7a.apk",
       "size": 68624898,
-      "sha256": "b9c00a8f846c46d015b0d3d0e4630c437e7ae7bb8b603eec9068092a5823aed2"
+      "sha256": "bef5e549e2ccbdb02a644576a271ad1de60c6d4a8931a9169eb5cb509f4d2516"
     },
     {
-      "name": "xprs-1.17.30-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.17.30/xprs-1.17.30-android-x86_64.apk",
+      "name": "xprs-1.17.31-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.17.31/xprs-1.17.31-android-x86_64.apk",
       "size": 76554729,
-      "sha256": "abfe2a2bf77a446a03afde8cbb6c8c9a7307b7564ddd3107362d26a74e564972"
+      "sha256": "78cfe0f3a4535f9a02dfe2174f469896134301eee36baf57be2010b5f8389e91"
     },
     {
-      "name": "xprs-1.17.30-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.17.30/xprs-1.17.30-linux-x64.tar.gz",
-      "size": 47830369,
-      "sha256": "3913de3ddb04dfe0ce12584a83011e80b81dd64c3db3a7527c9b34e3657860f9"
+      "name": "xprs-1.17.31-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.17.31/xprs-1.17.31-linux-x64.tar.gz",
+      "size": 47824399,
+      "sha256": "3348abd88ad2c4a00437f557379a9a11e84b2d3a0b5073289d6ca0985bb923d9"
     },
     {
-      "name": "xprs-1.17.30-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.17.30/xprs-1.17.30-windows-x64-setup.exe",
-      "size": 40901675,
-      "sha256": "ef8dec1bd53134211a0214bb03d2cb5e44d92bccae9f3de24ac6db9148fabeab"
+      "name": "xprs-1.17.31-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.17.31/xprs-1.17.31-windows-x64-setup.exe",
+      "size": 40903722,
+      "sha256": "06a35e30d6d0eb840eebff35718f749d74c42a2c3548e20a56e261838facd44d"
     }
   ]
 }
