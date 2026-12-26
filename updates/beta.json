@@ -2,7 +2,7 @@
   "version": "1.17.33",
   "tagName": "v1.17.33",
   "name": "XPRS 1.17.33",
-  "body": "- Bridges, SSH: set a password in the app and choose the stations it works at. Then log in to xprs.chat with that password instead of the long key.\n- Uses less battery: a phone on battery no longer works as a relay for others. It closes the internet hub, copies nothing to archives and sends much less over Wi-Fi.\n- Statuses are fetched, kept and passed on by phones, with a look back of 30 days.\n- The SSH terminal: rooms are called global, regional and local.\n- Long texts from strangers can no longer hold the app.",
+  "body": "- Bridges, SSH: set a password in the app and choose the stations it works at. Then log in to xprs.chat with that password instead of the long key.\n- Less work for others while a phone is on battery: it copies nothing to archives and keeps no records for the network. The battery drain is reduced in some situations but not solved: while messages arrive, the internet connection stays open and the use is as high as before.\n- Statuses are fetched, kept and passed on by phones, with a look back of 30 days.\n- The SSH terminal: rooms are called global, regional and local.\n- Long texts from strangers can no longer hold the app.",
   "publishedAt": "2026-12-26T11:07:17Z",
   "prerelease": true,
   "assets": [
