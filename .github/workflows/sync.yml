@@ -108,9 +108,15 @@ jobs:
             NEWEST=$(gh release list -R "$APP_REPO" --limit 1 \
               --json tagName --jq '.[0].tagName')
           fi
-          STABLE=$(gh release list -R "$APP_REPO" --limit 30 \
+          # The whole list, not the newest 30: after a long run of betas the
+          # stable release (1.17.0, the 33rd) was no longer found.
+          STABLE=$(gh release list -R "$APP_REPO" --limit 1000 \
             --json tagName,isPrerelease,isDraft \
-            --jq '[.[] | select(.isPrerelease==false and .isDraft==false)][0].tagName')
+            --jq '[.[] | select(.isPrerelease==false and .isDraft==false)][0].tagName // ""')
+          if [ -z "$STABLE" ] || [ -z "$NEWEST" ]; then
+            echo "::error::no stable release (\"$STABLE\") or no newest release (\"$NEWEST\") found"
+            exit 1
+          fi
           echo "newest=$NEWEST" >> "$GITHUB_OUTPUT"
           echo "stable=$STABLE" >> "$GITHUB_OUTPUT"
           echo "newest=$NEWEST stable=$STABLE"
