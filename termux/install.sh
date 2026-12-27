@@ -7,8 +7,8 @@
 # dpkg. The same line updates it. To remove it: dpkg -r xprs
 set -eu
 
-FILE=xprs_1.17.33-2_aarch64.deb
-SUM=542590f765688c84db14d1b0a7e3bd90d196beef2336f8cc02ff291c52f5b473
+FILE=xprs_1.17.33-3_aarch64.deb
+SUM=84faf7c035cfabc0d685b2811d376ef48dc9b2325e292ca5db2ddbacdab7dee6
 BASE=${XPRS_TERMUX_BASE:-https://xprs.dev/termux}
 
 err() { printf 'xprs install: %s\n' "$*" >&2; exit 1; }
