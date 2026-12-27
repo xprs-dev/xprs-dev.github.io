@@ -63,3 +63,9 @@
   `troubleGone()` show and remove the note, and `retryNow` is its Try again.
   Reuse it for anything a page must reach again after the network comes
   back, instead of leaving a failed promise in place.
+
+- **`termux/install.sh`**: the one-line installer of the `xprs` command for
+  Termux, with the package beside it. `FILE` and `SUM` name the package; a new
+  one gets a new file name (Pages caches for ten minutes, and a script must
+  never meet another package under the same name) and the old file is removed.
+  The package is built by `tool/build_termux.sh` of the app.
