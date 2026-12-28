@@ -4,11 +4,11 @@
 #     curl -fsSL https://xprs.dev/termux/install.sh | sh
 #
 # It fetches one package (2.4 MB), checks its sha256 and installs it with
-# dpkg. The same line updates it. To remove it: dpkg -r xprs
+# dpkg. It updates itself from then on. To remove it: dpkg -r xprs
 set -eu
 
-FILE=xprs_1.17.33-3_aarch64.deb
-SUM=84faf7c035cfabc0d685b2811d376ef48dc9b2325e292ca5db2ddbacdab7dee6
+FILE=xprs-1.17.33-4-termux-arm64.deb
+SUM=0239ef37ff5ff41a59c62e994b0087e12ea958940ac936531b3fdc0834a555c4
 BASE=${XPRS_TERMUX_BASE:-https://xprs.dev/termux}
 
 err() { printf 'xprs install: %s\n' "$*" >&2; exit 1; }

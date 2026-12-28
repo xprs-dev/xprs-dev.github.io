@@ -156,7 +156,8 @@ jobs:
             # The universal APK is deliberately not mirrored: the per-ABI splits
             # are what a device installs, and it is twice the size of any of them.
             gh release download "$tag" -R "$APP_REPO" -D "$GITHUB_WORKSPACE/dl" \
-              -p '*-android-*.apk' -p '*-linux-x64.tar.gz' -p '*-setup.exe'
+              -p '*-android-*.apk' -p '*-linux-x64.tar.gz' -p '*-setup.exe' \
+              -p '*-termux-arm64.deb'
             gh release view "$tag" -R "$APP_REPO" --json body --jq .body \
               > "$GITHUB_WORKSPACE/notes.md"
             date=$(gh release view "$tag" -R "$APP_REPO" --json publishedAt --jq .publishedAt)
