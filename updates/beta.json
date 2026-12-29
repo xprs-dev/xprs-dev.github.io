@@ -1,51 +1,46 @@
 {
-  "version": "1.17.33",
-  "tagName": "v1.17.33",
-  "name": "XPRS 1.17.33",
-  "body": "- Bridges, SSH: set a password in the app and choose the stations it works at. Then log in to xprs.chat with that password instead of the long key.\n- Less work for others while a phone is on battery: it copies nothing to archives and keeps no records for the network. The battery drain is reduced in some situations but not solved: while messages arrive, the internet connection stays open and the use is as high as before.\n- Statuses are fetched, kept and passed on by phones, with a look back of 30 days.\n- The SSH terminal: rooms are called global, regional and local.\n- Long texts from strangers can no longer hold the app.",
-  "publishedAt": "2026-12-26T11:07:17Z",
+  "version": "1.17.34",
+  "tagName": "v1.17.34",
+  "name": "XPRS 1.17.34",
+  "body": "- A wapp is offered only the host functions it declares; Mesh 1.11.26 bundled\n- Mesh 1.11.26: the map on the first tick, a tick a second\n- Asks and answers about files are signed on the crypto worker\n- Web chat page from portal a1ee1fc: the declaration says hold: and archive:; corpus from spec cbe433e\n- The feed shows 4 cards, 8, then the rest: a screenful in one frame held the drawing thread 101 ms\n- Bundled: Mesh 1.11.25\n- ...and 155 more changes.\n\n\n**Full Changelog**: https://github.com/xprs-dev/app/compare/v1.17.33...v1.17.34",
+  "publishedAt": "2026-12-29T05:37:58Z",
   "prerelease": true,
   "assets": [
     {
-      "name": "xprs-1.17.33-android-arm64-v8a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.33/xprs-1.17.33-android-arm64-v8a.apk",
-      "size": 73126392,
-      "sha256": "4afd0e54d0b8e9c9c71eb8230806037a0e32ec0463cd3bc3c661d085f6b8a8de"
+      "name": "xprs-1.17.34-android-arm64-v8a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.34/xprs-1.17.34-android-arm64-v8a.apk",
+      "size": 75854475,
+      "sha256": "4f007fb0b3dbcc287fbdb5f23d07c3c9cf61839e9b48511064392fc0db433105"
     },
     {
-      "name": "xprs-1.17.33-android-armeabi-v7a.apk",
-      "url": "https://xprs.dev/downloads/v1.17.33/xprs-1.17.33-android-armeabi-v7a.apk",
-      "size": 68981250,
-      "sha256": "03cda83c3a9061ffe04a69defa1e20c1e603636065af9b146811d758ac9332e8"
+      "name": "xprs-1.17.34-android-armeabi-v7a.apk",
+      "url": "https://xprs.dev/downloads/v1.17.34/xprs-1.17.34-android-armeabi-v7a.apk",
+      "size": 71905941,
+      "sha256": "971ce895dae7fac406fda9841d9e6a475d04edfe9f8ab9dc3da7d51613eb0cb7"
     },
     {
-      "name": "xprs-1.17.33-android-x86_64.apk",
-      "url": "https://xprs.dev/downloads/v1.17.33/xprs-1.17.33-android-x86_64.apk",
-      "size": 76829161,
-      "sha256": "55bbf8b6b67dc8a8fb6c240ce0ede06d962e1a7a9d6527ddd881ee5e5f97ff14"
+      "name": "xprs-1.17.34-android-x86_64.apk",
+      "url": "https://xprs.dev/downloads/v1.17.34/xprs-1.17.34-android-x86_64.apk",
+      "size": 79491708,
+      "sha256": "c65ba585be79f62d6e989089fad4c860e4b3b345f2ae2d42e5ae400ea37e4006"
     },
     {
-      "name": "xprs-1.17.33-linux-x64.tar.gz",
-      "url": "https://xprs.dev/downloads/v1.17.33/xprs-1.17.33-linux-x64.tar.gz",
-      "size": 48009900,
-      "sha256": "35b6ae16c2aa48b222486e48b700f9950ec525015d4a3801ce849c851f888b11"
+      "name": "xprs-1.17.34-linux-x64.tar.gz",
+      "url": "https://xprs.dev/downloads/v1.17.34/xprs-1.17.34-linux-x64.tar.gz",
+      "size": 60311175,
+      "sha256": "25fb2ba062a8ca49d1cfceaf951aaf707fe7c0188624bcefe164146103a193d4"
     },
     {
-      "name": "xprs-1.17.33-windows-x64-setup.exe",
-      "url": "https://xprs.dev/downloads/v1.17.33/xprs-1.17.33-windows-x64-setup.exe",
-      "size": 41026277,
-      "sha256": "1fc90ea08f5746d28eeac6d8c55709a91e6c979193ae6a6cf6da6db7aaae3228"
+      "name": "xprs-1.17.34-termux-arm64.deb",
+      "url": "https://xprs.dev/downloads/v1.17.34/xprs-1.17.34-termux-arm64.deb",
+      "size": 6443144,
+      "sha256": "0652f3d5e8d7dfe8374cb8a0e2f9784040104eedf37668a8ff1a1cd63e117f81"
+    },
+    {
+      "name": "xprs-1.17.34-windows-x64-setup.exe",
+      "url": "https://xprs.dev/downloads/v1.17.34/xprs-1.17.34-windows-x64-setup.exe",
+      "size": 42289617,
+      "sha256": "8e659aa2b42b99ebc2ddd929a1aff6a4f29941ec5a452ebf6aa1ab359f18fb96"
     }
-  ],
-  "publisher": {
-    "callsign": "X1WATT",
-    "key": "7756ba1e8d04b9eea1bd7e8be8e573b93add4cbfd388abe7bb1bf6673e7b47e9"
-  },
-  "wires": [
-    "t:file f:X1WATT ts:2026-12-26_16:29:58 file:Sv0OVNC46cnHHrgjCAYDeg4y7ARjzTvDxmHQhfa4qN4.apk size:73126392 tag:update name:xprs-1.17.33-android-arm64-v8a.apk sig:X[<0s0xuic$40>8I*_QA!^1L).)IG-8WcOEKWWc/kHy6Pbu&Qu>afUl6Lr3E",
-    "t:file f:X1WATT ts:2026-12-26_16:29:58 file:A82oPDqQYf_gSmne-h4gweYDY2Blr5sUaBHXWKyTMug.apk size:68981250 tag:update name:xprs-1.17.33-android-armeabi-v7a.apk sig:prjmZ[LaOG.pR;%l$$2+1kOVVm*d;s^nb5VXdG;6/k-7pAKn[I8aGc[0Izrt",
-    "t:file f:X1WATT ts:2026-12-26_16:29:58 file:Vbv4trZ9yKj7bCQM4O3gbZYuGnqdZSfd2IHuXl-X_xQ.apk size:76829161 tag:update name:xprs-1.17.33-android-x86_64.apk sig:IPwl)@<uH.-Ii=O>a1H)&2BvZI9Hvk2-JK*[>3^.Se]$@q6Oji%Rq/ghAC_m",
-    "t:file f:X1WATT ts:2026-12-26_16:29:58 file:NbauFsKqSLIiSG5ItwD5lQ7FJQFdSjgBzoSchR-IixE.gz size:48009900 tag:update name:xprs-1.17.33-linux-x64.tar.gz sig:GRB0VqyRURhM^;jrU3/&up@X[E9Q?s7.q4RFK3dbk_4dthmilWh$B*ymfLl]",
-    "t:file f:X1WATT ts:2026-12-26_16:29:58 file:H8kOoI9XRtKO6sbYxVcJqR5sl5GTrmps9tptt6quMig.exe size:41026277 tag:update name:xprs-1.17.33-windows-x64-setup.exe sig:CR/cs6u)HS[7Bz#LQtn3(]?&6n/dQaF4_QUslV?*+3h>D-zy1z0VRj%[(a)]"
   ]
 }
